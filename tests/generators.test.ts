@@ -5,6 +5,7 @@ import { componentName, svgToTsx } from "../scripts/build-icons";
 import { buildMeta } from "../scripts/build-meta";
 import { buildRegistry } from "../scripts/build-registry";
 import { THEMES, cssValue, cssVarName, tokensToCss, type TokenFile } from "../scripts/build-tokens";
+import { THEMES as SITE_THEMES } from "../site/src/lib/theme";
 
 describe("build-tokens", () => {
   it("names and units", () => {
@@ -96,6 +97,19 @@ describe("registry/meta.json", () => {
 
   it("is up to date, so the MCP server serves what the docs say", () => {
     expect(`${JSON.stringify(buildMeta(root), null, 2)}\n`).toBe(readFileSync(join(root, "registry/meta.json"), "utf8"));
+  });
+
+  it("carries every theme's committed blurb, so an agent reads a line instead of an id", () => {
+    const meta = JSON.parse(readFileSync(join(root, "registry/meta.json"), "utf8")) as { themes: { name: string; blurb?: string }[] };
+    const ids = Object.keys(THEMES);
+    expect(ids).toHaveLength(49);
+    for (const id of ids) {
+      const entry = meta.themes.find((t) => t.name === id);
+      const site = SITE_THEMES.find((t) => t.id === id);
+      expect(entry, id).toBeDefined();
+      expect(entry!.blurb, id).toBeTruthy();
+      expect(entry!.blurb, id).toBe(site!.blurb);
+    }
   });
 
   it("ships in the package, because the site it is generated from does not", () => {

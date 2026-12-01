@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { TOOLS } from "../cli/mcp";
 import { THEMES } from "../cli/registry";
+import { THEMES as SITE_THEMES } from "../site/src/lib/theme";
 
 const repo = join(import.meta.dirname, "..");
 const root = join(repo, "registry");
@@ -65,6 +66,14 @@ describe("the MCP tools", () => {
     const all = call("list_items", {});
     for (const kind of ["ui", "blocks", "hooks", "icons", "themes"]) expect(all).toContain(kind);
     expect(all).toContain("The gel pill");
+  });
+
+  it("pairs every theme with its blurb when listing themes", () => {
+    const text = call("list_items", { kind: "themes" });
+    for (const id of Object.keys(THEMES)) {
+      const blurb = SITE_THEMES.find((t) => t.id === id)!.blurb;
+      expect(text, id).toContain(`  ${id}: ${blurb}`);
+    }
   });
 
   it("returns a component's API and the source of everything it imports", () => {

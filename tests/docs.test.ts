@@ -50,6 +50,19 @@ describe("the packaged docs", () => {
     for (const id of Object.keys(THEME_DIRS)) expect(index, id).toContain(`${id} (`);
   });
 
+  it("each theme line carries its blurb, one sampled id per group", () => {
+    const index = readFileSync(join(out, "llms.txt"), "utf8");
+    const lines = index.split("\n");
+    const groups = [...new Set(THEMES.map((t) => t.group))];
+    expect(groups).toEqual(expect.arrayContaining(["Eras", "Folklore", "Styles"]));
+    for (const g of groups) {
+      const t = THEMES.find((x) => x.group === g)!;
+      const line = lines.find((l) => l.startsWith(`- ${t.id} (`));
+      expect(line, t.id).toBeDefined();
+      expect(line, t.id).toContain(t.blurb);
+    }
+  });
+
   it("never mentions the retired minimal theme", () => {
     for (const f of written) {
       expect(readFileSync(join(out, f), "utf8"), f).not.toMatch(/\bminimal\b/);

@@ -26,7 +26,7 @@ export interface Meta {
     notes?: string[];
   }[];
   blocks: { name: string; add: string; description: string; uses: string[] }[];
-  themes: { name: string; add: string; group: string; era: string; year: string; css: string }[];
+  themes: { name: string; add: string; group: string; era: string; year: string; blurb: string; css: string }[];
 }
 
 export function buildMeta(root: string): Meta {
@@ -49,6 +49,7 @@ export function buildMeta(root: string): Meta {
       group: t.group,
       era: t.era,
       year: t.year,
+      blurb: t.blurb,
       css: `themes/${THEMES[t.id]}.css`,
     })),
   };

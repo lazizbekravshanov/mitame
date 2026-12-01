@@ -37,7 +37,7 @@ function meta(root: string): {
   version: string;
   components: { name: string; add: string; description: string; native: string; props: { name: string; type: string; default?: string; description: string }[]; keyboard?: [string, string][]; notes?: string[] }[];
   blocks: { name: string; add: string; description: string; uses: string[] }[];
-  themes: { name: string; add: string; group: string; era: string; year: string; css: string }[];
+  themes: { name: string; add: string; group: string; era: string; year: string; blurb: string; css: string }[];
 } {
   return JSON.parse(readFileSync(join(root, "meta.json"), "utf8"));
 }
@@ -64,8 +64,14 @@ const TOOLS: Tool[] = [
       const described = new Map<string, string>([
         ...m.components.map((c) => [c.name, c.description] as [string, string]),
         ...m.blocks.map((b) => [b.name, b.description] as [string, string]),
-        ...m.themes.map((t) => [t.name, `${t.group}, ${t.era} ${t.year}`] as [string, string]),
+        // The blurb leads, so an agent choosing among the shelf reads what a
+        // theme looks like before where it sits.
+        ...m.themes.map((t) => [t.name, `${t.blurb} (${t.group}, ${t.era} ${t.year})`] as [string, string]),
       ]);
+      // Theme files list as their path (y2k/aqua), but get_theme and add take
+      // the id, and meta is keyed by id, so the listing names the id.
+      const ids = new Map(Object.entries(THEMES).map(([id, path]) => [path, id]));
+      if (items.themes) items.themes = items.themes.map((n) => ids.get(n) ?? n);
       const kinds = args.kind ? { [args.kind]: items[args.kind] ?? [] } : items;
       const lines = Object.entries(kinds).map(
         ([kind, names]) =>
@@ -174,7 +180,7 @@ const TOOLS: Tool[] = [
       const tokens = readFileSync(join(root, `themes/${path}.tokens.css`), "utf8");
       const doc = meta(root).themes.find((t) => t.name === args.name);
       return [
-        doc ? `${args.name}: ${doc.group}, ${doc.era} ${doc.year}` : args.name,
+        doc ? `${args.name}: ${doc.blurb} (${doc.group}, ${doc.era} ${doc.year})` : args.name,
         "",
         "Turn it on:",
         `  @import "./components/mitame/themes/base.css";`,

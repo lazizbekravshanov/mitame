@@ -613,6 +613,7 @@
       "group": "Eras",
       "era": "Vintage",
       "year": "1984",
+      "blurb": "The original Macintosh in one bit black and white, where depth comes from dither patterns and selection inverts.",
       "css": "themes/vintage/system.css"
     },
     {
@@ -621,6 +622,7 @@
       "group": "Eras",
       "era": "Vintage",
       "year": "1997",
+      "blurb": "Mac OS 8 and 9: flat gray, 1px black outlines, hard shadows, square corners and a graphite dark mode.",
       "css": "themes/vintage/platinum.css"
     },
     {
@@ -629,6 +631,7 @@
       "group": "Eras",
       "era": "Y2K",
       "year": "2001",
+      "blurb": "Lickable gel buttons, pinstripes, yellow help tags and smoky notifications, with a midnight dark mode.",
       "css": "themes/y2k/aqua.css"
     },
     {
@@ -637,6 +640,7 @@
       "group": "Eras",
       "era": "Y2K",
       "year": "2009",
+      "blurb": "Glossy glass, saturated sky blues and wet highlights on every control, Vista by way of a stock photo.",
       "css": "themes/y2k/aero.css"
     },
     {
@@ -645,6 +649,7 @@
       "group": "Eras",
       "era": "Now",
       "year": "2026",
+      "blurb": "Frosted glass with a bright rim light, deep soft shadows and one glossy gel shine on the primary button.",
       "css": "themes/now/liquid.css"
     },
     {
@@ -653,6 +658,7 @@
       "group": "Styles",
       "era": "Brutalist",
       "year": "loud",
+      "blurb": "Thick black outlines, hard offset shadows, zero radius and flat color, with buttons that slam into their own shadow.",
       "css": "themes/styles/brutalist.css"
     },
     {
@@ -661,6 +667,7 @@
       "group": "Styles",
       "era": "Urban",
       "year": "night",
+      "blurb": "Streetwear: near black with a scanline grain, acid green accent, heavy uppercase type and monospace sticker tags.",
       "css": "themes/styles/urban.css"
     },
     {
@@ -669,6 +676,7 @@
       "group": "Styles",
       "era": "Paper",
       "year": "printed",
+      "blurb": "Warm off white stock, serif headings over a quiet sans, clay accent and ink hairlines, like a well set document.",
       "css": "themes/styles/paper.css"
     },
     {
@@ -677,6 +685,7 @@
       "group": "Styles",
       "era": "Terminal",
       "year": "phosphor",
+      "blurb": "Monospace everything, bracketed buttons, inverted selection, scanlines and a blinking caret, amber on paper in light mode.",
       "css": "themes/styles/terminal.css"
     },
     {
@@ -685,6 +694,7 @@
       "group": "Styles",
       "era": "Neon",
       "year": "city",
+      "blurb": "Deep violet black with magenta and cyan glow, blurred halos and a switch that actually glows when it is on.",
       "css": "themes/styles/neon.css"
     },
     {
@@ -693,6 +703,7 @@
       "group": "Styles",
       "era": "Sumi",
       "year": "ink",
+      "blurb": "Japanese spatial minimalism: gaps either hairline fine or room sized, cut square corners and one vermilion seal per component.",
       "css": "themes/styles/sumi.css"
     },
     {
@@ -701,6 +712,7 @@
       "group": "Eras",
       "era": "Vintage",
       "year": "1995",
+      "blurb": "Gray chrome with raised and sunken 2px borders, a gradient title strip and a dotted focus rectangle.",
       "css": "themes/vintage/bevel.css"
     },
     {
@@ -709,6 +721,7 @@
       "group": "Eras",
       "era": "Y2K",
       "year": "2012",
+      "blurb": "Woven linen behind the glass, stitched edges, glossy pill controls and letterpress labels.",
       "css": "themes/y2k/linen.css"
     },
     {
@@ -717,6 +730,7 @@
       "group": "Styles",
       "era": "Pixel",
       "year": "arcade",
+      "blurb": "8 bit: hard pixel borders, no antialiasing, a four colour ramp and controls that push down two pixels when pressed.",
       "css": "themes/styles/pixel.css"
     },
     {
@@ -725,6 +739,7 @@
       "group": "Styles",
       "era": "Clay",
       "year": "soft",
+      "blurb": "Claymorphism: puffy rounded shapes, pastel ground and soft double shadows inside and out, so everything looks pressable.",
       "css": "themes/styles/clay.css"
     },
     {
@@ -733,6 +748,7 @@
       "group": "Styles",
       "era": "Blueprint",
       "year": "drafted",
+      "blurb": "Technical drawing: cyan lines on navy, a millimetre grid behind everything and dimension ticks on the focused control.",
       "css": "themes/styles/blueprint.css"
     },
     {
@@ -741,6 +757,7 @@
       "group": "Styles",
       "era": "Notebook",
       "year": "drawn",
+      "blurb": "Hand drawn: uneven borders, a ruled page, marker highlights and controls that look sketched in pencil.",
       "css": "themes/styles/notebook.css"
     },
     {
@@ -749,6 +766,7 @@
       "group": "Eras",
       "era": "Vintage",
       "year": "1977",
+      "blurb": "The 1977 beige enclosure around the screen: molded plastic keycaps that travel, a rocker switch that snaps, olive label tape, and amber lamps that only glow at night.",
       "css": "themes/vintage/module.css"
     },
     {
@@ -757,6 +775,7 @@
       "group": "Eras",
       "era": "Vintage",
       "year": "1989",
+      "blurb": "NeXTSTEP 1989: gradient lit chisel bevels, charcoal hardware, tight Helvetica, and a dock black dark mode with lighter machined faces.",
       "css": "themes/vintage/cube.css"
     },
     {
@@ -765,6 +784,7 @@
       "group": "Eras",
       "era": "Y2K",
       "year": "1998",
+      "blurb": "The 1998 personal homepage: a tiled ground, Times type, table cell bevels and links that turn purple once visited.",
       "css": "themes/y2k/homepage.css"
     },
     {
@@ -773,6 +793,7 @@
       "group": "Eras",
       "era": "Y2K",
       "year": "2006",
+      "blurb": "Opaque candy buttons in juice orange, apple green and magenta, each standing on its own wet floor reflection.",
       "css": "themes/y2k/gloss.css"
     },
     {
@@ -781,6 +802,7 @@
       "group": "Eras",
       "era": "Now",
       "year": "2014",
+      "blurb": "Flat 2014: white sheets with no borders, one indigo, and shadows that do all the separating.",
       "css": "themes/now/flatland.css"
     },
     {
@@ -789,6 +811,7 @@
       "group": "Eras",
       "era": "Now",
       "year": "2021",
+      "blurb": "The restrained dark look of 2021 developer tools: hairline borders, one soft glow in the page ground, and none on the content.",
       "css": "themes/now/glow.css"
     },
     {
@@ -797,6 +820,7 @@
       "group": "Folklore",
       "era": "Cocoa",
       "year": "cozy",
+      "blurb": "Milky pastel candy on warm dark cocoa, rounded and cozy with nothing that glares.",
       "css": "themes/folklore/cocoa.css"
     },
     {
@@ -805,6 +829,7 @@
       "group": "Folklore",
       "era": "Floe",
       "year": "arctic",
+      "blurb": "Flat arctic blue greys with icy accents, matte and opaque everywhere, cold and calm with no gloss or glow.",
       "css": "themes/folklore/floe.css"
     },
     {
@@ -813,6 +838,7 @@
       "group": "Folklore",
       "era": "Moss",
       "year": "woodland",
+      "blurb": "Low contrast forest greens on warm bark and oat beige, woodland calm that is gentle on the eyes.",
       "css": "themes/folklore/moss.css"
     },
     {
@@ -821,6 +847,7 @@
       "group": "Folklore",
       "era": "Briar",
       "year": "dusky",
+      "blurb": "Dusty rose, pine green and old gold on faded plum charcoal, a wine bar after close.",
       "css": "themes/folklore/briar.css"
     },
     {
@@ -829,6 +856,7 @@
       "group": "Folklore",
       "era": "Fang",
       "year": "spooky",
+      "blurb": "Near black purple with loud flat cartoon accents, playful spooky and poppy.",
       "css": "themes/folklore/fang.css"
     },
     {
@@ -837,6 +865,7 @@
       "group": "Folklore",
       "era": "Rainfall",
       "year": "wet",
+      "blurb": "An indigo city after the rain, where the blue accent reads like a sign reflected in wet asphalt and nothing glows.",
       "css": "themes/folklore/rainfall.css"
     },
     {
@@ -845,6 +874,7 @@
       "group": "Folklore",
       "era": "Groove",
       "year": "pressed",
+      "blurb": "Mustard, burnt orange and olive inks printed flat on paper bag brown, warm in both modes.",
       "css": "themes/folklore/groove.css"
     },
     {
@@ -853,6 +883,7 @@
       "group": "Styles",
       "era": "Riso",
       "year": "overprint",
+      "blurb": "Fluorescent pink and process blue overprinted on warm paper white, every texture painted with ink alone.",
       "css": "themes/styles/riso.css"
     },
     {
@@ -861,6 +892,7 @@
       "group": "Styles",
       "era": "Broadsheet",
       "year": "newsprint",
+      "blurb": "Cool gray newsprint with condensed gothic headlines, serif columns, hairline rules and one press red.",
       "css": "themes/styles/broadsheet.css"
     },
     {
@@ -869,6 +901,7 @@
       "group": "Styles",
       "era": "Folio",
       "year": "glossy",
+      "blurb": "The loud fashion spread, bright white gloss stock with a heavy display serif, full ink hairlines and one fuchsia lipstick mark.",
       "css": "themes/styles/folio.css"
     },
     {
@@ -877,6 +910,7 @@
       "group": "Styles",
       "era": "Archive",
       "year": "filed",
+      "blurb": "A museum catalog card in a drawer: typed metadata, hairline frames and corner ticks in warm gray on manila and bone, with one aniline violet stamp.",
       "css": "themes/styles/archive.css"
     },
     {
@@ -885,6 +919,7 @@
       "group": "Styles",
       "era": "Swiss",
       "year": "gridded",
+      "blurb": "Red, black and white on an exposed grid, with hairline rules and flush left grotesk type doing all the work.",
       "css": "themes/styles/swiss.css"
     },
     {
@@ -893,6 +928,7 @@
       "group": "Styles",
       "era": "Mercury",
       "year": "mirror",
+      "blurb": "Opaque liquid metal, mirror gradient surfaces caught by hard white highlights, parted by machined dark seams, with chrome clipped headings.",
       "css": "themes/styles/mercury.css"
     },
     {
@@ -901,6 +937,7 @@
       "group": "Styles",
       "era": "Aurora",
       "year": "drift",
+      "blurb": "Pastel washes of mint, lilac and rose drift through the page ground while every panel stays calm, quiet and legible.",
       "css": "themes/styles/aurora.css"
     },
     {
@@ -909,6 +946,7 @@
       "group": "Styles",
       "era": "Vapor",
       "year": "twilight",
+      "blurb": "Pastel pink and cyan on deep twilight purple with chrome lit headings, faint scanlines and a ruled horizon, dreamy and crisp with no glow anywhere.",
       "css": "themes/styles/vapor.css"
     },
     {
@@ -917,6 +955,7 @@
       "group": "Styles",
       "era": "Solar",
       "year": "golden",
+      "blurb": "Golden hour as an interface: cream and apricot surfaces, deep brown ink and one ember accent under long soft shadows.",
       "css": "themes/styles/solar.css"
     },
     {
@@ -925,6 +964,7 @@
       "group": "Styles",
       "era": "Milk",
       "year": "creamy",
+      "blurb": "Flat milk over cream where butter, strawberry, matcha and blueberry do all the separating, with pill shapes and not a shadow in sight.",
       "css": "themes/styles/milk.css"
     },
     {
@@ -933,6 +973,7 @@
       "group": "Styles",
       "era": "Velvet",
       "year": "midnight",
+      "blurb": "The hotel bar at midnight: warm near black, champagne gold, hairline rules and slow fades, polished and empty.",
       "css": "themes/styles/velvet.css"
     },
     {
@@ -941,6 +982,7 @@
       "group": "Styles",
       "era": "Abyss",
       "year": "sunken",
+      "blurb": "The deep ocean trench: near total black lit only by a few tiny bioluminescent teal creatures.",
       "css": "themes/styles/abyss.css"
     },
     {
@@ -949,6 +991,7 @@
       "group": "Styles",
       "era": "Academia",
       "year": "candlelit",
+      "blurb": "The library after dark, oxblood leather and candle gold on grained paper, and aged parchment with walnut ink by day.",
       "css": "themes/styles/academia.css"
     },
     {
@@ -957,6 +1000,7 @@
       "group": "Styles",
       "era": "Gothic",
       "year": "blackletter",
+      "blurb": "Blackletter headlines in ink and rubric red on a clean modern page.",
       "css": "themes/styles/gothic.css"
     },
     {
@@ -965,6 +1009,7 @@
       "group": "Styles",
       "era": "Candy",
       "year": "toybox",
+      "blurb": "Loud toy box plastic in blue, yellow, red and green, every fill wearing a thick sticker rim of its own hue, fat pill shapes, and motion that bounces past its stop.",
       "css": "themes/styles/candy.css"
     },
     {
@@ -973,6 +1018,7 @@
       "group": "Styles",
       "era": "Dial",
       "year": "machined",
+      "blurb": "Matte brushed aluminum plates with machined edges, knurled toggle caps, a little stitched leather and one vermilion pointer, like a precision instrument panel.",
       "css": "themes/styles/dial.css"
     },
     {
@@ -981,6 +1027,7 @@
       "group": "Styles",
       "era": "Transit",
       "year": "wayfinding",
+      "blurb": "Station signage in sign green and sign blue: solid color panels with bold white type, pill buttons, tabs and toasts, and hairline rules that run toward where you are going.",
       "css": "themes/styles/transit.css"
     },
     {
@@ -989,6 +1036,7 @@
       "group": "Styles",
       "era": "Eink",
       "year": "grayscale",
+      "blurb": "Grayscale reader calm on paper white or true black, a real gray ramp, soft book serif reading type, zero motion, and one thick ink focus outline as the only loud thing.",
       "css": "themes/styles/eink.css"
     },
     {
@@ -997,6 +1045,7 @@
       "group": "Styles",
       "era": "Steel",
       "year": "plated",
+      "blurb": "Solid matte gray plates with hairline seams, zero radius, and one engineering blue that only ever appears as a fill.",
       "css": "themes/styles/steel.css"
     }
   ]
