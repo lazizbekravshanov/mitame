@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { THEMES } from "../cli/registry";
 import { components } from "../site/src/data/components";
+import { scopeTheme, scopeThemeImports } from "../site/src/lib/scope-themes";
+import { transform } from "lightningcss";
 
 const root = join(import.meta.dirname, "..");
 
@@ -20,6 +22,43 @@ describe("the site loads every theme", () => {
     for (const [name, path] of Object.entries(THEMES)) {
       expect(css, name).toContain(`registry/themes/${path}.css`);
     }
+  });
+});
+
+describe("theme scoping on the site", () => {
+  // The themes page nests a preview of every theme inside a page set in
+  // another. The site loads each theme inside @scope so the page theme stops at
+  // the preview; scripts/capture.mjs nesting checks the rendered result.
+  const siteCss = join(root, "site/src/styles/site.css");
+  const decls = (css: string) =>
+    [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(?<=[{;])\s*(-?-?[a-z][-a-z0-9]*\s*:[^;{}]+)(?=[;}])/g)]
+      .map((m) => m[1]!.replace(/\s+/g, " ").trim())
+      .sort();
+
+  it("inlines every theme site.css imports, so none loads unscoped", () => {
+    const seen: string[] = [];
+    const out = scopeThemeImports(readFileSync(siteCss, "utf8"), siteCss, (f) => seen.push(f));
+    for (const [name, path] of Object.entries(THEMES)) {
+      expect(out, name).not.toContain(`registry/themes/${path}.css`);
+      expect(out, name).toContain(`@scope ([data-theme="${name}"]) to ([data-theme]:not([data-theme="${name}"]))`);
+      expect(seen, name).toContain(join(root, "registry/themes", `${path}.css`));
+    }
+  });
+
+  it.each(Object.entries(THEMES))("%s keeps every declaration and every selector is pinned to its scope root", (name, path) => {
+    const file = join(root, "registry/themes", `${path}.css`);
+    const css = readFileSync(file, "utf8");
+    const tokens = (imp: string) => readFileSync(join(file, "..", imp), "utf8");
+    const scoped = scopeTheme(name, css, tokens, file);
+    const tokenCss = css.match(/@import\s+"([^"]+)"/)?.[1];
+    expect(decls(scoped)).toEqual(decls((tokenCss ? tokens(tokenCss) : "") + css));
+    expect(scoped).not.toContain(`:where([data-theme="${name}"]`);
+    expect(() => transform({ filename: file, code: Buffer.from(scoped), errorRecovery: false })).not.toThrow();
+  });
+
+  it("refuses a rule it cannot scope instead of dropping it", () => {
+    const css = `@layer components { .stray { color: red; } }`;
+    expect(() => scopeTheme("aqua", css, () => "")).toThrow(/cannot be scoped/);
   });
 });
 
