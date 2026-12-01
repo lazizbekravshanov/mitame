@@ -1,0 +1,292 @@
+/*
+ * mitame theme: Styles / gothic
+ *
+ * Blackletter display on a clean modern layout, headlines only. Card and
+ * dialog titles are set in a textura stack (--mi-font-display names
+ * UnifrakturMaguntia first, with a bookish serif standing in when it is
+ * absent); body copy and every control keep a plain modern sans, the way a
+ * rubricated page sets one dramatic initial over calm text. The ornament is
+ * sharp and drawn, never worded: ink hairlines, a rubric red that marks the
+ * primary action, the checked control, the active tab and the focus ring,
+ * and a small red diamond before the dialog title and the menu label. The
+ * dialog, the one page shown large, carries a red fillet ruled just inside
+ * its ink frame. Nothing is rounded, nothing is textured, nothing glows.
+ *
+ * Light is the scriptorium page in daylight: violet black ink on clean cool
+ * parchment white, quiet hairlines, the rubric at full manuscript depth.
+ * Dark is the night office: the same page inverted to a violet black ground,
+ * unbleached vellum ink, panels one shade up from the nave and the rubric
+ * brightened to an ember so it still signals against the dark.
+ *
+ * Neighbors: swiss is grid rational with a red accent and grotesk type;
+ * gothic is dramatic display on the same cleanliness, and its red is the
+ * voice of the primary action, not only a signal. academia is the warm
+ * textured library; gothic is ink and rubric with no texture at all. The
+ * library ships no font files, so bring your own blackletter: the docs site
+ * loads UnifrakturMaguntia (OFL) for previews.
+ * Tokens are authored in the repo (gothic.tokens.css).
+ */
+@import "./gothic.tokens.css";
+
+@layer components {
+  :where([data-theme="gothic"]) {
+    --mi-slider-track-h: 2px;
+    /* A page turns; it does not bounce. */
+    --mi-ease: cubic-bezier(0.3, 0, 0.1, 1);
+    /* The one dramatic voice: a textura for headlines, and a deliberate
+       bookish serif when the webfont is not loaded. */
+    --mi-font-display: "UnifrakturMaguntia", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* The quiet hairline every frame is ruled with. */
+    --mi-hair: 1px solid var(--mi-border);
+    /* Focus is the rubricator's frame: a sharp two step ring in red. */
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+  }
+
+  /* ---------- Type: blackletter headlines over a calm sans ---------- */
+  /* The textura carries one weight; a synthetic bold would smear it, and the
+     serif fallback reads deliberate at the same regular weight. */
+  :where([data-theme="gothic"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-family: var(--mi-font-display);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+  /* The rubric diamond before the biggest line, glyph level, never a word. */
+  :where([data-theme="gothic"]) [data-slot="dialog-title"]::before {
+    content: "\25C6\00A0";
+    color: var(--mi-accent);
+    font-size: 0.4em;
+  }
+  :where([data-theme="gothic"]) [data-slot="menu-label"]::before {
+    content: "\25C6\00A0";
+    color: var(--mi-accent);
+    font-size: 0.7em;
+  }
+  :where([data-theme="gothic"]) :is([data-slot="field-label"], [data-slot="menu-label"]) {
+    font-size: var(--mi-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mi-fg);
+  }
+  :where([data-theme="gothic"]) ::selection {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+
+  /* ---------- Buttons: the rubric is the primary voice ---------- */
+  :where([data-theme="gothic"]) .mi-button {
+    border: 1px solid var(--mi-fg-muted);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 600;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease),
+      border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="gothic"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="gothic"]) .mi-button[data-variant="danger"] {
+    background: var(--mi-danger);
+    border-color: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="gothic"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="gothic"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Surfaces: ruled frames on clean stock ---------- */
+  :where([data-theme="gothic"])
+    :is([data-slot="card"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: 0 16px 40px -28px var(--mi-glass-shadow);
+  }
+  /* The one page shown large: an ink frame with a red fillet ruled inside. */
+  :where([data-theme="gothic"]) [data-slot="dialog-panel"] {
+    border: 1px solid var(--mi-fg);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    outline: 1px solid color-mix(in oklab, var(--mi-accent) 70%, transparent);
+    outline-offset: -6px;
+    box-shadow: 0 24px 56px -24px var(--mi-glass-shadow);
+  }
+  /* Night falls on the nave; literal colours because ::backdrop cannot be
+     trusted with custom properties. */
+  :where([data-theme="gothic"]) [data-slot="dialog"]::backdrop {
+    background: linear-gradient(180deg, rgb(10 7 15 / 0.55), rgb(10 7 15 / 0.78));
+  }
+  :where([data-theme="gothic"]) [data-slot="dialog-close-icon"] {
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Items: a focused line is rubricated ---------- */
+  :where([data-theme="gothic"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: 0; }
+  :where([data-theme="gothic"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="gothic"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="gothic"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="gothic"]) [data-slot="menu-separator"] { background: var(--mi-border); }
+  :where([data-theme="gothic"]) [data-slot="select-item-check"] { color: var(--mi-accent); opacity: 1; }
+  /* On the rubricated row the mark flips to paper, or red would sit on red. */
+  :where([data-theme="gothic"]) [data-slot="select-item"]:focus [data-slot="select-item-check"] { color: var(--mi-accent-fg); }
+
+  /* ---------- Inputs: a ruled line, framed in red when it is live ---------- */
+  :where([data-theme="gothic"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: 1px solid var(--mi-fg-muted);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="gothic"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: inset 0 0 0 1px var(--mi-accent);
+  }
+  :where([data-theme="gothic"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    border-color: var(--mi-danger);
+    box-shadow: inset 0 0 0 1px var(--mi-danger);
+  }
+  :where([data-theme="gothic"]) [data-slot="field-error"] { font-weight: 600; }
+  :where([data-theme="gothic"]) [data-slot="select-chevron"] { color: var(--mi-fg); }
+
+  /* ---------- Checkbox and switch: checked means rubricated ---------- */
+  :where([data-theme="gothic"]) [data-slot="checkbox-box"] {
+    border: 1px solid var(--mi-fg-muted);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="gothic"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="gothic"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="gothic"]) [data-slot="switch-track"] {
+    border: 1px solid var(--mi-fg-muted);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    transition: background-color var(--mi-duration) var(--mi-ease), border-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="gothic"]) [data-slot="switch-thumb"] {
+    border-radius: 0;
+    background: var(--mi-fg-muted);
+    box-shadow: none;
+    transition: transform var(--mi-duration) var(--mi-ease), background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="gothic"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="gothic"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    background: var(--mi-accent-fg);
+  }
+  :where([data-theme="gothic"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: a ruled hairline read by a red mark ---------- */
+  :where([data-theme="gothic"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    background: linear-gradient(90deg, var(--mi-fg) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 30%, var(--mi-bg)) var(--mi-slider-fill));
+  }
+  :where([data-theme="gothic"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    background: linear-gradient(90deg, var(--mi-fg) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 30%, var(--mi-bg)) var(--mi-slider-fill));
+  }
+  :where([data-theme="gothic"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 0;
+    border-radius: 0;
+    background: var(--mi-accent);
+  }
+  :where([data-theme="gothic"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 0;
+    border-radius: 0;
+    background: var(--mi-accent);
+  }
+  :where([data-theme="gothic"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="gothic"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="gothic"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: the red bar under the chosen heading ---------- */
+  :where([data-theme="gothic"]) [data-slot="tabs-list"] {
+    padding: 0;
+    border: 0;
+    border-bottom: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="gothic"]) [data-slot="tabs-trigger"] {
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg-muted);
+    font-weight: 600;
+  }
+  :where([data-theme="gothic"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: transparent;
+    color: var(--mi-fg);
+    box-shadow: inset 0 -2px 0 0 var(--mi-accent);
+  }
+  :where([data-theme="gothic"]) [data-slot="tabs-trigger"]:focus-visible { outline: 2px solid var(--mi-accent); outline-offset: -2px; }
+
+  /* ---------- Tooltip and toast ---------- */
+  :where([data-theme="gothic"]) [data-slot="tooltip"] {
+    border-radius: 0;
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-weight: 500;
+  }
+  /* A toast is a marginal note: its rubric runs down the margin. */
+  :where([data-theme="gothic"]) [data-slot="toast"] { border-left: 3px solid var(--mi-fg); }
+  :where([data-theme="gothic"]) [data-slot="toast"][data-variant="error"] { border-left-color: var(--mi-danger); }
+  :where([data-theme="gothic"]) [data-slot="toast"][data-variant="success"] { border-left-color: var(--mi-success); }
+  :where([data-theme="gothic"]) [data-slot="toast"][data-variant="warning"] { border-left-color: var(--mi-warning); }
+  :where([data-theme="gothic"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="gothic"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="gothic"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+  :where([data-theme="gothic"]) [data-slot="toast-title"] { font-weight: 700; }
+  :where([data-theme="gothic"]) [data-slot="toast-action"] {
+    border: 1px solid var(--mi-fg);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 600;
+  }
+
+  @media (hover: hover) {
+    :where([data-theme="gothic"]) .mi-button:hover:not(:disabled) {
+      background: var(--mi-fg);
+      border-color: var(--mi-fg);
+      color: var(--mi-bg);
+    }
+    :where([data-theme="gothic"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 85%, var(--mi-fg));
+      border-color: color-mix(in oklab, var(--mi-accent) 85%, var(--mi-fg));
+      color: var(--mi-accent-fg);
+    }
+    :where([data-theme="gothic"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-danger) 85%, var(--mi-fg));
+      border-color: color-mix(in oklab, var(--mi-danger) 85%, var(--mi-fg));
+      color: var(--mi-accent-fg);
+    }
+    :where([data-theme="gothic"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 8%, transparent);
+      color: var(--mi-fg);
+    }
+  }
+}
