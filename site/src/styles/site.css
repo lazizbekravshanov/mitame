@@ -422,12 +422,15 @@ body {
 
 /* ---------- Docs text ---------- */
 .prose { font-size: 15px; line-height: 1.7; color: var(--mi-fg); }
-.prose h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; }
-.prose h2 { font-size: 21px; margin: 40px 0 12px; letter-spacing: -0.01em; }
-.prose h3 { font-size: 16px; margin: 28px 0 8px; }
-.prose p { margin: 0 0 14px; }
-.prose ul { margin: 0 0 14px; padding-left: 20px; }
-.prose li { margin: 4px 0; }
+/* A live demo sits inside the article but is not article text. These rules are
+   unlayered, so without the not-prose fence they beat every theme and push a
+   card title around (blueprint drew its title block over the description). */
+.prose h1:not(:where(.not-prose *)) { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; }
+.prose h2:not(:where(.not-prose *)) { font-size: 21px; margin: 40px 0 12px; letter-spacing: -0.01em; }
+.prose h3:not(:where(.not-prose *)) { font-size: 16px; margin: 28px 0 8px; }
+.prose p:not(:where(.not-prose *)) { margin: 0 0 14px; }
+.prose ul:not(:where(.not-prose *)) { margin: 0 0 14px; padding-left: 20px; }
+.prose li:not(:where(.not-prose *)) { margin: 4px 0; }
 .lede { font-size: 17px; color: var(--mi-fg-muted); }
 
 .props { width: 100%; border-collapse: collapse; font-size: 14px; }
