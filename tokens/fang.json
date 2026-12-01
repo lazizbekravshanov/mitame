@@ -4,11 +4,11 @@
   "collection": "fang",
   "modes": ["light", "dark"],
   "tokens": [
-    {"name": "color/bg", "type": "COLOR", "values": {"light": "#F7F6FB", "dark": "#191121"}},
+    {"name": "color/bg", "type": "COLOR", "values": {"light": "#F6F4FE", "dark": "#191121"}},
     {"name": "color/fg", "type": "COLOR", "values": {"light": "#24182E", "dark": "#EEEBF4"}},
     {"name": "color/fg-muted", "type": "COLOR", "values": {"light": "#5D5479", "dark": "#A6A0BE"}},
     {"name": "color/accent", "type": "COLOR", "values": {"light": "#7139CB", "dark": "#A383FF"}},
-    {"name": "color/accent-fg", "type": "COLOR", "values": {"light": "#F7F6FB", "dark": "#191121"}},
+    {"name": "color/accent-fg", "type": "COLOR", "values": {"light": "#F6F4FE", "dark": "#191121"}},
     {"name": "color/danger", "type": "COLOR", "values": {"light": "#AF2843", "dark": "#FF6281"}},
     {"name": "color/success", "type": "COLOR", "values": {"light": "#0B7643", "dark": "#31D78C"}},
     {"name": "color/warning", "type": "COLOR", "values": {"light": "#915C08", "dark": "#F79C49"}},
