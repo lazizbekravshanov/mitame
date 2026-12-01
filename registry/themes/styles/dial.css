@@ -1,0 +1,420 @@
+/*
+ * mitame theme: Styles / dial
+ * Modern precision hardware, worn lightly on a clean base. The page stays
+ * plain; the plates on it are matte brushed aluminum, the grain painted as
+ * fine repeating hairlines of uneven pitch plus one broad satin sheen across
+ * the brushing, never a mirror. Every plate has a machined edge: a dark seam,
+ * a lit chamfer along the top inside and a soft fall below. Leather appears in
+ * three places only, each sewn with a cream thread: the tab strap, the bezel
+ * around the dialog's faceplate and the tooltip tag. Keys are brushed caps
+ * that press through shading alone; the switch and the slider ride knurled
+ * aluminum caps whose light moves with the throw, so a toggle reads as a lever
+ * without changing shape. One vermilion pointer does all the signalling.
+ * Light is the bench by day: satin plates on a warm gray ground and espresso
+ * leather. Dark is the same instrument at night: anodized gunmetal plates,
+ * a pewter slot under a black cap, the pointer lit. mercury is mirror polish
+ * spectacle; dial is matte. linen stitches every sheet of 2012 cloth; dial
+ * stitches only its leather. module is molded beige plastic; dial is milled
+ * metal. steel is flat unbrushed plates with one blue fill; dial is grained,
+ * chamfered and warm. Tokens are authored in repo (dial.tokens.css).
+ */
+@import "./dial.tokens.css";
+
+@layer components {
+  :where([data-theme="dial"]) {
+    --mi-slider-track-h: 6px;
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    /* A crisp machine ease, and a detent with a hair of overshoot for the throw. */
+    --mi-ease: cubic-bezier(0.2, 0, 0, 1);
+    --mi-detent: cubic-bezier(0.3, 1.3, 0.6, 1);
+    font-variant-numeric: tabular-nums;
+
+    /* The brushing: three hairline passes at 3, 5 and 13px pitch, so the
+       streaks never settle into a regular stripe. Painted, not an image. */
+    --mi-brush-hi: rgb(255 255 255 / 0.6);
+    --mi-brush-lo: rgb(26 27 29 / 0.035);
+    --mi-brush:
+      repeating-linear-gradient(180deg, var(--mi-brush-hi) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(180deg, var(--mi-brush-lo) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(180deg, transparent 0 7px, var(--mi-brush-lo) 7px 8px, transparent 8px 13px);
+    /* Brushed metal throws its light across the grain, as one broad band. */
+    --mi-sheen-ink: rgb(255 255 255 / 0.55);
+    --mi-sheen: linear-gradient(100deg, transparent 8%, var(--mi-sheen-ink) 46%, transparent 84%);
+    /* The same grain anodized under a colour, faint enough to leave the fill. */
+    --mi-brush-tint: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px);
+
+    /* The machined edge: lit chamfer on top, a dark line under, a soft fall. */
+    --mi-chamfer-lo: rgb(26 27 29 / 0.1);
+    --mi-chamfer: inset 0 1px 0 var(--mi-glass-highlight), inset 0 -1px 0 var(--mi-chamfer-lo);
+    --mi-fall: 0 1px 1px var(--mi-glass-edge), 0 12px 28px -16px var(--mi-glass-shadow);
+    --mi-key-drop: rgb(26 27 29 / 0.2);
+    --mi-key: var(--mi-chamfer), 0 1px 2px var(--mi-key-drop);
+    /* A key is milled a shade brighter than the plate it stands on. */
+    --mi-key-face: #F9F9F7;
+    /* A press is shading only: the lit chamfer goes, a shadow falls inside. */
+    --mi-press-ink: rgb(26 27 29 / 0.28);
+    --mi-pressed: inset 0 1px 3px var(--mi-press-ink), inset 0 -1px 0 var(--mi-glass-highlight);
+
+    /* Leather and thread keep their dye in any light. */
+    --mi-leather: #2B201A;
+    --mi-leather-rim: #140E0B;
+    --mi-leather-ink: #F1E8DA;
+    --mi-leather-muted: #CDBBA3;
+    --mi-stitch: #C9AE86;
+    --mi-leather-grain:
+      radial-gradient(rgb(0 0 0 / 0.22) 0.6px, transparent 1.2px) 0 0 / 3px 3px,
+      radial-gradient(rgb(255 255 255 / 0.04) 0.6px, transparent 1.2px) 1px 2px / 5px 4px;
+
+    /* The toggle: a recessed slot and a knurled cap lit from the side it
+       leans away from, so the highlight crosses over when it throws. */
+    --mi-slot: #5A5C60;
+    --mi-cap-off: linear-gradient(90deg, #CFCFCB 0%, #F8F8F6 58%, #E2E2DE 100%);
+    --mi-cap-on: linear-gradient(270deg, #CFCFCB 0%, #F8F8F6 58%, #E2E2DE 100%);
+    --mi-cap-rim: rgb(26 27 29 / 0.35);
+    --mi-cap-catch: rgb(255 255 255 / 0.9);
+    --mi-knurl-ink: rgb(26 27 29 / 0.09);
+    --mi-knurl: repeating-linear-gradient(90deg, var(--mi-knurl-ink) 0 1px, transparent 1px 3px);
+  }
+  /* Night: the plates go to anodized gunmetal, the grain darkens instead of
+     glinting, the leather lifts a step so it still parts from the ground,
+     and the cap turns black over a pewter slot. */
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="dial"]:not([data-mode="light"])) {
+      --mi-brush-hi: rgb(255 255 255 / 0.03);
+      --mi-brush-lo: rgb(0 0 0 / 0.14);
+      --mi-sheen-ink: rgb(255 255 255 / 0.045);
+      --mi-chamfer-lo: rgb(0 0 0 / 0.45);
+      --mi-key-drop: rgb(0 0 0 / 0.6);
+      --mi-key-face: #2E3033;
+      --mi-press-ink: rgb(0 0 0 / 0.7);
+      --mi-leather: #3A2A21;
+      --mi-leather-rim: #0A0706;
+      --mi-slot: #8F8C86;
+      --mi-cap-off: linear-gradient(90deg, #1C1D1F 0%, #3A3C3F 58%, #27282A 100%);
+      --mi-cap-on: linear-gradient(270deg, #1C1D1F 0%, #3A3C3F 58%, #27282A 100%);
+      --mi-cap-rim: rgb(0 0 0 / 0.6);
+      --mi-cap-catch: rgb(255 255 255 / 0.16);
+      --mi-knurl-ink: rgb(0 0 0 / 0.32);
+    }
+  }
+  :where([data-theme="dial"][data-mode="dark"]) {
+    --mi-brush-hi: rgb(255 255 255 / 0.03);
+    --mi-brush-lo: rgb(0 0 0 / 0.14);
+    --mi-sheen-ink: rgb(255 255 255 / 0.045);
+    --mi-chamfer-lo: rgb(0 0 0 / 0.45);
+    --mi-key-drop: rgb(0 0 0 / 0.6);
+    --mi-key-face: #2E3033;
+    --mi-press-ink: rgb(0 0 0 / 0.7);
+    --mi-leather: #3A2A21;
+    --mi-leather-rim: #0A0706;
+    --mi-slot: #8F8C86;
+    --mi-cap-off: linear-gradient(90deg, #1C1D1F 0%, #3A3C3F 58%, #27282A 100%);
+    --mi-cap-on: linear-gradient(270deg, #1C1D1F 0%, #3A3C3F 58%, #27282A 100%);
+    --mi-cap-rim: rgb(0 0 0 / 0.6);
+    --mi-cap-catch: rgb(255 255 255 / 0.16);
+    --mi-knurl-ink: rgb(0 0 0 / 0.32);
+  }
+
+  /* ---------- Type: a precise grotesk, legends set in small capitals ---------- */
+  :where([data-theme="dial"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  :where([data-theme="dial"]) :is([data-slot="field-label"], [data-slot="menu-label"]) {
+    font-weight: 600;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- Plates: brushed aluminum with a machined edge ---------- */
+  :where([data-theme="dial"]) :is([data-slot="card"], [data-slot="popover-content"], [data-slot="toast"]) {
+    border: 1px solid var(--mi-glass-edge);
+    background: var(--mi-brush), var(--mi-sheen), var(--mi-glass-tint);
+    box-shadow: var(--mi-chamfer), var(--mi-fall);
+  }
+  :where([data-theme="dial"]) [data-slot="card"] { border-radius: var(--mi-radius-lg); }
+  :where([data-theme="dial"]) :is([data-slot="popover-content"], [data-slot="toast"]) { border-radius: var(--mi-radius-md); }
+
+  /* A list that scrolls would drag the grain with its rows, so menus are the
+     same plate left matte. */
+  :where([data-theme="dial"]) :is([data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-chamfer), var(--mi-fall);
+  }
+
+  /* Floating plates arrive on the machine ease: a short fade and a 2px set. */
+  :where([data-theme="dial"])
+    :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), translate var(--mi-duration-fast) var(--mi-ease),
+      display var(--mi-duration-fast) allow-discrete, overlay var(--mi-duration-fast) allow-discrete;
+    opacity: 0;
+    translate: 0 -2px;
+  }
+  :where([data-theme="dial"])
+    :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style { opacity: 0; translate: 0 -2px; }
+  }
+
+  /* ---------- Keys ---------- */
+  :where([data-theme="dial"]) :is(.mi-button, [data-slot="toast-action"]) {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-brush), var(--mi-sheen), var(--mi-key-face);
+    color: var(--mi-fg);
+    box-shadow: var(--mi-key);
+    transition: box-shadow var(--mi-duration-fast) var(--mi-ease), filter var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="dial"]) [data-slot="toast-action"] { border-radius: var(--mi-radius-sm); }
+  :where([data-theme="dial"]) :is(.mi-button, [data-slot="toast-action"]):active:not(:disabled) {
+    box-shadow: var(--mi-pressed);
+  }
+  /* Primary: the one anodized key. The colour shades at its edges only, so
+     the band where the label sits is the pointer itself. */
+  :where([data-theme="dial"]) .mi-button[data-variant="primary"] {
+    border-color: color-mix(in oklab, var(--mi-accent) 62%, black);
+    background: var(--mi-brush-tint),
+      linear-gradient(180deg, rgb(255 255 255 / 0.14) 0%, transparent 30%, transparent 70%, rgb(0 0 0 / 0.12) 100%),
+      var(--mi-accent);
+    color: var(--mi-accent-fg);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px var(--mi-key-drop);
+  }
+  :where([data-theme="dial"]) .mi-button[data-variant="danger"] {
+    border-color: color-mix(in oklab, var(--mi-danger) 62%, black);
+    background: var(--mi-brush-tint),
+      linear-gradient(180deg, rgb(255 255 255 / 0.14) 0%, transparent 30%, transparent 70%, rgb(0 0 0 / 0.12) 100%),
+      var(--mi-danger);
+    color: var(--mi-accent-fg);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px var(--mi-key-drop);
+  }
+  :where([data-theme="dial"]) .mi-button:is([data-variant="primary"], [data-variant="danger"]):active:not(:disabled) {
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+  /* A ghost is a legend on the panel with no cap under it. */
+  :where([data-theme="dial"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="dial"]) .mi-button[data-variant="ghost"]:active:not(:disabled) {
+    background: color-mix(in oklab, var(--mi-fg) 8%, transparent);
+    box-shadow: var(--mi-pressed);
+  }
+
+  /* ---------- Focus: the pointer, drawn as a ring that clears the edge ---------- */
+  :where([data-theme="dial"])
+    :is(
+      .mi-button,
+      [data-slot="toast-action"],
+      [data-slot="toast-close"],
+      [data-slot="dialog-close-icon"],
+      [data-slot="slider"]
+    ):focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+  }
+  /* A tab's ring sits on the strap around it, inside the strap's own edge. */
+  :where([data-theme="dial"]) [data-slot="tabs-trigger"]:focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 1px;
+  }
+  :where([data-theme="dial"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    border-color: var(--mi-accent);
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 1px;
+  }
+  :where([data-theme="dial"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"],
+  :where([data-theme="dial"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Wells: fields milled into the plate ---------- */
+  :where([data-theme="dial"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: 1px solid color-mix(in oklab, var(--mi-fg) 58%, transparent);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    box-shadow: inset 0 1px 2px var(--mi-press-ink);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="dial"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="dial"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+  :where([data-theme="dial"]) [data-slot="field"][data-invalid] [data-slot="field-input"]:focus-visible {
+    outline-color: var(--mi-danger);
+  }
+  :where([data-theme="dial"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Rows: the pointer marks the row it rests on ---------- */
+  :where([data-theme="dial"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-sm);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="dial"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: color-mix(in oklab, var(--mi-fg) 7%, transparent);
+    box-shadow: inset 3px 0 0 var(--mi-accent);
+  }
+  :where([data-theme="dial"]) [data-slot="menu-item"][data-variant="danger"] { color: var(--mi-danger); }
+  :where([data-theme="dial"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    box-shadow: inset 3px 0 0 var(--mi-danger);
+  }
+  /* A milled groove: a dark cut with the lit lip under it. */
+  :where([data-theme="dial"]) [data-slot="menu-separator"] {
+    background: var(--mi-glass-edge);
+    box-shadow: 0 1px 0 var(--mi-glass-highlight);
+  }
+
+  /* ---------- Checkbox: a milled pocket, filled with the pointer when set ---------- */
+  :where([data-theme="dial"]) [data-slot="checkbox-box"] {
+    border: 1px solid color-mix(in oklab, var(--mi-fg) 58%, transparent);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-accent-fg);
+    box-shadow: inset 0 1px 2px var(--mi-press-ink);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="dial"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    border-color: color-mix(in oklab, var(--mi-accent) 62%, black);
+    background: var(--mi-accent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+  }
+
+  /* ---------- Switch: a slot and a knurled cap that leans when thrown ---------- */
+  :where([data-theme="dial"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-slot);
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.45), inset 0 -1px 0 rgb(255 255 255 / 0.18);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="dial"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    background: var(--mi-brush-tint), var(--mi-accent);
+  }
+  :where([data-theme="dial"]) [data-slot="switch-thumb"] {
+    border-color: var(--mi-cap-rim);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-knurl), var(--mi-cap-off);
+    box-shadow: inset 0 1px 0 var(--mi-cap-catch), 0 1px 1px rgb(0 0 0 / 0.35), 0 2px 4px -1px rgb(0 0 0 / 0.3);
+    transition: transform var(--mi-duration) var(--mi-detent);
+  }
+  /* Thrown, the cap catches the light on its other flank. */
+  :where([data-theme="dial"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    background: var(--mi-knurl), var(--mi-cap-on);
+  }
+
+  /* ---------- Slider: a milled groove with a knurled cap riding it ---------- */
+  :where([data-theme="dial"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-slot) var(--mi-slider-fill));
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+  :where([data-theme="dial"]) [data-slot="slider"]::-moz-range-track {
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-slot) var(--mi-slider-fill));
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+  :where([data-theme="dial"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-knurl), var(--mi-cap-off);
+    /* The rim is an inset ring, so the cap keeps base's size exactly. */
+    box-shadow: inset 0 0 0 1px var(--mi-cap-rim), inset 0 2px 0 var(--mi-cap-catch), 0 1px 1px rgb(0 0 0 / 0.35),
+      0 2px 5px -1px rgb(0 0 0 / 0.3);
+  }
+  :where([data-theme="dial"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-knurl), var(--mi-cap-off);
+    box-shadow: inset 0 0 0 1px var(--mi-cap-rim), inset 0 2px 0 var(--mi-cap-catch), 0 1px 1px rgb(0 0 0 / 0.35),
+      0 2px 5px -1px rgb(0 0 0 / 0.3);
+  }
+
+  /* ---------- Tabs: a stitched leather strap holding one aluminum key ---------- */
+  :where([data-theme="dial"]) [data-slot="tabs-list"] {
+    border: 1px solid var(--mi-leather-rim);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-leather-grain), var(--mi-leather);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 0 var(--mi-glass-highlight);
+    /* The thread runs just inside the strap's edge, clear of the keys. */
+    outline: 1px dashed var(--mi-stitch);
+    outline-offset: -2px;
+  }
+  :where([data-theme="dial"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-leather-muted);
+    transition: color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="dial"]) [data-slot="tabs-trigger"][data-state="active"] {
+    color: var(--mi-fg);
+    background: var(--mi-brush), var(--mi-sheen), var(--mi-key-face);
+    box-shadow: var(--mi-key);
+  }
+
+  /* ---------- Tooltip: a leather tag ---------- */
+  :where([data-theme="dial"]) [data-slot="tooltip"] {
+    border: 1px solid var(--mi-leather-rim);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-leather-grain), var(--mi-leather);
+    color: var(--mi-leather-ink);
+    box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.45);
+  }
+
+  /* ---------- Dialog: a brushed faceplate set in a stitched leather bezel ---------- */
+  :where([data-theme="dial"]) [data-slot="dialog-panel"] {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-brush), var(--mi-sheen), var(--mi-glass-tint);
+    /* The bezel is spread shadow, so it costs the layout nothing; the thread
+       is an outline laid down the middle of it. */
+    box-shadow: var(--mi-chamfer), 0 0 0 6px var(--mi-leather), 0 0 0 7px var(--mi-leather-rim),
+      0 28px 56px -20px var(--mi-glass-shadow);
+    outline: 1px dashed var(--mi-stitch);
+    outline-offset: 3px;
+  }
+  :where([data-theme="dial"]) [data-slot="dialog"]::backdrop { background: rgb(12 11 10 / 0.5); }
+  :where([data-theme="dial"]) [data-slot="dialog"] {
+    transition: opacity var(--mi-duration) var(--mi-ease), scale var(--mi-duration) var(--mi-ease),
+      display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+    opacity: 0;
+    scale: 0.985;
+  }
+  :where([data-theme="dial"]) [data-slot="dialog"][open] {
+    opacity: 1;
+    scale: 1;
+    @starting-style { opacity: 0; scale: 0.985; }
+  }
+  :where([data-theme="dial"]) :is([data-slot="dialog-close-icon"], [data-slot="toast-close"]) {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Toast: a plate with its status lamp tinted ---------- */
+  :where([data-theme="dial"]) [data-slot="toast"] { animation: mi-dial-toast-in var(--mi-duration) var(--mi-ease); }
+  :where([data-theme="dial"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="dial"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="dial"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="dial"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  /* ---------- Hover (real pointers only, so taps never stick) ---------- */
+  @media (hover: hover) {
+    :where([data-theme="dial"]) :is(.mi-button, [data-slot="toast-action"]):hover:not(:disabled) { filter: brightness(1.03); }
+    :where([data-theme="dial"]) .mi-button:is([data-variant="primary"], [data-variant="danger"]):hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    :where([data-theme="dial"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 7%, transparent);
+    }
+    :where([data-theme="dial"]) [data-slot="tabs-trigger"]:not([data-state="active"]):hover:not(:disabled) {
+      color: var(--mi-leather-ink);
+    }
+    :where([data-theme="dial"]) :is([data-slot="dialog-close-icon"], [data-slot="toast-close"]):hover {
+      background: color-mix(in oklab, var(--mi-fg) 8%, transparent);
+    }
+  }
+
+  @keyframes mi-dial-toast-in {
+    from { opacity: 0; translate: 0 6px; }
+  }
+}
