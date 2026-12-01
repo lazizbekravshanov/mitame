@@ -44,6 +44,11 @@
 @import "../../../registry/themes/styles/abyss.css";
 @import "../../../registry/themes/styles/academia.css";
 @import "../../../registry/themes/styles/gothic.css";
+@import "../../../registry/themes/styles/candy.css";
+@import "../../../registry/themes/styles/dial.css";
+@import "../../../registry/themes/styles/transit.css";
+@import "../../../registry/themes/styles/eink.css";
+@import "../../../registry/themes/styles/steel.css";
 @import "../../../registry/themes/tailwind.css";
 @import "../../../registry/blocks/blocks.css";
 
@@ -564,6 +569,39 @@ body {
     color-mix(in oklab, var(--mi-accent) 60%, transparent) 4px,
     transparent 4px
   );
+}
+/* candy: a toy box floor scattered with tiny stickers in the four primaries. */
+[data-theme="candy"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    radial-gradient(circle at 20px 24px, color-mix(in oklab, var(--mi-accent) 22%, transparent) 0 4px, transparent 5px),
+    radial-gradient(circle at 92px 58px, color-mix(in oklab, var(--mi-danger) 20%, transparent) 0 4px, transparent 5px),
+    radial-gradient(circle at 46px 112px, color-mix(in oklab, var(--mi-success) 20%, transparent) 0 4px, transparent 5px),
+    radial-gradient(circle at 128px 140px, color-mix(in oklab, #f2b705 32%, transparent) 0 4px, transparent 5px);
+  background-size: 160px 160px;
+}
+/* dial: one brushed plate behind the instruments, fine grain and a satin sheen. */
+[data-theme="dial"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    linear-gradient(100deg, transparent 20%, color-mix(in oklab, #ffffff 7%, transparent) 46%, transparent 72%),
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 3%, transparent) 0 1px, transparent 1px 3px, color-mix(in oklab, var(--mi-fg) 2%, transparent) 3px 4px, transparent 4px 7px);
+}
+/* transit: a clean station wall with one sign green band along the head. */
+[data-theme="transit"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image: linear-gradient(180deg, var(--mi-accent) 0 6px, transparent 6px);
+}
+/* eink: a still sheet of e paper, flat and untextured. */
+[data-theme="eink"] .wallpaper {
+  background: var(--mi-bg);
+}
+/* steel: a floor of matte plates parted by hairline seams. */
+[data-theme="steel"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 8%, transparent) 0 1px, transparent 1px 160px),
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--mi-fg) 8%, transparent) 0 1px, transparent 1px 240px);
 }
 
 /* The demo stage gets its own copy of the wallpaper instead of a window onto the page one. */

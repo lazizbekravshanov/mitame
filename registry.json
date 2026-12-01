@@ -2600,6 +2600,176 @@
           "target": "@components/mitame/themes/tailwind.css"
         }
       ]
+    },
+    {
+      "name": "theme-candy",
+      "type": "registry:theme",
+      "title": "mitame candy",
+      "description": "The candy look: one CSS file of tokens and component styling, keyed by data-theme=\"candy\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/candy.css\";\nThen set the theme on the page: <html data-theme=\"candy\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/candy.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/candy.css"
+        },
+        {
+          "path": "registry/themes/styles/candy.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/candy.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-dial",
+      "type": "registry:theme",
+      "title": "mitame dial",
+      "description": "The dial look: one CSS file of tokens and component styling, keyed by data-theme=\"dial\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/dial.css\";\nThen set the theme on the page: <html data-theme=\"dial\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/dial.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/dial.css"
+        },
+        {
+          "path": "registry/themes/styles/dial.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/dial.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-transit",
+      "type": "registry:theme",
+      "title": "mitame transit",
+      "description": "The transit look: one CSS file of tokens and component styling, keyed by data-theme=\"transit\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/transit.css\";\nThen set the theme on the page: <html data-theme=\"transit\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/transit.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/transit.css"
+        },
+        {
+          "path": "registry/themes/styles/transit.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/transit.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-eink",
+      "type": "registry:theme",
+      "title": "mitame eink",
+      "description": "The eink look: one CSS file of tokens and component styling, keyed by data-theme=\"eink\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/eink.css\";\nThen set the theme on the page: <html data-theme=\"eink\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/eink.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/eink.css"
+        },
+        {
+          "path": "registry/themes/styles/eink.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/eink.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-steel",
+      "type": "registry:theme",
+      "title": "mitame steel",
+      "description": "The steel look: one CSS file of tokens and component styling, keyed by data-theme=\"steel\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/steel.css\";\nThen set the theme on the page: <html data-theme=\"steel\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/steel.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/steel.css"
+        },
+        {
+          "path": "registry/themes/styles/steel.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/steel.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
     }
   ]
 }

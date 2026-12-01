@@ -47,6 +47,11 @@ export const THEMES = [
   { id: "abyss", group: "Styles", era: "Abyss", year: "sunken", ready: true, blurb: "The trench: the deepest black on the shelf, lit only by a few tiny bioluminescent teal creatures." },
   { id: "academia", group: "Styles", era: "Academia", year: "candlelit", ready: true, blurb: "The library after dark, oxblood leather and candle gold on grained paper, and aged parchment with walnut ink by day." },
   { id: "gothic", group: "Styles", era: "Gothic", year: "blackletter", ready: true, blurb: "Blackletter headlines in ink and rubric red on a clean modern page." },
+  { id: "candy", group: "Styles", era: "Candy", year: "toybox", ready: true, blurb: "Loud toy box plastic in blue, yellow, red and green, every fill wearing a thick sticker rim of its own hue, fat pill shapes, and motion that bounces past its stop." },
+  { id: "dial", group: "Styles", era: "Dial", year: "machined", ready: true, blurb: "Matte brushed aluminum plates with machined edges, knurled toggle caps, a little stitched leather and one vermilion pointer, like a precision instrument panel." },
+  { id: "transit", group: "Styles", era: "Transit", year: "wayfinding", ready: true, blurb: "Station signage in sign green and sign blue: solid color panels with bold white type, pill buttons, tabs and toasts, and hairline rules that run toward where you are going." },
+  { id: "eink", group: "Styles", era: "Eink", year: "grayscale", ready: true, blurb: "Grayscale reader calm on paper white or true black, a real gray ramp, soft book serif reading type, zero motion, and one thick ink focus outline as the only loud thing." },
+  { id: "steel", group: "Styles", era: "Steel", year: "plated", ready: true, blurb: "Solid matte gray plates with hairline seams, zero radius, and one engineering blue that only ever appears as a fill." },
 ] as const;
 export const ERAS = THEMES.filter((t) => t.group === "Eras");
 export const STYLES = THEMES.filter((t) => t.group === "Styles");

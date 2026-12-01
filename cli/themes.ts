@@ -47,6 +47,11 @@ export const THEMES: Record<string, string> = {
   abyss: "styles",
   academia: "styles",
   gothic: "styles",
+  candy: "styles",
+  dial: "styles",
+  transit: "styles",
+  eink: "styles",
+  steel: "styles",
 };
 
 /** A theme's path under registry/themes/, without extension. */

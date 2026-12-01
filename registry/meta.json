@@ -958,6 +958,46 @@
       "era": "Gothic",
       "year": "blackletter",
       "css": "themes/styles/gothic.css"
+    },
+    {
+      "name": "candy",
+      "add": "candy",
+      "group": "Styles",
+      "era": "Candy",
+      "year": "toybox",
+      "css": "themes/styles/candy.css"
+    },
+    {
+      "name": "dial",
+      "add": "dial",
+      "group": "Styles",
+      "era": "Dial",
+      "year": "machined",
+      "css": "themes/styles/dial.css"
+    },
+    {
+      "name": "transit",
+      "add": "transit",
+      "group": "Styles",
+      "era": "Transit",
+      "year": "wayfinding",
+      "css": "themes/styles/transit.css"
+    },
+    {
+      "name": "eink",
+      "add": "eink",
+      "group": "Styles",
+      "era": "Eink",
+      "year": "grayscale",
+      "css": "themes/styles/eink.css"
+    },
+    {
+      "name": "steel",
+      "add": "steel",
+      "group": "Styles",
+      "era": "Steel",
+      "year": "plated",
+      "css": "themes/styles/steel.css"
     }
   ]
 }
