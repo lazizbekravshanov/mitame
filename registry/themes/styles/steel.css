@@ -1,0 +1,309 @@
+/*
+ * mitame theme: Styles / steel
+ *
+ * The built artifact to blueprint's drawing of one. Where blueprint is cyan
+ * line work on drafting film, steel is the finished machine: solid opaque
+ * plates in matte gray, joined by one pixel seams, machined to zero radius
+ * everywhere, even the pill token. Nothing is ruled, nothing is annotated and
+ * nothing is set in mono, because a machine carries no drawing on its skin.
+ * One functional engineering blue exists and it is always a fill, never an
+ * ink: the primary action, the checked box, the running switch, the live edge
+ * of the open tab. Spacing runs dense, the way a control panel packs its
+ * fields. A raised plate shows its thickness as a faint milled top edge and a
+ * hard one pixel drop under it, and motion is short and tool-like, because a
+ * machine settles rather than bounces. Dark mode is the same machine with the
+ * shop lights down: gunmetal plates, the same seams, the blue stepped up to
+ * stay a readable fill. Neighbors: blueprint draws the plan, steel is what got
+ * built from it; swiss is the editorial poster, steel is equipment; brutalist
+ * slams thick black outlines, steel seams plates with hairlines. Tokens are
+ * authored in the repo (steel.tokens.css).
+ */
+@import "./steel.tokens.css";
+
+@layer components {
+  :where([data-theme="steel"]) {
+    --mi-slider-track-h: 8px;
+    --mi-seam: 1px solid var(--mi-border);
+    --mi-ease: cubic-bezier(0.2, 0, 0.4, 0.9);
+    /* The milled edge: a faint light catch on the top face and a hard one
+       pixel drop beneath, which is all the thickness a matte plate shows. */
+    --mi-plate: inset 0 1px 0 0 var(--mi-glass-highlight), 0 1px 0 0 var(--mi-glass-shadow);
+  }
+
+  /* Utilitarian type: weight carries hierarchy, nothing is uppercased and
+     nothing is mono, because labels on equipment are set plain. */
+  :where([data-theme="steel"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  :where([data-theme="steel"]) :is([data-slot="field-label"], [data-slot="menu-label"]) {
+    font-weight: 600;
+    color: var(--mi-fg);
+  }
+
+  /* ---------- Buttons: plates, and the primary one is the blue fill ---------- */
+  :where([data-theme="steel"]) .mi-button {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    font-weight: 600;
+    box-shadow: var(--mi-plate);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease),
+      color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="steel"]) .mi-button[data-variant="primary"] {
+    border-color: var(--mi-accent);
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="steel"]) .mi-button[data-variant="danger"] {
+    border-color: var(--mi-danger);
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="steel"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--mi-fg-muted);
+  }
+  /* A machine settles instead of bouncing: pressing darkens the fill in place. */
+  :where([data-theme="steel"]) .mi-button:active:not(:disabled) {
+    background: color-mix(in oklab, var(--mi-glass-tint) 86%, var(--mi-fg));
+  }
+  :where([data-theme="steel"]) .mi-button[data-variant="primary"]:active:not(:disabled) {
+    background: color-mix(in oklab, var(--mi-accent) 86%, var(--mi-fg));
+  }
+  :where([data-theme="steel"]) .mi-button:focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Surfaces: opaque plates joined by seams, no glass anywhere ---------- */
+  :where([data-theme="steel"]) [data-slot="card"] {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-plate);
+  }
+  /* A floating plate sits one step higher, so its drop edge is deeper, and it
+     stays fully opaque: nothing shows through steel. */
+  :where([data-theme="steel"])
+    :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="toast"]) {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 1px 0 0 var(--mi-glass-highlight), 0 2px 0 0 var(--mi-glass-shadow);
+  }
+  :where([data-theme="steel"]) [data-slot="dialog-panel"] {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 1px 0 0 var(--mi-glass-highlight), 0 4px 0 0 var(--mi-glass-shadow);
+  }
+  /* A flat scrim, the same in both modes: no ruling, no pattern, just the
+     shop light going down behind the panel. */
+  :where([data-theme="steel"]) [data-slot="dialog"]::backdrop {
+    background: rgb(10 14 18 / 0.62);
+  }
+  :where([data-theme="steel"]) [data-slot="dialog-close-icon"] {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg-muted);
+  }
+
+  /* Overlays snap open at tool speed and do not slide. */
+  :where([data-theme="steel"])
+    :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    opacity: 0;
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), display var(--mi-duration-fast) allow-discrete,
+      overlay var(--mi-duration-fast) allow-discrete;
+  }
+  :where([data-theme="steel"])
+    :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Items: the selected row is a blue fill ---------- */
+  :where([data-theme="steel"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: 0;
+    font-weight: 500;
+  }
+  :where([data-theme="steel"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="steel"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="steel"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="steel"]) [data-slot="menu-separator"] {
+    margin-inline: 0;
+    background: var(--mi-border);
+  }
+  :where([data-theme="steel"]) [data-slot="select-item-check"] { color: var(--mi-accent-fg); }
+
+  /* ---------- Fields: recessed trays with a load bearing bottom edge ---------- */
+  :where([data-theme="steel"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: var(--mi-seam);
+    border-bottom: 2px solid var(--mi-fg-muted);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="steel"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: -2px;
+  }
+  :where([data-theme="steel"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="steel"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    border-color: var(--mi-danger);
+    border-bottom-color: var(--mi-danger);
+  }
+  :where([data-theme="steel"]) [data-slot="field-error"] { font-weight: 600; }
+  :where([data-theme="steel"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Checkbox and switch: square, and on means filled blue ---------- */
+  :where([data-theme="steel"]) [data-slot="checkbox-box"] {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="steel"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    border-color: var(--mi-accent);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="steel"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+  }
+
+  :where([data-theme="steel"]) [data-slot="switch-track"] {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    transition: background-color var(--mi-duration) var(--mi-ease), border-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="steel"]) [data-slot="switch-thumb"] {
+    border-radius: 0;
+    background: var(--mi-fg-muted);
+    box-shadow: none;
+    transition: transform var(--mi-duration) var(--mi-ease), background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="steel"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    border-color: var(--mi-accent);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="steel"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    background: var(--mi-accent-fg);
+  }
+  :where([data-theme="steel"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Slider: a machined channel, the done part filled blue ---------- */
+  :where([data-theme="steel"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-glass-tint-strong) var(--mi-slider-fill));
+  }
+  :where([data-theme="steel"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-glass-tint-strong) var(--mi-slider-fill));
+  }
+  :where([data-theme="steel"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-fg);
+  }
+  :where([data-theme="steel"]) [data-slot="slider"]::-moz-range-thumb {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-fg);
+  }
+  :where([data-theme="steel"]) [data-slot="slider"]:focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Tabs: one strip of plates, the open one carries the blue edge ---------- */
+  :where([data-theme="steel"]) [data-slot="tabs-list"] {
+    gap: 0;
+    padding: 0;
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    box-shadow: none;
+  }
+  :where([data-theme="steel"]) [data-slot="tabs-trigger"] {
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg-muted);
+    font-weight: 600;
+  }
+  :where([data-theme="steel"]) [data-slot="tabs-trigger"] + [data-slot="tabs-trigger"] { border-left: var(--mi-seam); }
+  :where([data-theme="steel"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    box-shadow: inset 0 2px 0 0 var(--mi-accent);
+  }
+  :where([data-theme="steel"]) [data-slot="tabs-trigger"]:focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: -2px;
+  }
+
+  /* ---------- Tooltip and toast: status is a painted stripe on the plate edge ---------- */
+  :where([data-theme="steel"]) [data-slot="tooltip"] {
+    border-radius: 0;
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-weight: 500;
+  }
+  :where([data-theme="steel"]) [data-slot="toast"] { border-left: 3px solid var(--mi-fg); }
+  :where([data-theme="steel"]) [data-slot="toast-title"] { font-weight: 600; }
+  :where([data-theme="steel"]) [data-slot="toast"][data-variant="success"] { border-left-color: var(--mi-success); }
+  :where([data-theme="steel"]) [data-slot="toast"][data-variant="error"] { border-left-color: var(--mi-danger); }
+  :where([data-theme="steel"]) [data-slot="toast"][data-variant="warning"] { border-left-color: var(--mi-warning); }
+  :where([data-theme="steel"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="steel"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="steel"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+  :where([data-theme="steel"]) [data-slot="toast-action"] {
+    border: var(--mi-seam);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 600;
+  }
+
+  @media (hover: hover) {
+    :where([data-theme="steel"]) .mi-button:hover:not(:disabled) { background: var(--mi-glass-tint-strong); }
+    :where([data-theme="steel"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 90%, var(--mi-fg));
+      border-color: color-mix(in oklab, var(--mi-accent) 90%, var(--mi-fg));
+    }
+    :where([data-theme="steel"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-danger) 90%, var(--mi-fg));
+      border-color: color-mix(in oklab, var(--mi-danger) 90%, var(--mi-fg));
+    }
+    :where([data-theme="steel"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 8%, transparent);
+      color: var(--mi-fg);
+    }
+    :where([data-theme="steel"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):hover:not(:disabled) {
+      border-color: var(--mi-fg-muted);
+    }
+    :where([data-theme="steel"]) [data-slot="tabs-trigger"]:hover:not(:disabled):not([data-state="active"]) { color: var(--mi-fg); }
+  }
+}
