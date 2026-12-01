@@ -38,7 +38,7 @@ mitame ships no font files. Its themes name families in a CSS stack and fall bac
 
 - **[Inter](https://github.com/rsms/inter)** — OFL-1.1, Copyright (c) 2016 The Inter Project Authors. No Reserved Font Name.
 - **[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)** — OFL-1.1, Copyright 2020 The JetBrains Mono Project Authors. No Reserved Font Name.
-- **Archivo** and **Newsreader**, loaded by the docs site from Google Fonts, both OFL-1.1.
+- The docs site loads every open family a theme names from Google Fonts, so each preview on the themes page renders in its own type. All of them are OFL-1.1: Archivo, Archivo Narrow, Bodoni Moda, Courier Prime, Fira Code, Fredoka, IBM Plex Mono, IBM Plex Sans, Inter, JetBrains Mono, Literata, Lora, Montserrat, Newsreader, Nunito, Overpass, Overpass Mono, Quicksand, Roboto, Roboto Mono, Saira, Source Serif 4, Space Grotesk, Space Mono and UnifrakturMaguntia. The site links the stylesheet; mitame itself ships none of them.
 
 Several themes also name proprietary system faces (Chicago, Geneva, Monaco, Lucida Grande, Segoe UI, Consolas) as period-correct first choices. Those are names in a fallback stack, nothing more, and every stack ends in an open or generic family.
 

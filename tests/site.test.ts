@@ -82,7 +82,14 @@ describe("era wallpapers", () => {
   it("every theme has one, or its pages fall back to a flat colour", () => {
     const css = readFileSync(join(root, "site/src/styles/site.css"), "utf8");
     for (const name of Object.keys(THEMES)) {
-      expect(css, name).toContain(`[data-theme="${name}"] .wallpaper`);
+      expect(css, name).toMatch(new RegExp(`\\[data-theme="${name}"\\] \\{\\s*--wp-`));
     }
+  });
+
+  it("are set on the theme element and inherited, so a nested preview shows its own", () => {
+    // A rule like [data-theme="aqua"] .wallpaper also paints every preview
+    // nested inside an aqua page, so the page theme's ground would leak in.
+    const css = readFileSync(join(root, "site/src/styles/site.css"), "utf8");
+    expect(css).not.toMatch(/\[data-theme="[a-z]+"\][^{,]* \.wallpaper/);
   });
 });

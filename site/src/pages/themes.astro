@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+import { ERAS, FOLKLORE, STYLES } from "../lib/theme";
 
 // Eras carry a year because the shelf is a timeline: the gap between two of
 // them on the page is drawn from the gap between them in years.
 const eras = [
   { id: "module", year: 1977, title: "Cassette futurism", text: "The molded beige enclosure around the screen, not the screen itself. Keycaps travel when pressed, the switch is a rocker that snaps, labels are olive embossing tape, and at night the amber silkscreen lights up as lamps." },
-  { id: "system", year: 1984, title: "The first one", text: "The original Macintosh: 1-bit black and white, no gray anywhere. Depth comes from dither patterns, selection inverts, nothing animates." },
+  { id: "system", year: 1984, title: "The one bit desktop", text: "The original Macintosh: 1-bit black and white, no gray anywhere. Depth comes from dither patterns, selection inverts, nothing animates." },
   { id: "cube", year: 1989, title: "The black cube", text: "NeXTSTEP on charcoal hardware: every raised face is machined by a vertical gradient and a chisel bevel, set in tight Helvetica. Dark mode is the dock at night, where the same faces come back lighter." },
   { id: "bevel", year: 1995, title: "The beveled desktop", text: "Gray chrome, raised and sunken 2px borders, a gradient title strip and a dotted focus rectangle. Every edge tells you whether it is up or down." },
   { id: "platinum", year: 1997, title: "Platinum", text: "Mac OS 8 and 9: flat gray, 1px black outlines, raised and sunken bevels, hard drop shadows, square corners and no animation. Dark mode is graphite." },
@@ -14,8 +15,8 @@ const eras = [
   { id: "gloss", year: 2006, title: "Web 2.0", text: "The startup page that copied Aqua loudly: opaque candy buttons in juice orange, apple green and magenta, each standing on its own wet floor reflection. Dark mode is the same candy on roasted espresso." },
   { id: "aero", year: 2009, title: "Frutiger Aero", text: "Glossy glass, saturated sky blues, wet highlights on every control. Vista and Windows 7 by way of a stock photo." },
   { id: "linen", year: 2012, title: "Skeuomorphic", text: "Woven linen behind the glass, stitched edges, glossy pill controls, letterpress labels and switches that look like they were sewn on." },
-  { id: "flatland", year: 2014, title: "Flat design", text: "The year the borders disappeared: white sheets on a cool grey ground, separated only by a ladder of elevation shadows. One saturated indigo does all the pointing, and nothing else gets a color." },
-  { id: "glow", year: 2021, title: "The dark tool", text: "The restrained dark tool look: hairline borders, one-step surface shifts and dense 13px type. One soft glow sits in the page ground and nowhere else, because content never glows." },
+  { id: "flatland", year: 2014, title: "Flat design", text: "The year the borders disappeared: white sheets on a cool grey ground, separated only by a ladder of elevation shadows. One saturated indigo does all the pointing, and nothing else gets a color. Keep an eye on that indigo, because the next stop takes it into the dark." },
+  { id: "glow", year: 2021, title: "Flat, after dark", text: "Seven years on, the flat page moves into the dark tool. The indigo survives and the shadow ladder does not: hairline borders, one step surface shifts and dense 13px type do the separating now. One soft glow sits in the page ground and nowhere else, because content never glows." },
   { id: "liquid", year: 2026, title: "Liquid glass", text: "Frosted glass with a bright rim light, deep soft shadows and one Aqua style shine on the primary button." },
 ];
 
@@ -29,61 +30,113 @@ const folklore = [
   { id: "groove", title: "Pressed", text: "Mustard, burnt orange and olive inks printed flat on paper bag brown. Warm in both modes, like a record sleeve that spent a decade in the sun." },
 ];
 
-const styles = [
-  { id: "brutalist", title: "Loud", text: "Thick black outlines, hard offset shadows, zero radius and flat color. Press a button and it slams into its own shadow." },
-  { id: "urban", title: "Night", text: "Streetwear: near black with a scanline grain, acid green accent, heavy uppercase type and monospace sticker tags." },
-  { id: "paper", title: "Printed", text: "Warm off-white stock, serif headings over a quiet sans, clay accent and ink hairlines. The look of a well set document." },
-  { id: "terminal", title: "Phosphor", text: "Monospace everything, bracketed buttons, inverted selection, scanlines and a blinking caret. Light mode is amber on paper." },
-  { id: "neon", title: "City", text: "Deep violet black with magenta and cyan glow, blurred halos and lit controls. The switch actually glows when it is on." },
-  { id: "sumi", title: "Ink", text: "Japanese spatial minimalism: a space scale with a hole in it, so every gap is either hairline fine or room sized. Cut square corners and one vermilion seal per component." },
-  { id: "pixel", title: "Arcade", text: "8 bit: hard pixel borders, no antialiasing, a four colour ramp and controls that push down by two pixels when you press them." },
-  { id: "clay", title: "Soft", text: "Claymorphism: puffy rounded shapes, pastel ground, soft double shadows inside and out. Everything looks pressable because everything is a cushion." },
-  { id: "blueprint", title: "Drafted", text: "Technical drawing: cyan lines on navy, a millimetre grid behind everything, monospace annotations and dimension ticks on the focused control." },
-  { id: "notebook", title: "Drawn", text: "Hand drawn: uneven borders, a ruled page, marker highlights and controls that look sketched in pencil rather than rendered." },
-  { id: "riso", title: "Overprint", text: "Risograph overprint: fluorescent pink and process blue layered on warm paper white, hard offset misregistration and the tooth of uncoated stock. Every texture is painted with ink alone." },
-  { id: "broadsheet", title: "Newsprint", text: "The daily paper on cool gray stock: condensed gothic headlines, serif columns, hairline rules and a halftone screen. One press red is spent on the primary action and nothing else." },
-  { id: "folio", title: "Glossy", text: "The loud fashion spread on bright white gloss stock: an oversized display serif, hairlines that carry full ink, and one saturated fuchsia used like a lipstick mark." },
-  { id: "archive", title: "Filed", text: "A museum catalog card in a drawer: typed metadata, hairline frames and corner ticks in warm gray on manila and bone. The one saturated thing is the aniline violet of a date stamp." },
-  { id: "swiss", title: "Gridded", text: "International Typographic Style: red, black and white on an exposed grid, hairline rules and flush left grotesk type. Hierarchy is scale and weight, and the red is a signal, never a ground." },
-  { id: "mercury", title: "Mirror", text: "Opaque liquid metal: mirror gradient surfaces caught by hard white highlights and parted by machined dark seams. Headings are clipped from the same chrome, and nothing is transparent." },
-  { id: "aurora", title: "Drift", text: "Pastel washes of mint, lilac and rose drifting through the page ground. Every panel on top stays calm, quiet and legible, so the color reads as weather, never as surface." },
-  { id: "vapor", title: "Twilight", text: "Pastel pink and cyan on deep twilight purple: chrome lit headings, faint scanlines and a ruled horizon. Dreamy but crisp, with no glow anywhere." },
-  { id: "solar", title: "Golden", text: "Golden hour as an interface: cream and apricot surfaces, deep brown ink and one ember accent. The shadows are long and soft, like late light across a desk." },
-  { id: "milk", title: "Creamy", text: "Flat milk over cream, where butter, strawberry, matcha and blueberry do all the separating. Pill shapes everywhere and not a shadow in sight." },
-  { id: "velvet", title: "Midnight", text: "The hotel bar at midnight: warm near black, champagne gold as the only accent, and a hairline rule everywhere a lesser theme would reach for a fill. Everything is polished and empty, and everything arrives as a slow fade." },
-  { id: "abyss", title: "Sunken", text: "The trench: the deepest black on the shelf, lit only by a few tiny bioluminescent teal creatures. The light is scarce on purpose, so every glint of it counts." },
-  { id: "academia", title: "Candlelit", text: "The library after dark: oxblood leather and candle gold on grained paper. By day it is aged parchment with walnut ink, the same room with the curtains open." },
-  { id: "gothic", title: "Blackletter", text: "Blackletter headlines in ink and rubric red on a clean modern page. The blackletter itself is bring your own: the theme ships a stack with serif fallbacks, and UnifrakturMaguntia (OFL) is the suggested family." },
-  { id: "candy", title: "Toybox", text: "Loud toy box plastic in blue, yellow, red and green, never softened into a pastel. Every fill wears a thick sticker rim in its own hue, the shapes are fat pills, and the motion bounces past its stop before it settles." },
-  { id: "dial", title: "Machined", text: "A precision instrument panel: matte brushed aluminum plates with machined edges, knurled caps on the toggles and a little stitched leather. One vermilion pointer does all the signalling, and at night the plates turn to anodized gunmetal." },
-  { id: "transit", title: "Wayfinding", text: "Station signage in sign green and sign blue: solid color panels with bold white type, and pill shaped buttons, tabs and toasts. The hairline rules run toward where you are going, and the row you land on points onward." },
-  { id: "eink", title: "Grayscale", text: "Grayscale reader calm on paper white or true black: a real gray ramp, soft book serif reading type and zero motion, so every change lands like a page turn. One thick ink focus outline is the only loud thing on the screen." },
-  { id: "steel", title: "Plated", text: "Solid matte gray plates joined by hairline seams and machined to zero radius everywhere. One engineering blue exists, and it only ever appears as a fill, never as ink." },
+// Styles sit in four clusters, so 29 of them scan as four short shelves.
+const clusters = [
+  {
+    key: "print",
+    name: "Print and paper",
+    text: "Ink on stock: paper, rules, grids and the marks a press leaves behind.",
+    themes: [
+      { id: "paper", title: "Printed", text: "Warm off-white stock, serif headings over a quiet sans, clay accent and ink hairlines. The look of a well set document." },
+      { id: "notebook", title: "Drawn", text: "Hand drawn: uneven borders, a ruled page, marker highlights and controls that look sketched in pencil rather than rendered." },
+      { id: "blueprint", title: "Drafted", text: "Technical drawing: cyan lines on navy, a millimetre grid behind everything, monospace annotations and dimension ticks on the focused control." },
+      { id: "riso", title: "Overprint", text: "Risograph overprint: fluorescent pink and process blue layered on warm paper white, hard offset misregistration and the tooth of uncoated stock. Every texture is painted with ink alone." },
+      { id: "broadsheet", title: "Newsprint", text: "The daily paper on cool gray stock: condensed gothic headlines, serif columns, hairline rules and a halftone screen. One press red is spent on the primary action and nothing else." },
+      { id: "folio", title: "Glossy", text: "The loud fashion spread on bright white gloss stock: an oversized display serif, hairlines that carry full ink, and one saturated fuchsia used like a lipstick mark." },
+      { id: "archive", title: "Filed", text: "A museum catalog card in a drawer: typed metadata, hairline frames and corner ticks in warm gray on manila and bone. The one saturated thing is the aniline violet of a date stamp." },
+      { id: "swiss", title: "Gridded", text: "International Typographic Style: red, black and white on an exposed grid, hairline rules and flush left grotesk type. Hierarchy is scale and weight, and the red is a signal, never a ground." },
+    ],
+  },
+  {
+    key: "material",
+    name: "Material and light",
+    text: "Surfaces you could touch, and the light falling across them.",
+    themes: [
+      { id: "clay", title: "Soft", text: "Claymorphism: puffy rounded shapes, pastel ground, soft double shadows inside and out. Everything looks pressable because everything is a cushion." },
+      { id: "mercury", title: "Mirror", text: "Opaque liquid metal: mirror gradient surfaces caught by hard white highlights and parted by machined dark seams. Headings are clipped from the same chrome, and nothing is transparent." },
+      { id: "aurora", title: "Drift", text: "Pastel washes of mint, lilac and rose drifting through the page ground. Every panel on top stays calm, quiet and legible, so the color reads as weather, never as surface." },
+      { id: "vapor", title: "Twilight", text: "Pastel pink and cyan on deep twilight purple: chrome lit headings, faint scanlines and a ruled horizon. Dreamy but crisp, with no glow anywhere." },
+      { id: "solar", title: "Golden", text: "Golden hour as an interface: cream and apricot surfaces, deep brown ink and one ember accent. The shadows are long and soft, like late light across a desk." },
+      { id: "milk", title: "Creamy", text: "Flat milk over cream, where butter, strawberry, matcha and blueberry do all the separating. Pill shapes everywhere and not a shadow in sight." },
+    ],
+  },
+  {
+    key: "mood",
+    name: "Dark and mood",
+    text: "Mostly after dark, where one colour carries the whole room.",
+    themes: [
+      { id: "terminal", title: "Phosphor", text: "Monospace everything, bracketed buttons, inverted selection, scanlines and a blinking caret. Light mode is amber on paper." },
+      { id: "neon", title: "City", text: "Deep violet black with magenta and cyan glow, blurred halos and lit controls. The switch actually glows when it is on." },
+      { id: "urban", title: "Night", text: "Streetwear: near black with a scanline grain, acid green accent, heavy uppercase type and monospace sticker tags." },
+      { id: "velvet", title: "Midnight", text: "The hotel bar at midnight: warm near black, champagne gold as the only accent, and a hairline rule everywhere a lesser theme would reach for a fill. Everything is polished and empty, and everything arrives as a slow fade." },
+      { id: "abyss", title: "Sunken", text: "The trench: the deepest black on the shelf, lit only by a few tiny bioluminescent teal creatures. The light is scarce on purpose, so every glint of it counts." },
+      { id: "academia", title: "Candlelit", text: "The library after dark: oxblood leather and candle gold on grained paper. By day it is aged parchment with walnut ink, the same room with the curtains open." },
+      { id: "gothic", title: "Blackletter", text: "Blackletter headlines in ink and rubric red on a clean modern page. The blackletter itself is bring your own: the theme ships a stack with serif fallbacks, and UnifrakturMaguntia (OFL) is the suggested family." },
+    ],
+  },
+  {
+    key: "playful",
+    name: "Playful and functional",
+    text: "Toys and tools. Each one is built around a single rule, from slamming shadows to zero motion.",
+    themes: [
+      { id: "brutalist", title: "Loud", text: "Thick black outlines, hard offset shadows, zero radius and flat color. Press a button and it slams into its own shadow." },
+      { id: "pixel", title: "Arcade", text: "8 bit: hard pixel borders, no antialiasing, a four colour ramp and controls that push down by two pixels when you press them." },
+      { id: "sumi", title: "Ink", text: "Japanese spatial minimalism: a space scale with a hole in it, so every gap is either hairline fine or room sized. Cut square corners and one vermilion seal per component." },
+      { id: "candy", title: "Toybox", text: "Loud toy box plastic in blue, yellow, red and green, never softened into a pastel. Every fill wears a thick sticker rim in its own hue, the shapes are fat pills, and the motion bounces past its stop before it settles." },
+      { id: "dial", title: "Machined", text: "A precision instrument panel: matte brushed aluminum plates with machined edges, knurled caps on the toggles and a little stitched leather. One vermilion pointer does all the signalling, and at night the plates turn to anodized gunmetal." },
+      { id: "transit", title: "Wayfinding", text: "Station signage in sign green and sign blue: solid color panels with bold white type, and pill shaped buttons, tabs and toasts. The hairline rules run toward where you are going, and the row you land on points onward." },
+      { id: "eink", title: "Grayscale", text: "Grayscale reader calm on paper white or true black: a real gray ramp, soft book serif reading type and zero motion, so every change lands like a page turn. One thick ink focus outline is the only loud thing on the screen." },
+      { id: "steel", title: "Plated", text: "Solid matte gray plates joined by hairline seams and machined to zero radius everywhere. One engineering blue exists, and it only ever appears as a fill, never as ink." },
+    ],
+  },
 ];
 
-/** The years since the previous era, turned into space on the page. */
-const spacing = (i: number) => (i === 0 ? 0 : Math.round(Math.min(132, Math.max(28, (eras[i]!.year - eras[i - 1]!.year) * 7))));
+const gap = (i: number) => (i === 0 ? 0 : eras[i]!.year - eras[i - 1]!.year);
+// 12px of extra room per year since the era before, no floor and no cap: 1 year is 12px, 7 years is 84px.
+const spacing = (i: number) => gap(i) * 12;
+
+// The page lists its own copy, so check it against theme.ts: a theme missing
+// here, or placed twice, fails the build instead of shipping invisible.
+const ids = (list: readonly { id: string }[]) => list.map((t) => t.id).sort().join(" ");
+const same = (a: readonly { id: string }[], b: readonly { id: string }[]) => ids(a) === ids(b);
+const shelves: [string, readonly { id: string }[], readonly { id: string }[]][] = [
+  ["Eras", eras, ERAS],
+  ["Folklore", folklore, FOLKLORE],
+  ["Styles", clusters.flatMap((c) => c.themes), STYLES],
+];
+for (const [name, page, source] of shelves) {
+  if (!same(page, source)) throw new Error(`themes.astro: the ${name} shelf does not match theme.ts`);
+}
+const CREDITS = "https://github.com/lazizbekravshanov/mitame/blob/main/CREDITS.md";
 ---
 
 <Base
   image="/social/og-platinum.png"
   title="Themes"
-  description="mitame themes: an era timeline from 1977 to 2026, a folklore shelf, plus nearly thirty styles. One set of React components, 49 looks."
+  description="mitame themes: an era timeline from 1977 to 2026, seven folklore moods, and 29 styles in four clusters. One set of React components, 49 looks."
 >
   <section class="mx-auto max-w-6xl px-4 py-12">
     <h1 class="m-0 text-4xl font-bold tracking-tight">Themes</h1>
     <p class="lede mt-3 max-w-2xl">
       Every component works in every theme. A theme is one CSS file keyed by <code class="inline-code">data-theme</code>, and the tokens behind it are designed in Figma or authored in repo; each token file's <code class="inline-code">$source</code> says which.
     </p>
+    <nav aria-label="Shelves" class="shelf-index mt-6">
+      <a href="#eras"><strong>{eras.length}</strong> eras, {eras[0]!.year} to {eras.at(-1)!.year}</a>
+      <a href="#folklore"><strong>{folklore.length}</strong> folklore moods</a>
+      <a href="#styles"><strong>{clusters.reduce((n, c) => n + c.themes.length, 0)}</strong> styles in {clusters.length} clusters</a>
+    </nav>
 
-    <h2 class="mt-12 mb-1 text-2xl font-bold">Eras</h2>
+    <h2 id="eras" class="shelf-title mt-14 mb-1 text-2xl font-bold">Eras</h2>
     <p class="m-0 text-mi-fg-muted">Looks that actually existed, rebuilt from memory and screenshots. The gaps down the page are the gaps in years.</p>
 
-    <ol class="era-line mt-8">
+    <ol class="era-line">
       {
         eras.map((t, i) => (
           <li class="era-stop" style={`--era-gap:${spacing(i)}px`}>
-            <p class="era-year">{t.year}</p>
+            <p class="era-year">
+              {t.year}
+              {i > 0 && <span class="era-since">{gap(i) === 1 ? "1 year later" : `${gap(i)} years later`}</span>}
+            </p>
             <div data-theme={t.id} class="era-card rounded-mi-lg overflow-hidden">
               <div class="wallpaper p-5">
                 <div class="panel p-6">
@@ -103,50 +156,68 @@ const spacing = (i: number) => (i === 0 ? 0 : Math.round(Math.min(132, Math.max(
       }
     </ol>
 
-    <h2 class="mt-16 mb-1 text-2xl font-bold">Folklore</h2>
-    <p class="m-0 mb-6 text-mi-fg-muted">Looks that keep a mood rather than a moment. Every colour is drawn from scratch, so the feeling is familiar and the values are ours.</p>
+    <h2 id="folklore" class="shelf-title mt-16 mb-1 text-2xl font-bold">Folklore</h2>
+    <p class="m-0 mb-6 max-w-2xl text-mi-fg-muted">
+      Moods from community colour schemes, rebuilt with numbers of our own. The feeling is familiar and every value is drawn again from scratch. The schemes they come from are credited in <a class="link" href={CREDITS}>CREDITS.md</a>.
+    </p>
 
-    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <ul class="folk-deck" role="list">
       {
         folklore.map((t) => (
-          <div data-theme={t.id} class="rounded-mi-lg overflow-hidden">
-            <div class="wallpaper p-4">
-              <div class="panel p-5">
+          <li data-theme={t.id}>
+            <div class="folk-band wallpaper">
+              <div class="folk-name">
                 <p class="m-0 text-sm font-semibold text-mi-fg-muted">{t.title}</p>
-                <h3 class="mt-1 mb-2 text-xl font-bold">{t.id}</h3>
-                <p class="m-0 text-sm text-mi-fg-muted">{t.text}</p>
-                <div class="mt-4 flex flex-wrap items-center gap-2">
-                  <span class="mi-button" data-slot="button" data-variant="primary" data-size="sm">Primary</span>
-                  <code class="inline-code">data-theme="{t.id}"</code>
-                </div>
+                <h3 class="m-0 text-2xl font-bold">{t.id}</h3>
+              </div>
+              <p class="folk-text m-0 text-sm text-mi-fg-muted">{t.text}</p>
+              <div class="folk-try">
+                <span class="folk-inks" aria-hidden="true">
+                  <span style="background: var(--mi-fg)" />
+                  <span style="background: var(--mi-accent)" />
+                  <span style="background: var(--mi-success)" />
+                  <span style="background: var(--mi-warning)" />
+                  <span style="background: var(--mi-danger)" />
+                </span>
+                <span class="mi-button" data-slot="button" data-variant="primary" data-size="sm">Primary</span>
+                <code class="inline-code">data-theme="{t.id}"</code>
               </div>
             </div>
-          </div>
+          </li>
         ))
       }
-    </div>
+    </ul>
 
-    <h2 class="mt-16 mb-1 text-2xl font-bold">Styles</h2>
-    <p class="m-0 mb-6 text-mi-fg-muted">Looks that are just looks. No nostalgia required.</p>
+    <h2 id="styles" class="shelf-title mt-16 mb-1 text-2xl font-bold">Styles</h2>
+    <p class="m-0 mb-8 text-mi-fg-muted">Looks that are just looks. No nostalgia required.</p>
 
-    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-      {
-        styles.map((t) => (
-          <div data-theme={t.id} class="rounded-mi-lg overflow-hidden">
-            <div class="wallpaper p-4">
-              <div class="panel p-5">
-                <p class="m-0 text-sm font-semibold text-mi-fg-muted">{t.title}</p>
-                <h3 class="mt-1 mb-2 text-xl font-bold">{t.id}</h3>
-                <p class="m-0 text-sm text-mi-fg-muted">{t.text}</p>
-                <div class="mt-4 flex flex-wrap items-center gap-2">
-                  <span class="mi-button" data-slot="button" data-variant="primary" data-size="sm">Primary</span>
-                  <code class="inline-code">data-theme="{t.id}"</code>
+    {
+      clusters.map((c) => (
+        <section class="cluster" aria-labelledby={`cluster-${c.key}`}>
+          <div class="cluster-head">
+            <h3 id={`cluster-${c.key}`} class="m-0 text-lg font-bold">{c.name}</h3>
+            <p class="cluster-count">{c.themes.length} themes</p>
+            <p class="m-0 text-sm text-mi-fg-muted">{c.text}</p>
+          </div>
+          <ul class="cluster-row" role="list" tabindex="0" aria-labelledby={`cluster-${c.key}`}>
+            {c.themes.map((t) => (
+              <li data-theme={t.id} class="style-card rounded-mi-lg overflow-hidden">
+                <div class="wallpaper h-full p-3">
+                  <div class="panel h-full p-4">
+                    <p class="m-0 text-xs font-semibold text-mi-fg-muted">{t.title}</p>
+                    <h4 class="mt-1 mb-2 text-xl font-bold">{t.id}</h4>
+                    <p class="m-0 text-sm text-mi-fg-muted">{t.text}</p>
+                    <div class="mt-4 flex flex-wrap items-center gap-2">
+                      <span class="mi-button" data-slot="button" data-variant="primary" data-size="sm">Primary</span>
+                      <code class="inline-code">data-theme="{t.id}"</code>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        ))
-      }
-    </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </section>
 </Base>
