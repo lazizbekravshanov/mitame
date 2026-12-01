@@ -596,12 +596,10 @@ body {
 [data-theme="eink"] .wallpaper {
   background: var(--mi-bg);
 }
-/* steel: a floor of matte plates parted by hairline seams. */
+/* steel: one solid matte plate, unruled. The seams belong to the parts, so the ground
+   never reads as a drawing grid like swiss or blueprint. */
 [data-theme="steel"] .wallpaper {
-  background-color: var(--mi-bg);
-  background-image:
-    repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 8%, transparent) 0 1px, transparent 1px 160px),
-    repeating-linear-gradient(90deg, color-mix(in oklab, var(--mi-fg) 8%, transparent) 0 1px, transparent 1px 240px);
+  background: var(--mi-bg);
 }
 
 /* The demo stage gets its own copy of the wallpaper instead of a window onto the page one. */
