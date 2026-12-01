@@ -1,0 +1,305 @@
+/*
+ * mitame theme: Styles / riso
+ * Risograph overprint: fluorescent pink, process blue and a scarlet ink layered
+ * on warm paper white, and the colour is the texture. Misregistration is hard
+ * zero blur offset shadows and a ghost pass behind headlines, uneven roller
+ * coverage is a faint accent wash across each surface, and the tooth of the
+ * stock is a one pixel repeating gradient. Nothing here is an image. Dark mode
+ * is the same poster taped up at night under blacklight: the paper goes violet
+ * black, the fluorescent inks lift, and the non fluorescent blue recedes, so
+ * second ink duty passes to pink. The wash and grain are published as
+ * --mi-riso-wash and --mi-riso-grain for anyone who wants the page printed on
+ * the same stock. Pairs with Space Grotesk and Space Mono; the system stacks
+ * stand in when they are not loaded.
+ * Tokens are authored in the repo (riso.tokens.css).
+ */
+@import "./riso.tokens.css";
+
+@layer components {
+  :where([data-theme="riso"]) {
+    --mi-slider-track-h: 8px;
+    --mi-ease: cubic-bezier(0.25, 0.9, 0.2, 1);
+    /* The second pass through the machine. Blue by day; at night the blue
+       barely reads, so the ghost work moves to the fluorescent pink. */
+    --mi-riso-ink2: #006FB3;
+    --mi-riso-offset: color-mix(in oklab, var(--mi-riso-ink2) 42%, transparent);
+    /* The ink plate never lands twice in the same place, so the headline
+       carries a pink pass a hair off the key plate. */
+    --mi-riso-ghost: 1.5px 1px 0 color-mix(in oklab, var(--mi-accent) 55%, transparent);
+    /* The tooth of uncoated stock, drawn rather than photographed. */
+    --mi-riso-grain: repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 4%, transparent) 0 1px, transparent 1px 3px);
+    /* The roller lays more ink at one edge of the sheet than the other. */
+    --mi-riso-wash: linear-gradient(118deg, color-mix(in oklab, var(--mi-accent) 7%, transparent), transparent 55%);
+    --mi-riso-line: 1.5px solid var(--mi-fg);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-riso-ink2);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="riso"]:not([data-mode="light"])) {
+      --mi-riso-ink2: var(--mi-accent);
+      --mi-riso-offset: color-mix(in oklab, var(--mi-accent) 48%, transparent);
+    }
+  }
+  :where([data-theme="riso"][data-mode="dark"]) {
+    --mi-riso-ink2: var(--mi-accent);
+    --mi-riso-offset: color-mix(in oklab, var(--mi-accent) 48%, transparent);
+  }
+
+  /* ---------- Type: grotesk headlines printed twice, mono captions ---------- */
+  :where([data-theme="riso"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-shadow: var(--mi-riso-ghost);
+  }
+  :where([data-theme="riso"]) [data-slot="card-description"] { font-size: var(--mi-text-sm); }
+  :where([data-theme="riso"]) [data-slot="field-label"] {
+    font-family: var(--mi-font-mono);
+    font-size: var(--mi-text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="riso"]) [data-slot="menu-label"] {
+    font-family: var(--mi-font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Buttons: a keyline plate, the pink one printed over twice ---------- */
+  :where([data-theme="riso"]) .mi-button {
+    border: var(--mi-riso-line);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 700;
+    box-shadow: 2px 2px 0 0 var(--mi-riso-offset);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="riso"]) .mi-button[data-variant="primary"] {
+    /* A touch more coverage at the leading edge, then the full pink plate. */
+    background: linear-gradient(104deg, color-mix(in oklab, var(--mi-glass-highlight) 14%, transparent), transparent 45%), var(--mi-accent);
+    color: var(--mi-accent-fg);
+    box-shadow: 3px 3px 0 0 var(--mi-riso-offset);
+  }
+  :where([data-theme="riso"]) .mi-button[data-variant="danger"] {
+    color: var(--mi-danger);
+    border-color: var(--mi-danger);
+    box-shadow: 2px 2px 0 0 color-mix(in oklab, var(--mi-danger) 42%, transparent);
+  }
+  :where([data-theme="riso"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    color: var(--mi-fg-muted);
+    box-shadow: none;
+  }
+  /* Pressing snaps the passes almost back into register. */
+  :where([data-theme="riso"]) .mi-button:active:not(:disabled) { box-shadow: 1px 1px 0 0 var(--mi-riso-offset); }
+  :where([data-theme="riso"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Surfaces: card stock, keyline, one hard pass off register ---------- */
+  :where([data-theme="riso"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: var(--mi-riso-line);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-riso-wash), var(--mi-riso-grain), var(--mi-glass-tint);
+    box-shadow: 4px 4px 0 0 var(--mi-riso-offset);
+  }
+  /* The floating sheets drift further out of register than the page they sit on. */
+  :where([data-theme="riso"]) :is([data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="menu-content"], [data-slot="select-content"]) {
+    box-shadow: 5px 5px 0 0 var(--mi-riso-offset);
+  }
+  :where([data-theme="riso"]) [data-slot="toast"] {
+    background: var(--mi-riso-wash), var(--mi-riso-grain), var(--mi-glass-tint-strong);
+  }
+  /* A ::backdrop cannot count on inheriting custom properties, so it declares
+     its own wash: thinned process blue by day, the blacklit room at night. */
+  :where([data-theme="riso"]) [data-slot="dialog"]::backdrop { background: rgb(0 47 84 / 0.38); }
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="riso"]:not([data-mode="light"])) [data-slot="dialog"]::backdrop { background: rgb(12 7 26 / 0.62); }
+  }
+  :where([data-theme="riso"][data-mode="dark"]) [data-slot="dialog"]::backdrop { background: rgb(12 7 26 / 0.62); }
+  :where([data-theme="riso"]) [data-slot="dialog-close-icon"] {
+    border: var(--mi-riso-line);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Items: the row you are on gets a flat pink plate ---------- */
+  :where([data-theme="riso"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: var(--mi-radius-sm); }
+  :where([data-theme="riso"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: color-mix(in oklab, var(--mi-accent) 28%, transparent);
+    color: var(--mi-fg);
+    /* The wash alone reads as part of the sheet; the solid bar is the cue. */
+    box-shadow: inset 3px 0 0 0 var(--mi-accent);
+  }
+  :where([data-theme="riso"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="riso"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: color-mix(in oklab, var(--mi-danger) 8%, transparent);
+    color: var(--mi-danger);
+    box-shadow: inset 3px 0 0 0 var(--mi-danger);
+  }
+  /* A perforated tear line between sections of the sheet. */
+  :where([data-theme="riso"]) [data-slot="menu-separator"] {
+    background: repeating-linear-gradient(90deg, var(--mi-border) 0 3px, transparent 3px 6px);
+  }
+
+  /* ---------- Inputs: boxes ruled on the master before printing ---------- */
+  :where([data-theme="riso"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: var(--mi-riso-line);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+  }
+  :where([data-theme="riso"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-riso-ink2);
+    box-shadow: var(--mi-ring);
+  }
+  /* A misprint, flagged in the scarlet ink and pulled off register. */
+  :where([data-theme="riso"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    border-color: var(--mi-danger);
+    box-shadow: 2px 2px 0 0 color-mix(in oklab, var(--mi-danger) 42%, transparent);
+  }
+  :where([data-theme="riso"]) [data-slot="field-error"] { font-weight: 600; }
+  :where([data-theme="riso"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Checkbox: a stamp in the second ink, pink ghost behind it ---------- */
+  :where([data-theme="riso"]) [data-slot="checkbox-box"] {
+    width: 18px;
+    height: 18px;
+    border: var(--mi-riso-line);
+    border-radius: 2px;
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-bg);
+  }
+  :where([data-theme="riso"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-riso-ink2);
+    border-color: var(--mi-riso-ink2);
+    box-shadow: 2px 2px 0 0 color-mix(in oklab, var(--mi-accent) 40%, transparent);
+  }
+  :where([data-theme="riso"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Switch: a printed slot, full pink when it is on ---------- */
+  :where([data-theme="riso"]) [data-slot="switch-track"] {
+    width: 44px;
+    height: 24px;
+    border-radius: 3px;
+    /* 16% would read as part of the sheet; the resting track is the whole
+       control, so its grey carries the 3:1 a non text boundary needs. */
+    background: color-mix(in oklab, var(--mi-fg) 55%, transparent);
+    transition: background-color var(--mi-duration) var(--mi-ease), box-shadow var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="riso"]) [data-slot="switch-thumb"] {
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--mi-bg);
+    box-shadow: none;
+    transition: transform var(--mi-duration) var(--mi-ease), background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="riso"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    background: var(--mi-accent);
+    box-shadow: 2px 2px 0 0 var(--mi-riso-offset);
+  }
+  :where([data-theme="riso"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    transform: translateX(20px);
+    background: var(--mi-accent-fg);
+  }
+  :where([data-theme="riso"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: a thick ink bar with a square bead ---------- */
+  :where([data-theme="riso"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 18%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="riso"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 18%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="riso"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: calc((var(--mi-slider-track-h) - 18px) / 2);
+    border: var(--mi-riso-line);
+    border-radius: 2px;
+    background: var(--mi-accent);
+  }
+  :where([data-theme="riso"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: var(--mi-riso-line);
+    border-radius: 2px;
+    background: var(--mi-accent);
+  }
+  :where([data-theme="riso"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="riso"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="riso"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: words on the trim line, the live one overprinted ---------- */
+  :where([data-theme="riso"]) [data-slot="tabs-list"] {
+    gap: var(--mi-space-5);
+    padding: 0;
+    border-radius: 0;
+    border-bottom: var(--mi-riso-line);
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="riso"]) [data-slot="tabs-trigger"] {
+    position: relative;
+    padding: 0 0 10px;
+    border-radius: 0;
+    color: var(--mi-fg-muted);
+    font-weight: 600;
+  }
+  :where([data-theme="riso"]) [data-slot="tabs-trigger"][data-state="active"] { color: var(--mi-fg); background: transparent; box-shadow: none; }
+  /* The pink pass lands on the trim line and its ghost lands just off it. */
+  :where([data-theme="riso"]) [data-slot="tabs-trigger"][data-state="active"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1.5px;
+    height: 3px;
+    background: var(--mi-accent);
+    box-shadow: 2px 2px 0 0 var(--mi-riso-offset);
+  }
+  :where([data-theme="riso"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip and toast: the key plate, solid ---------- */
+  :where([data-theme="riso"]) [data-slot="tooltip"] {
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-family: var(--mi-font-mono);
+    font-size: var(--mi-text-xs);
+    box-shadow: 2px 2px 0 0 color-mix(in oklab, var(--mi-accent) 55%, transparent);
+  }
+  :where([data-theme="riso"]) [data-slot="toast-title"] { font-weight: 700; text-shadow: var(--mi-riso-ghost); }
+  :where([data-theme="riso"]) [data-slot="toast-action"] {
+    border: 1.5px solid var(--mi-riso-ink2);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 700;
+  }
+  :where([data-theme="riso"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="riso"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="riso"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  @media (hover: hover) {
+    :where([data-theme="riso"]) .mi-button:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-fg) 6%, transparent); }
+    /* The second pass drifts further out of register; the ink itself holds,
+       so the plate is restated over the generic hover wash. */
+    :where([data-theme="riso"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: linear-gradient(104deg, color-mix(in oklab, var(--mi-glass-highlight) 14%, transparent), transparent 45%), var(--mi-accent);
+      box-shadow: 4px 4px 0 0 var(--mi-riso-offset);
+    }
+    :where([data-theme="riso"]) .mi-button[data-variant="danger"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-danger) 10%, transparent); }
+    :where([data-theme="riso"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { color: var(--mi-fg); }
+    :where([data-theme="riso"]) [data-slot="dialog-close-icon"]:hover { color: var(--mi-fg); }
+  }
+}
