@@ -3,26 +3,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { THEMES } from "../cli/themes.ts";
 
-export const THEMES: Record<string, string> = {
-  aqua: "y2k",
-  liquid: "now",
-  platinum: "vintage",
-  brutalist: "styles",
-  urban: "styles",
-  paper: "styles",
-  terminal: "styles",
-  neon: "styles",
-  sumi: "styles",
-  bevel: "vintage",
-  linen: "y2k",
-  pixel: "styles",
-  clay: "styles",
-  blueprint: "styles",
-  notebook: "styles",
-  system: "vintage",
-  aero: "y2k",
-};
+// Re-exported unchanged so scripts/contrast.ts and the tests keep one import
+// path for the generator's view of the theme list.
+export { THEMES };
 
 type Value = string | number;
 export interface TokenFile {
@@ -93,7 +78,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(THEMES);
   for (const name of names) {
     const era = THEMES[name];
-    if (!era) throw new Error(`Unknown theme "${name}". Add it to THEMES in scripts/build-tokens.ts.`);
+    if (!era) throw new Error(`Unknown theme "${name}". Add it to THEMES in cli/themes.ts.`);
     const file = JSON.parse(readFileSync(join(root, "tokens", `${name}.json`), "utf8")) as TokenFile;
     const out = join(root, "registry/themes", era, `${name}.tokens.css`);
     writeFileSync(out, tokensToCss(file));

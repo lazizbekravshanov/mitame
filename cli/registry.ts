@@ -1,28 +1,12 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, normalize, relative } from "node:path";
+import { THEMES as THEME_DIRS, themePath } from "./themes.ts";
 
 /** Registry kinds, matching folders under registry/. */
 export const KINDS = ["ui", "blocks", "hooks", "lib", "icons", "themes"] as const;
 
-export const THEMES: Record<string, string> = {
-  aqua: "y2k/aqua",
-  liquid: "now/liquid",
-  platinum: "vintage/platinum",
-  brutalist: "styles/brutalist",
-  urban: "styles/urban",
-  paper: "styles/paper",
-  terminal: "styles/terminal",
-  neon: "styles/neon",
-  sumi: "styles/sumi",
-  bevel: "vintage/bevel",
-  linen: "y2k/linen",
-  pixel: "styles/pixel",
-  clay: "styles/clay",
-  blueprint: "styles/blueprint",
-  notebook: "styles/notebook",
-  system: "vintage/system",
-  aero: "y2k/aero",
-};
+/** Theme id to its registry file path, derived from the one map in themes.ts. */
+export const THEMES: Record<string, string> = Object.fromEntries(Object.keys(THEME_DIRS).map((id) => [id, themePath(id)]));
 
 const EXTS = [".tsx", ".ts", ".css"];
 

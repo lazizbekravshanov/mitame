@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { add, init } from "../cli/commands";
 import { THEMES, collectFiles, listItems, localImports, resolveItem } from "../cli/registry";
+import { THEMES as SOURCE_THEMES, themePath } from "../cli/themes";
 import { THEMES as TOKEN_THEMES } from "../scripts/build-tokens";
 
 const root = join(import.meta.dirname, "../registry");
@@ -46,8 +47,12 @@ describe("registry", () => {
     expect(collectFiles(root, ["themes/y2k/aqua.css"])).toContain("themes/y2k/aqua.tokens.css");
   });
 
-  it("the CLI knows every theme the token generator builds", () => {
-    expect(Object.entries(THEMES).sort()).toEqual(Object.entries(TOKEN_THEMES).map(([n, era]) => [n, `${era}/${n}`]).sort());
+  it("derives every theme map from the one source in cli/themes.ts", () => {
+    // build-tokens re-exports the source map unchanged, so the generators and
+    // the CLI can never disagree about which themes exist.
+    expect(TOKEN_THEMES).toBe(SOURCE_THEMES);
+    expect(themePath("aqua")).toBe("y2k/aqua");
+    expect(Object.entries(THEMES).sort()).toEqual(Object.keys(SOURCE_THEMES).map((id) => [id, themePath(id)]).sort());
   });
 
   it("CSS that a component can import declares the layer order", () => {
