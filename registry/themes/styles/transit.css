@@ -139,11 +139,17 @@
     background: var(--tr-blue);
     color: var(--mi-accent-fg);
   }
-  :where([data-theme="transit"]) [data-slot="menu-item"]:focus:not([aria-disabled="true"])::after {
+  /* Every row carries the arrow unseen, so the row is the same width whether
+     or not you are on it and focus never widens the menu. Opacity rather than
+     a transparent color, because forced colors would repaint that color and
+     show an arrow on every row. */
+  :where([data-theme="transit"]) [data-slot="menu-item"]::after {
     content: "\2192";
     content: "\2192" / "";
     font-weight: 800;
+    opacity: 0;
   }
+  :where([data-theme="transit"]) [data-slot="menu-item"]:focus:not([aria-disabled="true"])::after { opacity: 1; }
   :where([data-theme="transit"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
   :where([data-theme="transit"]) [data-slot="menu-item"][data-variant="danger"]:focus {
     background: var(--tr-red);
