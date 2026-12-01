@@ -310,8 +310,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    /* The themed root itself is included: a theme may animate its own ground
+       (abyss drifts two specks there), and the kill switch must reach it. */
+    [data-theme],
     [data-theme] *,
     [data-theme] *::before,
-    [data-theme] *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+    [data-theme] *::after,
+    [data-theme]::before,
+    [data-theme]::after { transition-duration: 0s !important; animation-duration: 0s !important; }
   }
 }
