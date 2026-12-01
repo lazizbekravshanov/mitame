@@ -495,12 +495,19 @@ body {
     repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-accent) 16%, transparent) 0 1px, transparent 1px 26px);
 }
 
-/* module: the beige enclosure, lit from above, with faint molding vents. */
+/* module: the beige enclosure, lit from above and falling off below, with the
+   fine sand texture a mold leaves on plastic. The grain is two dot fields at 5
+   and 7px pitch so it never settles into rows; ruled lines read as aqua's
+   pinstripes at a glance. */
 [data-theme="module"] {
   --wp-color: var(--mi-bg);
   --wp-image:
     radial-gradient(80% 50% at 50% 0%, color-mix(in oklab, #ffffff 22%, transparent), transparent 70%),
-    repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 5%, transparent) 0 1px, transparent 1px 7px);
+    linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--mi-fg) 6%, transparent)),
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--mi-fg) 6%, transparent) 0.6px, transparent 1.1px),
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, #ffffff 8%, transparent) 0.6px, transparent 1.1px);
+  --wp-size: auto, auto, 5px 5px, 7px 7px;
+  --wp-position: 0 0, 0 0, 0 0, 3px 2px;
 }
 /* cube: the NeXT desktop, a machined gray lit from the top of the screen. */
 [data-theme="cube"] {
