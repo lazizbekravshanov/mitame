@@ -1,0 +1,326 @@
+/*
+ * mitame theme: Styles / transit
+ *
+ * Wayfinding signage, read at walking speed. Two sign panel colors do the
+ * talking as solid fills, never as tints: sign green is the way forward (the
+ * primary action, the checked box, the switch that is on, a done toast) and
+ * sign blue is information (the live tab, the selected row, the focus ring,
+ * the tooltip, the plain toast and the band across the top of a dialog).
+ * Everything else is a white sign blank with a hard edge, and the type on a
+ * panel is always white and always bold, the way a sign face is set. Buttons,
+ * tabs and toasts are pills. Rules are directional: a separator or the tab
+ * baseline starts at full ink and runs out toward where you are going, and the
+ * row you land on in a menu points onward with an arrow. Mixed case only,
+ * because signage reads word shapes at speed. Warning is the one panel with
+ * black type, an amber sign, as on a road.
+ *
+ * Dark mode is the same station at night. The ground goes to asphalt, the
+ * blanks to a dark enamel, and the panels keep their white type: they lift
+ * just far enough to stand off the asphalt while white still reads on them,
+ * the way a lit sign holds its colors after dark.
+ *
+ * Neighbors: swiss is print poster rationality in red, black and white;
+ * transit is environmental signage in green, blue and white. flatland is
+ * borderless app minimalism separated by shadow; transit is bold panel color
+ * blocking with hard edges and no shadow at all. steel puts one engineering
+ * blue on gray plates; transit blocks whole panels in sign green and sign
+ * blue. Tokens are authored in the repo (transit.tokens.css).
+ */
+@import "./transit.tokens.css";
+
+@layer components {
+  :where([data-theme="transit"]) {
+    --mi-slider-track-h: 6px;
+    --mi-ease: cubic-bezier(0.2, 0, 0, 1);
+    /* The information panel and the stop panel sit beside the tokens. The
+       stop red is the danger token as a fill; dark mode needs a deeper one
+       than the ink, so white still reads on it. */
+    --tr-blue: #0A4DA2;
+    --tr-red: #B8141F;
+    /* Warning signs carry black type in daylight and at night alike. */
+    --tr-black: #0F1813;
+    /* Focus is the blue too, but it never carries type, so at night it can
+       light up past the panel blue and read hard against the asphalt. */
+    --tr-ring: #0A4DA2;
+    --tr-edge: 2px solid var(--mi-fg);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 5px var(--tr-ring);
+  }
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="transit"]:not([data-mode="light"])) {
+      --tr-blue: #2F6BD0;
+      --tr-red: #C42B2B;
+      --tr-ring: #82AAF2;
+    }
+  }
+  :where([data-theme="transit"][data-mode="dark"]) {
+    --tr-blue: #2F6BD0;
+    --tr-red: #C42B2B;
+    --tr-ring: #82AAF2;
+  }
+
+  /* ---------- Sign type: bold, mixed case, opened up a touch ---------- */
+  :where([data-theme="transit"]) {
+    letter-spacing: 0.005em;
+  }
+  :where([data-theme="transit"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  :where([data-theme="transit"]) :is([data-slot="field-label"], [data-slot="menu-label"]) {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  :where([data-theme="transit"]) [data-slot="field-label"] { color: var(--mi-fg); }
+
+  /* ---------- Buttons: pills; green says go, a blank with an edge says maybe ---------- */
+  :where([data-theme="transit"]) .mi-button {
+    border: var(--tr-edge);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease),
+      box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="transit"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="transit"]) .mi-button[data-variant="danger"] {
+    background: var(--tr-red);
+    border-color: var(--tr-red);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="transit"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--mi-fg);
+  }
+  :where([data-theme="transit"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Surfaces: white sign blanks with hard edges, no shadow ---------- */
+  :where([data-theme="transit"]) [data-slot="card"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  :where([data-theme="transit"]) :is([data-slot="popover-content"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: var(--tr-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  /* The dialog is an information sign: a blue band across its head. */
+  :where([data-theme="transit"]) [data-slot="dialog-panel"] {
+    border: 1px solid var(--mi-border);
+    border-top: 8px solid var(--tr-blue);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  :where([data-theme="transit"]) [data-slot="dialog"]::backdrop { background: rgb(8 12 10 / 0.62); }
+  :where([data-theme="transit"]) [data-slot="dialog-close-icon"] {
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg);
+  }
+  :where([data-theme="transit"]) [data-slot="dialog-close-icon"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Items: the row you land on turns blue and points onward ---------- */
+  :where([data-theme="transit"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-sm);
+    font-weight: 600;
+  }
+  :where([data-theme="transit"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--tr-blue);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="transit"]) [data-slot="menu-item"]:focus:not([aria-disabled="true"])::after {
+    content: "\2192";
+    content: "\2192" / "";
+    font-weight: 800;
+  }
+  :where([data-theme="transit"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="transit"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--tr-red);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="transit"]) [data-slot="menu-label"] { color: var(--mi-fg-muted); }
+  /* A directional rule: full ink at the start, running out toward the end. */
+  :where([data-theme="transit"]) [data-slot="menu-separator"] {
+    background: linear-gradient(90deg, var(--mi-fg), transparent);
+  }
+  :where([data-theme="transit"]) [data-slot="select-item-check"] { color: var(--mi-accent); opacity: 1; }
+  :where([data-theme="transit"]) [data-slot="select-item"]:focus [data-slot="select-item-check"] { color: var(--mi-accent-fg); }
+
+  /* ---------- Inputs: blanks with a hard edge, blue when live ---------- */
+  :where([data-theme="transit"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: 2px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="transit"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--tr-ring);
+    box-shadow: 0 0 0 1px var(--tr-ring);
+  }
+  :where([data-theme="transit"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    border-color: var(--mi-danger);
+    box-shadow: 0 0 0 1px var(--mi-danger);
+  }
+  :where([data-theme="transit"]) [data-slot="field-error"] { font-weight: 700; }
+  :where([data-theme="transit"]) :is([data-slot="select-chevron"], [data-slot="field-icon"]) { color: var(--mi-fg); }
+
+  /* ---------- Checkbox and switch: green means on ---------- */
+  :where([data-theme="transit"]) [data-slot="checkbox-box"] {
+    border: 2px solid var(--mi-fg);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="transit"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="transit"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="transit"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-border);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="transit"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: #FFFFFF;
+    box-shadow: none;
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="transit"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+  :where([data-theme="transit"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: a route line, green where you have been ---------- */
+  :where([data-theme="transit"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-border) var(--mi-slider-fill));
+  }
+  :where([data-theme="transit"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-border) var(--mi-slider-fill));
+  }
+  :where([data-theme="transit"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: #FFFFFF;
+    box-shadow: inset 0 0 0 4px var(--mi-accent);
+  }
+  :where([data-theme="transit"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: #FFFFFF;
+    box-shadow: inset 0 0 0 4px var(--mi-accent);
+  }
+  :where([data-theme="transit"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="transit"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb {
+    box-shadow: inset 0 0 0 4px var(--mi-accent), var(--mi-ring);
+  }
+  :where([data-theme="transit"]) [data-slot="slider"]:focus-visible::-moz-range-thumb {
+    box-shadow: inset 0 0 0 4px var(--mi-accent), var(--mi-ring);
+  }
+
+  /* ---------- Tabs: pills on a directional baseline, blue for the live one ---------- */
+  :where([data-theme="transit"]) [data-slot="tabs-list"] {
+    border: 0;
+    border-bottom: 1px solid var(--mi-fg);
+    border-image: linear-gradient(90deg, var(--mi-fg), transparent) 1;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="transit"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 700;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="transit"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--tr-blue);
+    color: var(--mi-accent-fg);
+    box-shadow: none;
+  }
+  :where([data-theme="transit"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip and toasts: information panels, status by panel color ---------- */
+  :where([data-theme="transit"]) [data-slot="tooltip"] {
+    border-radius: var(--mi-radius-md);
+    background: var(--tr-blue);
+    color: var(--mi-accent-fg);
+    font-weight: 700;
+  }
+  :where([data-theme="transit"]) [data-slot="toast"] {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--tr-blue);
+    color: var(--mi-accent-fg);
+    box-shadow: none;
+  }
+  :where([data-theme="transit"]) [data-slot="toast"][data-variant="success"] { background: var(--mi-accent); }
+  :where([data-theme="transit"]) [data-slot="toast"][data-variant="error"] { background: var(--tr-red); }
+  :where([data-theme="transit"]) [data-slot="toast"][data-variant="warning"] { background: var(--mi-warning); color: var(--tr-black); }
+  :where([data-theme="transit"]) [data-slot="toast-title"] { color: var(--mi-accent-fg); font-weight: 800; }
+  :where([data-theme="transit"]) [data-slot="toast-description"] { color: var(--mi-accent-fg); font-weight: 500; }
+  :where([data-theme="transit"]) :is([data-slot="toast-icon"], [data-slot="toast-close"]) { color: var(--mi-accent-fg); }
+  :where([data-theme="transit"]) [data-slot="toast-action"] {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent-fg);
+    color: var(--tr-blue);
+    font-weight: 800;
+  }
+  :where([data-theme="transit"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-action"] { color: var(--mi-accent); }
+  :where([data-theme="transit"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-action"] { color: var(--tr-red); }
+  :where([data-theme="transit"]) [data-slot="toast"][data-variant="warning"]
+    :is([data-slot="toast-title"], [data-slot="toast-description"], [data-slot="toast-icon"], [data-slot="toast-close"]) {
+    color: var(--tr-black);
+  }
+  :where([data-theme="transit"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-action"] {
+    background: var(--tr-black);
+    color: var(--mi-warning);
+  }
+  /* The ring's page colored gap is what separates it from any panel color. */
+  :where([data-theme="transit"]) :is([data-slot="toast-action"], [data-slot="toast-close"]):focus-visible {
+    outline: none;
+    border-radius: var(--mi-radius-full);
+    box-shadow: var(--mi-ring);
+  }
+
+  @media (hover: hover) {
+    :where([data-theme="transit"]) .mi-button:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 8%, var(--mi-glass-tint));
+    }
+    :where([data-theme="transit"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 82%, black);
+      border-color: color-mix(in oklab, var(--mi-accent) 82%, black);
+    }
+    :where([data-theme="transit"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--tr-red) 82%, black);
+      border-color: color-mix(in oklab, var(--tr-red) 82%, black);
+    }
+    :where([data-theme="transit"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 8%, transparent);
+    }
+    :where([data-theme="transit"]) [data-slot="tabs-trigger"]:not([data-state="active"]):hover {
+      background: color-mix(in oklab, var(--mi-fg) 8%, transparent);
+    }
+    :where([data-theme="transit"]) [data-slot="dialog-close-icon"]:hover { background: color-mix(in oklab, var(--mi-fg) 8%, transparent); }
+  }
+}
