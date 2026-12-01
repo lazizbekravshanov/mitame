@@ -1,0 +1,332 @@
+/*
+ * mitame theme: Vintage / module (1977)
+ * Cassette futurism: the molded beige enclosure around the screen, not the
+ * screen itself. Surfaces are vacuum formed plastic panels with soft molded
+ * corners, lit from above and skirted below. Buttons are keycaps that travel
+ * when pressed, the switch is a rocker that snaps instead of gliding, the
+ * slider is a fader cap riding a thin slit, and labels are strips of olive
+ * embossing tape with cream capitals. One color does the signalling: burnt
+ * amber silkscreen by day, and at night the same circuits read as lit amber
+ * LEDs, with a glow that only exists in dark mode. The tooltip is the one
+ * readout window: black glass, amber mono capitals.
+ * Tokens are authored in repo (module.tokens.css).
+ */
+@import "./module.tokens.css";
+
+@layer components {
+  :where([data-theme="module"]) {
+    --mi-slider-track-h: 6px;
+    /* A keycap is lit along its top and drops a hard skirt under its face.
+       A press swaps the skirt for a recess and the cap travels into it. */
+    --mi-key: inset 0 1px 0 var(--mi-glass-highlight), 0 2px 0 var(--mi-glass-edge);
+    --mi-pressed: inset 0 2px 3px var(--mi-glass-edge), 0 1px 0 var(--mi-glass-highlight);
+    /* A well is a recess molded into the panel, shaded along its top. */
+    --mi-well: inset 0 1px 2px var(--mi-glass-edge);
+    /* Embossing tape keeps its olive and cream in both modes, the way a strip
+       of tape ignores the room light. The 4px ring lets the strip overhang
+       its text the way tape overhangs what is punched into it. */
+    --mi-tape: #4A4D1F;
+    --mi-tape-ink: #F2EBD5;
+    /* The readout window: black glass with amber segments, in both modes. */
+    --mi-readout: #140F06;
+    --mi-readout-ink: #FFB000;
+    /* Lamps do not glow in daylight. Dark mode turns this on. */
+    --mi-lampglow: 0 0 0 0 transparent;
+    --mi-ease: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="module"]:not([data-mode="light"])) {
+      --mi-lampglow: 0 0 12px -2px color-mix(in oklab, var(--mi-accent) 65%, transparent);
+    }
+  }
+  :where([data-theme="module"][data-mode="dark"]) {
+    --mi-lampglow: 0 0 12px -2px color-mix(in oklab, var(--mi-accent) 65%, transparent);
+  }
+
+  /* Silkscreened control legends: capitals, tracked out, never large. */
+  :where([data-theme="module"]) :is(.mi-button, [data-slot="tabs-trigger"], [data-slot="toast-action"]) {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  /* Engraved nameplates on the panel itself. */
+  :where([data-theme="module"]) :is([data-slot="card-title"], [data-slot="toast-title"]) {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  :where([data-theme="module"]) [data-slot="field-label"] {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--mi-text-xs);
+    color: var(--mi-fg);
+  }
+
+  /* ---------- Keycaps ---------- */
+  :where([data-theme="module"])
+    :is(.mi-button, [data-slot="toast-action"], [data-slot="dialog-close-icon"], [data-slot="toast-close"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    box-shadow: var(--mi-key);
+    transition: box-shadow var(--mi-duration-fast) var(--mi-ease), translate var(--mi-duration-fast) var(--mi-ease),
+      background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="module"])
+    :is(.mi-button, [data-slot="toast-action"], [data-slot="dialog-close-icon"], [data-slot="toast-close"]):active:not(:disabled) {
+    box-shadow: var(--mi-pressed);
+    translate: 0 2px;
+  }
+  /* The one lit key on the deck. Day: burnt amber paint. Night: an LED face. */
+  :where([data-theme="module"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-border);
+    color: var(--mi-accent-fg);
+    box-shadow: var(--mi-key), var(--mi-lampglow);
+  }
+  :where([data-theme="module"]) .mi-button[data-variant="danger"] {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  /* A ghost is a legend printed straight on the panel, no cap under it. */
+  :where([data-theme="module"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--mi-fg-muted);
+    box-shadow: none;
+  }
+  :where([data-theme="module"]) .mi-button[data-variant="ghost"]:active:not(:disabled) {
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-pressed);
+  }
+
+  /* ---------- Focus: the amber service lamp ---------- */
+  :where([data-theme="module"])
+    :is(
+      .mi-button,
+      [data-slot="tabs-trigger"],
+      [data-slot="toast-action"],
+      [data-slot="toast-close"],
+      [data-slot="dialog-close-icon"],
+      [data-slot="slider"]
+    ):focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+  }
+  :where([data-theme="module"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 1px;
+  }
+  :where([data-theme="module"]) :is([data-slot="checkbox"], [data-slot="switch"]):has(:focus-visible) {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+    border-radius: var(--mi-radius-sm);
+  }
+
+  /* ---------- Panels: the enclosure ---------- */
+  :where([data-theme="module"]) [data-slot="card"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight), 0 2px 0 var(--mi-glass-edge);
+  }
+  :where([data-theme="module"]) :is([data-slot="popover-content"], [data-slot="toast"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight), 0 10px 24px -12px var(--mi-glass-shadow);
+  }
+
+  /* ---------- Menus and selects ---------- */
+  :where([data-theme="module"]) :is([data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight), 0 10px 24px -12px var(--mi-glass-shadow);
+  }
+  :where([data-theme="module"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-sm);
+  }
+  :where([data-theme="module"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="module"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="module"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  /* A section header is a strip of tape stuck across the panel. */
+  :where([data-theme="module"]) [data-slot="menu-label"] {
+    background: var(--mi-tape);
+    color: var(--mi-tape-ink);
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  :where([data-theme="module"]) [data-slot="menu-separator"] { background: var(--mi-glass-edge); }
+
+  /* ---------- Wells: inputs recessed into the panel ---------- */
+  :where([data-theme="module"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    box-shadow: var(--mi-well);
+  }
+  :where([data-theme="module"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="module"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+
+  /* ---------- Checkbox: a square lamp that lights when set ---------- */
+  :where([data-theme="module"]) [data-slot="checkbox-box"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-accent-fg);
+    box-shadow: var(--mi-well);
+  }
+  :where([data-theme="module"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-border);
+    box-shadow: var(--mi-lampglow);
+  }
+
+  /* ---------- Switch: a rocker, so it snaps instead of gliding ---------- */
+  :where([data-theme="module"]) [data-slot="switch-track"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-well);
+  }
+  :where([data-theme="module"]) [data-slot="switch-thumb"] {
+    border: 1px solid var(--mi-border);
+    border-radius: 2px;
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight);
+    /* One step, no glide: the cap lands on the other side of the rocker the
+       instant the click resolves. */
+    transition: transform var(--mi-duration-fast) steps(1, jump-end);
+  }
+  :where([data-theme="module"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    background: var(--mi-accent);
+    box-shadow: var(--mi-well), var(--mi-lampglow);
+  }
+
+  /* ---------- Slider: a fader cap on a slit ---------- */
+  :where([data-theme="module"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), transparent var(--mi-slider-fill)),
+      var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-well);
+  }
+  :where([data-theme="module"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), transparent var(--mi-slider-fill)),
+      var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-well);
+  }
+  /* The cap: a tall plastic block with a grip line scored across its middle. */
+  :where([data-theme="module"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 14px;
+    height: 24px;
+    margin-top: calc((var(--mi-slider-track-h) - 24px) / 2);
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: linear-gradient(
+      90deg,
+      var(--mi-glass-tint) 0 42%,
+      var(--mi-border) 42% 58%,
+      var(--mi-glass-tint) 58% 100%
+    );
+    box-shadow: var(--mi-key);
+  }
+  :where([data-theme="module"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 14px;
+    height: 24px;
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: linear-gradient(
+      90deg,
+      var(--mi-glass-tint) 0 42%,
+      var(--mi-border) 42% 58%,
+      var(--mi-glass-tint) 58% 100%
+    );
+    box-shadow: var(--mi-key);
+  }
+
+  /* ---------- Tabs: a bank of latching keys in one recessed housing ---------- */
+  :where([data-theme="module"]) [data-slot="tabs-list"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-well);
+  }
+  :where([data-theme="module"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  /* The latched key sits down in its housing with the lamp lit under its legend. */
+  :where([data-theme="module"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    box-shadow: inset 0 1px 2px var(--mi-glass-edge), inset 0 -2px 0 var(--mi-accent);
+  }
+
+  /* ---------- Dialog: the front panel, named on a big strip of tape ---------- */
+  :where([data-theme="module"]) [data-slot="dialog-panel"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight), 0 18px 40px -18px var(--mi-glass-shadow);
+  }
+  :where([data-theme="module"]) [data-slot="dialog"]::backdrop { background: rgb(18 14 6 / 0.5); }
+  :where([data-theme="module"]) [data-slot="dialog-title"] {
+    background: var(--mi-tape);
+    color: var(--mi-tape-ink);
+    border-radius: 2px;
+    /* The spread ring is the tape overhanging the punched letters. */
+    box-shadow: 0 0 0 4px var(--mi-tape);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--mi-text-lg);
+  }
+
+  /* ---------- Tooltip: the readout window ---------- */
+  :where([data-theme="module"]) [data-slot="tooltip"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-readout);
+    color: var(--mi-readout-ink);
+    font-family: var(--mi-font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    box-shadow: var(--mi-well);
+  }
+
+  /* ---------- Toast: a status module with its lamp tinted by the message ---------- */
+  :where([data-theme="module"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="module"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="module"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="module"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  @media (hover: hover) {
+    :where([data-theme="module"]) .mi-button:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-glass-tint) 88%, var(--mi-glass-highlight));
+    }
+    :where([data-theme="module"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 90%, var(--mi-glass-highlight));
+    }
+    :where([data-theme="module"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-danger) 90%, var(--mi-glass-highlight));
+    }
+    :where([data-theme="module"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: var(--mi-glass-tint);
+      color: var(--mi-fg);
+    }
+  }
+}
