@@ -1,0 +1,307 @@
+/*
+ * mitame theme: Styles / broadsheet
+ *
+ * The daily paper, not the magazine. Cool gray newsprint stock, cold ink,
+ * condensed gothic headline weight on buttons and titles, a serif column
+ * voice in the body, and exactly one red, the second ink run, spent on the
+ * primary action and the marks that say "here". Everything else is drawn
+ * with rules: a thick dateline over every card and dialog, hairline column
+ * rules down card gutters and between section tabs, hard offset shadows
+ * like a block of lead type, and a halftone dot screen on the backdrop.
+ * Success and warning are grays on purpose; the press only loads two inks,
+ * so status reads by glyph and weight. paper is the warm book and folio is
+ * the glossy fashion spread; broadsheet is the cheap cold stock between
+ * them. Headlines want a condensed gothic; load one (Archivo Narrow,
+ * Oswald) or override --mi-broadsheet-gothic.
+ * Tokens are authored in repo (broadsheet.tokens.css).
+ */
+@import "./broadsheet.tokens.css";
+
+@layer components {
+  :where([data-theme="broadsheet"]) {
+    --mi-slider-track-h: 2px;
+    --mi-broadsheet-gothic: "Archivo Narrow", "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --mi-broadsheet-serif: "Source Serif 4", Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --mi-ease: cubic-bezier(0.2, 0, 0, 1);
+    --mi-ring: 0 0 0 1px var(--mi-bg), 0 0 0 2px var(--mi-fg);
+    /* The boxed rule around fields and boxes carries real ink, 3:1 on the
+       stock; the lighter hair is for the column rules nobody has to read. */
+    --mi-rule: 1px solid color-mix(in oklab, var(--mi-fg) 55%, transparent);
+    --mi-hair: color-mix(in oklab, var(--mi-fg) 34%, transparent);
+  }
+
+  /* The column voice: body copy is serif, everything that shouts is gothic. */
+  :where([data-theme="broadsheet"]) {
+    font-family: var(--mi-broadsheet-serif);
+  }
+  :where([data-theme="broadsheet"]) :is([data-slot="card-title"], [data-slot="dialog-title"], [data-slot="toast-title"]) {
+    font-family: var(--mi-broadsheet-gothic);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.12;
+  }
+  :where([data-theme="broadsheet"]) [data-slot="card-description"] {
+    font-size: var(--mi-text-sm);
+    line-height: 1.5;
+  }
+  /* The kicker: a small uppercase gothic line over the story. */
+  :where([data-theme="broadsheet"]) :is([data-slot="field-label"], [data-slot="menu-label"]) {
+    font-family: var(--mi-broadsheet-gothic);
+    font-size: var(--mi-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Buttons: classified box, headline setting ---------- */
+  :where([data-theme="broadsheet"]) .mi-button {
+    border: var(--mi-rule);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    font-family: var(--mi-broadsheet-gothic);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease),
+      border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  /* The one red: the second ink run goes on the action that matters. */
+  :where([data-theme="broadsheet"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="broadsheet"]) .mi-button[data-variant="danger"] {
+    border-color: var(--mi-danger);
+    color: var(--mi-danger);
+  }
+  :where([data-theme="broadsheet"]) .mi-button[data-variant="ghost"] { border-color: transparent; color: var(--mi-fg-muted); }
+  :where([data-theme="broadsheet"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Surfaces: a dateline rule over every box ---------- */
+  :where([data-theme="broadsheet"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-border);
+    border-top: 3px solid var(--mi-fg);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  /* Floating surfaces sit like a block of set type: a hard offset, no blur. */
+  :where([data-theme="broadsheet"]) :is([data-slot="popover-content"], [data-slot="select-content"], [data-slot="menu-content"], [data-slot="toast"], [data-slot="dialog-panel"]) {
+    box-shadow: 4px 4px 0 0 var(--mi-glass-shadow);
+  }
+  /* The headline is ruled off from the copy below it. */
+  :where([data-theme="broadsheet"]) [data-slot="card-header"] {
+    padding-bottom: var(--mi-space-3);
+    border-bottom: 1px solid var(--mi-border);
+  }
+  /* A hairline column rule down the card's left gutter, the line between
+     this column and the one before it. Decorative, so it stays light. */
+  :where([data-theme="broadsheet"]) [data-slot="card"] { position: relative; }
+  :where([data-theme="broadsheet"]) [data-slot="card"]::after {
+    content: "";
+    position: absolute;
+    top: var(--mi-space-4);
+    bottom: var(--mi-space-4);
+    left: var(--mi-space-3);
+    width: 1px;
+    background: var(--mi-hair);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="dialog-panel"] { border-top-width: 4px; }
+  :where([data-theme="broadsheet"]) [data-slot="dialog-title"] { font-size: var(--mi-text-xl); letter-spacing: -0.01em; }
+  :where([data-theme="broadsheet"]) [data-slot="dialog-close-icon"] {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+  /* The halftone screen: ink dots over an ink wash, the texture a photo gets
+     on newsprint. A ::backdrop cannot count on inherited custom properties,
+     and ink on ink reads over both modes, so it declares its own. */
+  :where([data-theme="broadsheet"]) [data-slot="dialog"]::backdrop {
+    background: radial-gradient(circle, rgb(20 22 24 / 0.28) 1px, #0000 1px) 0 0 / 4px 4px, rgb(20 22 24 / 0.4);
+  }
+
+  /* ---------- Items: the focused row is an inverted headline ---------- */
+  :where([data-theme="broadsheet"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: 0; }
+  :where([data-theme="broadsheet"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="broadsheet"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-bg);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="menu-separator"] { background: var(--mi-border); }
+  :where([data-theme="broadsheet"]) [data-slot="select-item-check"] { color: var(--mi-accent); opacity: 1; }
+  :where([data-theme="broadsheet"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus [data-slot="select-item-check"] { color: var(--mi-bg); }
+
+  /* ---------- Inputs: a classified ad box ---------- */
+  :where([data-theme="broadsheet"]) [data-slot="field-input"] {
+    border: var(--mi-rule);
+    border-radius: 0;
+    background: transparent;
+    font-family: var(--mi-broadsheet-serif);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="field-input"]:focus-visible {
+    outline: none;
+    border-color: var(--mi-fg);
+    box-shadow: inset 0 0 0 1px var(--mi-fg);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+  :where([data-theme="broadsheet"]) [data-slot="select-trigger"] {
+    border: var(--mi-rule);
+    border-radius: 0;
+    background: transparent;
+  }
+  :where([data-theme="broadsheet"]) [data-slot="select-trigger"]:focus-visible {
+    outline: none;
+    border-color: var(--mi-fg);
+    box-shadow: inset 0 0 0 1px var(--mi-fg);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Checkbox and switch: square, and red means marked ---------- */
+  :where([data-theme="broadsheet"]) [data-slot="checkbox-box"] {
+    width: 16px;
+    height: 16px;
+    border: var(--mi-rule);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="broadsheet"]) [data-slot="switch-track"] {
+    width: 38px;
+    height: 20px;
+    border: var(--mi-rule);
+    border-radius: 0;
+    background: transparent;
+    transition: background-color var(--mi-duration) var(--mi-ease), border-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="switch-thumb"] {
+    top: 3px;
+    left: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    background: var(--mi-fg);
+    box-shadow: none;
+    transition: transform var(--mi-duration) var(--mi-ease), background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    transform: translateX(18px);
+    background: var(--mi-accent-fg);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: a hairline with the red run filled in ---------- */
+  :where([data-theme="broadsheet"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-border) var(--mi-slider-fill));
+  }
+  :where([data-theme="broadsheet"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-border) var(--mi-slider-fill));
+  }
+  :where([data-theme="broadsheet"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 12px;
+    height: 12px;
+    margin-top: calc((var(--mi-slider-track-h) - 12px) / 2);
+    border: 0;
+    border-radius: 0;
+    background: var(--mi-fg);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 0;
+    background: var(--mi-fg);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="broadsheet"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="broadsheet"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: the section bar, columns ruled apart ---------- */
+  :where([data-theme="broadsheet"]) [data-slot="tabs-list"] {
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    border-top: 2px solid var(--mi-fg);
+    border-bottom: 1px solid var(--mi-border);
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="broadsheet"]) [data-slot="tabs-trigger"] {
+    position: relative;
+    padding: var(--mi-space-2) var(--mi-space-4);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg-muted);
+    font-family: var(--mi-broadsheet-gothic);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  /* The vertical column rule between sections. */
+  :where([data-theme="broadsheet"]) [data-slot="tabs-trigger"] + [data-slot="tabs-trigger"] { border-left: 1px solid var(--mi-hair); }
+  :where([data-theme="broadsheet"]) [data-slot="tabs-trigger"][data-state="active"] { color: var(--mi-fg); background: transparent; box-shadow: none; }
+  /* The red run again: a short bar under the open section. */
+  :where([data-theme="broadsheet"]) [data-slot="tabs-trigger"][data-state="active"]::after {
+    content: "";
+    position: absolute;
+    left: var(--mi-space-4);
+    right: var(--mi-space-4);
+    bottom: -1px;
+    height: 2px;
+    background: var(--mi-accent);
+  }
+  :where([data-theme="broadsheet"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip and toast ---------- */
+  :where([data-theme="broadsheet"]) [data-slot="tooltip"] {
+    border-radius: 0;
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-family: var(--mi-broadsheet-gothic);
+    font-size: var(--mi-text-xs);
+    letter-spacing: 0.03em;
+  }
+  :where([data-theme="broadsheet"]) [data-slot="toast-action"] {
+    border: var(--mi-rule);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    font-family: var(--mi-broadsheet-gothic);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  :where([data-theme="broadsheet"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="broadsheet"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="broadsheet"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  @media (hover: hover) {
+    :where([data-theme="broadsheet"]) .mi-button:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-fg) 6%, transparent); }
+    :where([data-theme="broadsheet"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 86%, var(--mi-fg));
+    }
+    :where([data-theme="broadsheet"]) .mi-button[data-variant="danger"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-danger) 8%, transparent); }
+    :where([data-theme="broadsheet"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { color: var(--mi-fg); }
+  }
+}
