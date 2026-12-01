@@ -25,6 +25,9 @@ secrets*
 # brainstorm mockups (local only)
 .superpowers/
 
+# review screenshots from scripts/capture.mjs
+capture/
+
 # site build output
 site/dist/
 site/.astro/
