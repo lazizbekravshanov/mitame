@@ -115,15 +115,17 @@
     --mi-knurl-ink: rgb(0 0 0 / 0.32);
   }
 
-  /* ---------- Type: a precise grotesk, legends set in small capitals ---------- */
+  /* ---------- Type: a precise grotesk, legends engraved in mixed case ---------- */
   :where([data-theme="dial"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
     font-weight: 600;
     letter-spacing: -0.01em;
   }
+  /* Legends keep their word shapes and open the tracking instead, the way a
+     fine instrument engraves its scale. Capitals tracked out are module's
+     silkscreen, and dial is not molded plastic. */
   :where([data-theme="dial"]) :is([data-slot="field-label"], [data-slot="menu-label"]) {
-    font-weight: 600;
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
   }
 
   /* ---------- Plates: brushed aluminum with a machined edge ---------- */
