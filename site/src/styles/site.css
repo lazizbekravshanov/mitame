@@ -30,6 +30,11 @@
 @import "../../../registry/themes/folklore/fang.css";
 @import "../../../registry/themes/folklore/rainfall.css";
 @import "../../../registry/themes/folklore/groove.css";
+@import "../../../registry/themes/styles/riso.css";
+@import "../../../registry/themes/styles/broadsheet.css";
+@import "../../../registry/themes/styles/folio.css";
+@import "../../../registry/themes/styles/archive.css";
+@import "../../../registry/themes/styles/swiss.css";
 @import "../../../registry/themes/tailwind.css";
 @import "../../../registry/blocks/blocks.css";
 
@@ -443,6 +448,37 @@ body {
     color-mix(in oklab, var(--mi-warning) 8%, transparent) 28px 56px,
     transparent 56px 112px
   );
+}
+
+/* riso: two ink passes washed over the stock, plus the paper tooth. */
+[data-theme="riso"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    radial-gradient(55% 45% at 12% 0%, color-mix(in oklab, var(--mi-accent) 14%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 88% 90%, color-mix(in oklab, #006fb3 12%, transparent), transparent 70%),
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 4%, transparent) 0 1px, transparent 1px 3px);
+}
+/* broadsheet: the halftone screen of the press, dots on cold stock. */
+[data-theme="broadsheet"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image: radial-gradient(color-mix(in oklab, var(--mi-fg) 8%, transparent) 0.6px, transparent 0.8px);
+  background-size: 5px 5px;
+}
+/* folio: coated stock, one sheet gloss down the page and nothing else. */
+[data-theme="folio"] .wallpaper {
+  background: linear-gradient(180deg, color-mix(in oklab, #ffffff 6%, var(--mi-bg)), var(--mi-bg) 45%);
+}
+/* archive: the drawer around the cards, a faint ruled ledger ground. */
+[data-theme="archive"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image: repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 5%, transparent) 0 1px, transparent 1px 32px);
+}
+/* swiss: the grid sheet showing through, hairlines on an even module. */
+[data-theme="swiss"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 7%, transparent) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--mi-fg) 7%, transparent) 0 1px, transparent 1px 64px);
 }
 
 /* The demo stage gets its own copy of the wallpaper instead of a window onto the page one. */

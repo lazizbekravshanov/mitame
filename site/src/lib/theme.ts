@@ -33,6 +33,11 @@ export const THEMES = [
   { id: "fang", group: "Folklore", era: "Fang", year: "spooky", ready: true, blurb: "Near black purple with loud flat cartoon accents, playful spooky and poppy." },
   { id: "rainfall", group: "Folklore", era: "Rainfall", year: "wet", ready: true, blurb: "An indigo city after the rain, where the blue accent reads like a sign reflected in wet asphalt and nothing glows." },
   { id: "groove", group: "Folklore", era: "Groove", year: "pressed", ready: true, blurb: "Mustard, burnt orange and olive inks printed flat on paper bag brown, warm in both modes." },
+  { id: "riso", group: "Styles", era: "Riso", year: "overprint", ready: true, blurb: "Fluorescent pink and process blue overprinted on warm paper white, every texture painted with ink alone." },
+  { id: "broadsheet", group: "Styles", era: "Broadsheet", year: "newsprint", ready: true, blurb: "Cool gray newsprint with condensed gothic headlines, serif columns, hairline rules and one press red." },
+  { id: "folio", group: "Styles", era: "Folio", year: "glossy", ready: true, blurb: "The loud fashion spread, bright white gloss stock with a heavy display serif, full ink hairlines and one fuchsia lipstick mark." },
+  { id: "archive", group: "Styles", era: "Archive", year: "filed", ready: true, blurb: "A museum catalog card in a drawer: typed metadata, hairline frames and corner ticks in warm gray on manila and bone, with one aniline violet stamp." },
+  { id: "swiss", group: "Styles", era: "Swiss", year: "gridded", ready: true, blurb: "Red, black and white on an exposed grid, with hairline rules and flush left grotesk type doing all the work." },
 ] as const;
 export const ERAS = THEMES.filter((t) => t.group === "Eras");
 export const STYLES = THEMES.filter((t) => t.group === "Styles");

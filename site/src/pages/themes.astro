@@ -40,6 +40,11 @@ const styles = [
   { id: "clay", title: "Soft", text: "Claymorphism: puffy rounded shapes, pastel ground, soft double shadows inside and out. Everything looks pressable because everything is a cushion." },
   { id: "blueprint", title: "Drafted", text: "Technical drawing: cyan lines on navy, a millimetre grid behind everything, monospace annotations and dimension ticks on the focused control." },
   { id: "notebook", title: "Drawn", text: "Hand drawn: uneven borders, a ruled page, marker highlights and controls that look sketched in pencil rather than rendered." },
+  { id: "riso", title: "Overprint", text: "Risograph overprint: fluorescent pink and process blue layered on warm paper white, hard offset misregistration and the tooth of uncoated stock. Every texture is painted with ink alone." },
+  { id: "broadsheet", title: "Newsprint", text: "The daily paper on cool gray stock: condensed gothic headlines, serif columns, hairline rules and a halftone screen. One press red is spent on the primary action and nothing else." },
+  { id: "folio", title: "Glossy", text: "The loud fashion spread on bright white gloss stock: an oversized display serif, hairlines that carry full ink, and one saturated fuchsia used like a lipstick mark." },
+  { id: "archive", title: "Filed", text: "A museum catalog card in a drawer: typed metadata, hairline frames and corner ticks in warm gray on manila and bone. The one saturated thing is the aniline violet of a date stamp." },
+  { id: "swiss", title: "Gridded", text: "International Typographic Style: red, black and white on an exposed grid, hairline rules and flush left grotesk type. Hierarchy is scale and weight, and the red is a signal, never a ground." },
 ];
 
 /** The years since the previous era, turned into space on the page. */
@@ -49,7 +54,7 @@ const spacing = (i: number) => (i === 0 ? 0 : Math.round(Math.min(132, Math.max(
 <Base
   image="/social/og-platinum.png"
   title="Themes"
-  description="mitame themes: an era timeline from 1977 to 2026, a folklore shelf, plus ten styles. One set of React components, thirty looks."
+  description="mitame themes: an era timeline from 1977 to 2026, a folklore shelf, plus fifteen styles. One set of React components, 35 looks."
 >
   <section class="mx-auto max-w-6xl px-4 py-12">
     <h1 class="m-0 text-4xl font-bold tracking-tight">Themes</h1>

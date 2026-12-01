@@ -33,6 +33,11 @@ export const THEMES: Record<string, string> = {
   fang: "folklore",
   rainfall: "folklore",
   groove: "folklore",
+  riso: "styles",
+  broadsheet: "styles",
+  folio: "styles",
+  archive: "styles",
+  swiss: "styles",
 };
 
 /** A theme's path under registry/themes/, without extension. */

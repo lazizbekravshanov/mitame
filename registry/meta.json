@@ -846,6 +846,46 @@
       "era": "Groove",
       "year": "pressed",
       "css": "themes/folklore/groove.css"
+    },
+    {
+      "name": "riso",
+      "add": "riso",
+      "group": "Styles",
+      "era": "Riso",
+      "year": "overprint",
+      "css": "themes/styles/riso.css"
+    },
+    {
+      "name": "broadsheet",
+      "add": "broadsheet",
+      "group": "Styles",
+      "era": "Broadsheet",
+      "year": "newsprint",
+      "css": "themes/styles/broadsheet.css"
+    },
+    {
+      "name": "folio",
+      "add": "folio",
+      "group": "Styles",
+      "era": "Folio",
+      "year": "glossy",
+      "css": "themes/styles/folio.css"
+    },
+    {
+      "name": "archive",
+      "add": "archive",
+      "group": "Styles",
+      "era": "Archive",
+      "year": "filed",
+      "css": "themes/styles/archive.css"
+    },
+    {
+      "name": "swiss",
+      "add": "swiss",
+      "group": "Styles",
+      "era": "Swiss",
+      "year": "gridded",
+      "css": "themes/styles/swiss.css"
     }
   ]
 }

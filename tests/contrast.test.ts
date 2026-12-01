@@ -79,6 +79,11 @@ const PINNED_PAIRS: Record<string, number> = {
   fang: 80,
   rainfall: 86,
   groove: 80,
+  riso: 121,
+  broadsheet: 76,
+  folio: 72,
+  archive: 82,
+  swiss: 72,
 };
 
 describe("every theme", () => {

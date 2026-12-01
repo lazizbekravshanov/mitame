@@ -2124,6 +2124,176 @@
           "target": "@components/mitame/themes/tailwind.css"
         }
       ]
+    },
+    {
+      "name": "theme-riso",
+      "type": "registry:theme",
+      "title": "mitame riso",
+      "description": "The riso look: one CSS file of tokens and component styling, keyed by data-theme=\"riso\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/riso.css\";\nThen set the theme on the page: <html data-theme=\"riso\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/riso.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/riso.css"
+        },
+        {
+          "path": "registry/themes/styles/riso.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/riso.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-broadsheet",
+      "type": "registry:theme",
+      "title": "mitame broadsheet",
+      "description": "The broadsheet look: one CSS file of tokens and component styling, keyed by data-theme=\"broadsheet\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/broadsheet.css\";\nThen set the theme on the page: <html data-theme=\"broadsheet\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/broadsheet.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/broadsheet.css"
+        },
+        {
+          "path": "registry/themes/styles/broadsheet.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/broadsheet.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-folio",
+      "type": "registry:theme",
+      "title": "mitame folio",
+      "description": "The folio look: one CSS file of tokens and component styling, keyed by data-theme=\"folio\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/folio.css\";\nThen set the theme on the page: <html data-theme=\"folio\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/folio.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/folio.css"
+        },
+        {
+          "path": "registry/themes/styles/folio.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/folio.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-archive",
+      "type": "registry:theme",
+      "title": "mitame archive",
+      "description": "The archive look: one CSS file of tokens and component styling, keyed by data-theme=\"archive\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/archive.css\";\nThen set the theme on the page: <html data-theme=\"archive\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/archive.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/archive.css"
+        },
+        {
+          "path": "registry/themes/styles/archive.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/archive.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-swiss",
+      "type": "registry:theme",
+      "title": "mitame swiss",
+      "description": "The swiss look: one CSS file of tokens and component styling, keyed by data-theme=\"swiss\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/swiss.css\";\nThen set the theme on the page: <html data-theme=\"swiss\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/swiss.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/swiss.css"
+        },
+        {
+          "path": "registry/themes/styles/swiss.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/swiss.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
     }
   ]
 }
