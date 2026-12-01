@@ -1,0 +1,276 @@
+/*
+ * mitame theme: Styles / aurora
+ * A soft mesh gradient atmosphere. Three pastel washes, mint, lilac and rose,
+ * bleed through the page ground like curtains of high air, and that is where
+ * the colour lives: content panels stay calm, mostly opaque and untouched, so
+ * the sky does the talking and the work stays legible. Colour is atmosphere
+ * here, never a stroke and never a glow, so the deep aurora green appears only
+ * as the flat primary fill and the focus ring, and no control is ever lit.
+ * Panels keep a sliver of translucency with a heavy blur so the washes tint
+ * each surface by where it sits without any shape ghosting through. Motion is
+ * slow and drifting, like weather. Dark mode is the same sky at night: the
+ * ground deepens to a blue black and the washes become the aurora proper.
+ * Tokens are authored in the repo (aurora.tokens.css).
+ */
+@import "./aurora.tokens.css";
+
+@layer components {
+  :where([data-theme="aurora"]) {
+    --mi-slider-track-h: 5px;
+    --mi-ease: cubic-bezier(0.33, 0.12, 0.2, 1);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    --mi-hairline: color-mix(in oklab, var(--mi-fg) 14%, transparent);
+    --mi-step: color-mix(in oklab, var(--mi-fg) 6%, transparent);
+    /* The washes, premixed so dark mode can turn up the lights. */
+    --mi-aurora-w1: color-mix(in oklab, #45C9A4 18%, transparent);
+    --mi-aurora-w2: color-mix(in oklab, #8F7BEA 16%, transparent);
+    --mi-aurora-w3: color-mix(in oklab, #F08BBE 14%, transparent);
+    /* The whole theme in one place: pastel hue washes in the page ground. */
+    background:
+      radial-gradient(90% 65% at 12% -8%, var(--mi-aurora-w1), transparent 62%) no-repeat,
+      radial-gradient(80% 60% at 92% 10%, var(--mi-aurora-w2), transparent 60%) no-repeat,
+      radial-gradient(110% 70% at 50% 108%, var(--mi-aurora-w3), transparent 58%) no-repeat,
+      var(--mi-bg);
+  }
+
+  /* At night the same curtains hang lower and burn greener. */
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="aurora"]:not([data-mode="light"])) {
+      --mi-aurora-w1: color-mix(in oklab, #1F9A78 34%, transparent);
+      --mi-aurora-w2: color-mix(in oklab, #6A54C9 30%, transparent);
+      --mi-aurora-w3: color-mix(in oklab, #B9548F 22%, transparent);
+    }
+  }
+  :where([data-theme="aurora"][data-mode="dark"]) {
+    --mi-aurora-w1: color-mix(in oklab, #1F9A78 34%, transparent);
+    --mi-aurora-w2: color-mix(in oklab, #6A54C9 30%, transparent);
+    --mi-aurora-w3: color-mix(in oklab, #B9548F 22%, transparent);
+  }
+
+  :where([data-theme="aurora"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  /* Surfaces: calm panels the atmosphere faintly tints but never marks */
+  :where([data-theme="aurora"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    -webkit-backdrop-filter: blur(var(--mi-glass-blur)) saturate(var(--mi-glass-saturate));
+    backdrop-filter: blur(var(--mi-glass-blur)) saturate(var(--mi-glass-saturate));
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight), 0 12px 32px -18px var(--mi-glass-shadow);
+  }
+  :where([data-theme="aurora"])
+    :is([data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    background: var(--mi-glass-tint-strong);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight), 0 24px 56px -24px var(--mi-glass-shadow);
+  }
+  :where([data-theme="aurora"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"]) {
+    border-radius: var(--mi-radius-md);
+  }
+  /* The veil is the night ground, not a grey. */
+  :where([data-theme="aurora"]) [data-slot="dialog"]::backdrop { background: rgb(15 13 38 / 0.45); }
+
+  /* Overlays drift in like weather, a touch slower than a tool theme */
+  :where([data-theme="aurora"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), translate var(--mi-duration-fast) var(--mi-ease),
+      display var(--mi-duration-fast) allow-discrete, overlay var(--mi-duration-fast) allow-discrete;
+    opacity: 0;
+    translate: 0 6px;
+  }
+  :where([data-theme="aurora"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style { opacity: 0; translate: 0 6px; }
+  }
+  :where([data-theme="aurora"]) [data-slot="dialog"] {
+    transition: opacity var(--mi-duration) var(--mi-ease), translate var(--mi-duration) var(--mi-ease),
+      display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+    opacity: 0;
+    translate: 0 10px;
+  }
+  :where([data-theme="aurora"]) [data-slot="dialog"][open] {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style { opacity: 0; translate: 0 10px; }
+  }
+
+  /* Buttons: quiet fills and hairlines; the primary is the one solid colour,
+     flat and unlit, because aurora never lights a control */
+  :where([data-theme="aurora"]) .mi-button {
+    border: 1px solid var(--mi-hairline);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    font-weight: 550;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease),
+      box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="aurora"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+    border-color: transparent;
+  }
+  :where([data-theme="aurora"]) .mi-button[data-variant="danger"] {
+    background: transparent;
+    color: var(--mi-danger);
+    border-color: color-mix(in oklab, var(--mi-danger) 60%, transparent);
+  }
+  :where([data-theme="aurora"]) .mi-button[data-variant="ghost"] { background: transparent; border-color: transparent; color: var(--mi-fg-muted); }
+  :where([data-theme="aurora"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Items: focus is a flat accent fill, the only place colour touches content */
+  :where([data-theme="aurora"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-sm);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="aurora"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="aurora"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="aurora"]) [data-slot="menu-item"][data-variant="danger"]:focus { background: var(--mi-danger); color: var(--mi-bg); }
+  :where([data-theme="aurora"]) [data-slot="menu-separator"] { background: var(--mi-border); }
+
+  /* Inputs: still fields on the quiet panel. The border is the whole boundary,
+     so it runs well above the panel hairline. */
+  :where([data-theme="aurora"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: 1px solid color-mix(in oklab, var(--mi-fg) 52%, transparent);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-bg);
+    color: var(--mi-fg);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="aurora"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="aurora"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="aurora"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+  :where([data-theme="aurora"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* Checkbox */
+  :where([data-theme="aurora"]) [data-slot="checkbox-box"] {
+    border: 1px solid color-mix(in oklab, var(--mi-fg) 52%, transparent);
+    border-radius: 7px;
+    background: var(--mi-bg);
+    color: var(--mi-accent-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="aurora"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: transparent;
+  }
+  :where([data-theme="aurora"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  /* Switch */
+  :where([data-theme="aurora"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    background: color-mix(in oklab, var(--mi-fg) 52%, transparent);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="aurora"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="aurora"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+  :where([data-theme="aurora"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] { background: var(--mi-accent-fg); }
+  :where([data-theme="aurora"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* Slider: a thin accent line with a plain ink thumb, never lit */
+  :where([data-theme="aurora"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 25%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="aurora"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 25%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="aurora"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 16px; height: 16px; margin-top: -6px;
+    border: 2px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-fg);
+  }
+  :where([data-theme="aurora"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 16px; height: 16px;
+    border: 2px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-fg);
+  }
+  :where([data-theme="aurora"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="aurora"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="aurora"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* Tabs: the active tab is a raised quiet surface, not a colour */
+  :where([data-theme="aurora"]) [data-slot="tabs-list"] {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-full);
+    background: color-mix(in oklab, var(--mi-fg) 5%, transparent);
+  }
+  :where([data-theme="aurora"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-full);
+    color: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="aurora"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    box-shadow: inset 0 0 0 1px var(--mi-hairline), 0 1px 3px rgb(15 13 38 / 0.12);
+  }
+  :where([data-theme="aurora"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Tooltip: the same quiet panel, smaller */
+  :where([data-theme="aurora"]) [data-slot="tooltip"] {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    box-shadow: 0 4px 14px -6px var(--mi-glass-shadow);
+  }
+
+  /* Toast */
+  :where([data-theme="aurora"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="aurora"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="aurora"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="aurora"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+  :where([data-theme="aurora"]) [data-slot="toast"] { animation: mi-aurora-toast-in var(--mi-duration) var(--mi-ease); }
+  :where([data-theme="aurora"]) [data-slot="toast-action"] {
+    border: 1px solid var(--mi-hairline);
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg);
+  }
+  :where([data-theme="aurora"]) [data-slot="toast-close"] { border-radius: var(--mi-radius-full); }
+  :where([data-theme="aurora"]) [data-slot="toast-action"]:focus-visible,
+  :where([data-theme="aurora"]) [data-slot="toast-close"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Dialog close */
+  :where([data-theme="aurora"]) [data-slot="dialog-close-icon"] { border-radius: var(--mi-radius-full); }
+  :where([data-theme="aurora"]) [data-slot="dialog-close-icon"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Hover: one quiet surface step, never light */
+  @media (hover: hover) {
+    :where([data-theme="aurora"]) .mi-button:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-fg) 10%, transparent); }
+    :where([data-theme="aurora"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 90%, white);
+    }
+    :where([data-theme="aurora"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-danger) 10%, transparent);
+    }
+    :where([data-theme="aurora"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { background: var(--mi-step); color: var(--mi-fg); }
+    :where([data-theme="aurora"]) [data-slot="dialog-close-icon"]:hover { background: var(--mi-step); }
+    :where([data-theme="aurora"]) [data-slot="toast-close"]:hover { background: var(--mi-step); }
+    :where([data-theme="aurora"]) [data-slot="toast-action"]:hover { background: var(--mi-step); }
+  }
+
+  @keyframes mi-aurora-toast-in {
+    from { opacity: 0; translate: 0 10px; }
+  }
+}
