@@ -1,0 +1,293 @@
+/*
+ * mitame theme: Styles / solar
+ * Golden hour as an interface. The page is warm cream, panels are a shade of
+ * apricot lighter or deeper, and the temperature of those surfaces does the
+ * separating that other themes do with rules and gray. Light comes in low: a
+ * one pixel sunlit edge along the top of a panel and a long soft warm shadow
+ * under it, never a gloss and never a gradient. Ink is deep roast brown, and
+ * one ember orange is the only loud thing on the page. Dark mode is the same
+ * scene after sunset: umber ground, panels lit from inside, the ember a step
+ * brighter. No pink anywhere; dusk belongs to another theme.
+ * Tokens are authored in the repo (solar.tokens.css).
+ */
+@import "./solar.tokens.css";
+
+@layer components {
+  :where([data-theme="solar"]) {
+    --mi-ease: cubic-bezier(0.33, 0.7, 0.25, 1);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    /* The sunlit edge and the long shadow are one pair: low light grazes the
+       top of a surface and stretches away under it. */
+    --mi-sunline: inset 0 1px 0 var(--mi-glass-highlight);
+    --mi-shade: 0 2px 6px -3px var(--mi-glass-shadow), 0 18px 36px -22px var(--mi-glass-shadow);
+    /* Where a boundary is the only thing separating cream from cream, it is
+       drawn in ink deep enough to carry the 3:1 a non text indicator needs. */
+    --mi-boundary: 1px solid color-mix(in oklab, var(--mi-fg) 55%, transparent);
+  }
+
+  /* The ground is a flat wash of late afternoon; the body gets it too because
+     that is the surface a theme can dress without fighting the host page. */
+  :where([data-theme="solar"]),
+  :where([data-theme="solar"]) body {
+    background: var(--mi-bg);
+  }
+
+  /* ---------- Panels: warm surfaces under low light ---------- */
+  :where([data-theme="solar"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-sunline), var(--mi-shade);
+  }
+  :where([data-theme="solar"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  /* ---------- Buttons: apricot at rest, ember for the one that matters ---------- */
+  :where([data-theme="solar"]) .mi-button {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    font-weight: 550;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="solar"]) .mi-button[data-variant="primary"] {
+    border-color: transparent;
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+    /* The ember casts warm light the way everything else here does: a lit top
+       edge and a soft fall of shadow, no gradient in the fill itself. */
+    box-shadow: inset 0 1px 0 color-mix(in oklab, white 24%, transparent),
+      0 10px 22px -12px color-mix(in oklab, var(--mi-accent) 70%, transparent);
+  }
+  :where([data-theme="solar"]) .mi-button[data-variant="danger"] {
+    border-color: transparent;
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="solar"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="solar"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="solar"]) .mi-button:active:not(:disabled) { box-shadow: inset 0 2px 4px -2px var(--mi-glass-shadow); }
+
+  /* ---------- Focus: an ember ring with the ground showing through ---------- */
+  :where([data-theme="solar"])
+    :is([data-slot="tabs-trigger"], [data-slot="toast-action"], [data-slot="toast-close"], [data-slot="dialog-close-icon"], [data-slot="slider"]):focus-visible {
+    outline: none;
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="solar"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"],
+  :where([data-theme="solar"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] {
+    box-shadow: var(--mi-ring);
+  }
+
+  /* ---------- Fields ---------- */
+  :where([data-theme="solar"]) [data-slot="field-label"] { font-weight: 550; }
+  :where([data-theme="solar"]) [data-slot="field-input"] {
+    border: var(--mi-boundary);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="solar"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="solar"]) [data-slot="field-input"]:focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--mi-accent) 22%, transparent);
+  }
+  :where([data-theme="solar"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    border-color: var(--mi-danger);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--mi-danger) 18%, transparent);
+  }
+
+  /* ---------- Select ---------- */
+  :where([data-theme="solar"]) [data-slot="select-trigger"] {
+    border: var(--mi-boundary);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+  }
+  :where([data-theme="solar"]) [data-slot="select-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="solar"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Menus: a lit panel, rows warmed by the ember ---------- */
+  :where([data-theme="solar"]) :is([data-slot="select-content"], [data-slot="menu-content"]) {
+    border-radius: var(--mi-radius-md);
+    padding: var(--mi-space-1);
+  }
+  :where([data-theme="solar"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: var(--mi-radius-sm); }
+  :where([data-theme="solar"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: color-mix(in oklab, var(--mi-accent) 16%, transparent);
+    color: var(--mi-fg);
+    /* A 16% wash alone is quieter than 3:1; the ember bar is the indicator. */
+    box-shadow: inset 3px 0 0 0 var(--mi-accent);
+  }
+  :where([data-theme="solar"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="solar"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: color-mix(in oklab, var(--mi-danger) 14%, transparent);
+    color: var(--mi-danger);
+    box-shadow: inset 3px 0 0 0 var(--mi-danger);
+  }
+  :where([data-theme="solar"]) [data-slot="menu-separator"] { background: var(--mi-border); }
+
+  /* ---------- Checkbox ---------- */
+  :where([data-theme="solar"]) [data-slot="checkbox-box"] {
+    border: var(--mi-boundary);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="solar"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    border-color: var(--mi-accent);
+    background: var(--mi-accent);
+  }
+
+  /* ---------- Switch: deep shade until the ember lights it ---------- */
+  :where([data-theme="solar"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    /* The resting track is the one cool thing here, a pool of shade, so on
+       reads as sunrise against it and the track holds its own 3:1. */
+    background: color-mix(in oklab, var(--mi-fg) 55%, transparent);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="solar"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint);
+    box-shadow: 0 1px 3px var(--mi-glass-shadow);
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="solar"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+
+  /* ---------- Slider ---------- */
+  :where([data-theme="solar"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 22%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="solar"]) [data-slot="slider"]::-moz-range-track {
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 22%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="solar"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: var(--mi-boundary);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint);
+    box-shadow: 0 1px 3px var(--mi-glass-shadow);
+  }
+  :where([data-theme="solar"]) [data-slot="slider"]::-moz-range-thumb {
+    border: var(--mi-boundary);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint);
+    box-shadow: 0 1px 3px var(--mi-glass-shadow);
+  }
+
+  /* ---------- Tabs: an apricot trough, the active tab catches the light ---------- */
+  :where([data-theme="solar"]) [data-slot="tabs-list"] {
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="solar"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-fg-muted);
+    transition: color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="solar"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    box-shadow: var(--mi-sunline), 0 1px 3px var(--mi-glass-shadow);
+  }
+
+  /* ---------- Tooltip: ink, because the sun is behind it ---------- */
+  :where([data-theme="solar"]) [data-slot="tooltip"] {
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-size: var(--mi-text-xs);
+  }
+
+  /* ---------- Dialog ---------- */
+  :where([data-theme="solar"]) [data-slot="dialog-panel"] {
+    box-shadow: var(--mi-sunline), 0 4px 10px -6px var(--mi-glass-shadow), 0 32px 64px -32px var(--mi-glass-shadow);
+  }
+  :where([data-theme="solar"]) [data-slot="dialog"]::backdrop {
+    /* Warm dusk, not gray: the page dims the way a room does at sundown. */
+    background: color-mix(in oklab, #3A2112 42%, transparent);
+  }
+  :where([data-theme="solar"]) [data-slot="dialog"] {
+    transition: opacity var(--mi-duration) var(--mi-ease), translate var(--mi-duration) var(--mi-ease),
+      display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+    opacity: 0;
+    translate: 0 8px;
+  }
+  :where([data-theme="solar"]) [data-slot="dialog"][open] {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  :where([data-theme="solar"]) [data-slot="dialog-close-icon"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Popovers and menus settle like warm air ---------- */
+  :where([data-theme="solar"])
+    :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), translate var(--mi-duration-fast) var(--mi-ease),
+      display var(--mi-duration-fast) allow-discrete, overlay var(--mi-duration-fast) allow-discrete;
+    opacity: 0;
+    translate: 0 4px;
+  }
+  :where([data-theme="solar"])
+    :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  /* ---------- Toast ---------- */
+  :where([data-theme="solar"]) [data-slot="toast"] { animation: mi-solar-toast-in var(--mi-duration) var(--mi-ease); }
+  :where([data-theme="solar"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="solar"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="solar"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="solar"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+  :where([data-theme="solar"]) [data-slot="toast-action"] {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+  }
+  :where([data-theme="solar"]) [data-slot="toast-close"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Hover (real pointers only) ---------- */
+  @media (hover: hover) {
+    :where([data-theme="solar"]) .mi-button:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-glass-tint-strong) 92%, var(--mi-fg));
+    }
+    :where([data-theme="solar"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 90%, black);
+    }
+    :where([data-theme="solar"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-danger) 90%, black);
+    }
+    :where([data-theme="solar"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 7%, transparent);
+      color: var(--mi-fg);
+    }
+    :where([data-theme="solar"]) [data-slot="tabs-trigger"]:not([data-state="active"]):hover:not(:disabled) { color: var(--mi-fg); }
+  }
+
+  @keyframes mi-solar-toast-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}
