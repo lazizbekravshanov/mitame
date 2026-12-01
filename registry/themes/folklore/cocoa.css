@@ -1,0 +1,309 @@
+/*
+ * mitame theme: Folklore / cocoa
+ * Comfort dark: candy pastel accents on warm cocoa surfaces, rounded and
+ * deliberately cozy, low glare. Nothing in this theme glows. Surfaces are
+ * flat milk and cocoa with a one pixel cream hairline and one soft drop
+ * shadow, so depth comes from a rim of light instead of a halo. The primary
+ * button is a candy chip, a pastel fill carrying dark cocoa ink, and the
+ * focus ring is two solid bands with no blur, quiet but unmissable. Inputs
+ * and toggles wear a full strength taupe rim, like piping on a cushion,
+ * which is also what keeps their boundaries legible at 3:1. Light mode is
+ * the same kitchen by day, milk and cream grounds with the candy deepened
+ * to jam so it reads as ink, never an inversion of the dark values.
+ * Tokens are authored in the repo (cocoa.tokens.css).
+ */
+@import "./cocoa.tokens.css";
+
+@layer components {
+  :where([data-theme="cocoa"]) {
+    --mi-slider-track-h: 8px;
+    --mi-ease: cubic-bezier(0.3, 1, 0.4, 1);
+    /* Two solid bands and no blur: the page colour as a gap, then the candy.
+       A glow here would break the low glare promise. */
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    /* One soft shadow and a milk sheen along the top edge. The sheen is the
+       only highlight in the theme. */
+    --mi-lift: inset 0 1px 0 var(--mi-glass-highlight), 0 14px 32px -20px var(--mi-glass-shadow);
+    --mi-lift-sm: inset 0 1px 0 var(--mi-glass-highlight), 0 8px 18px -12px var(--mi-glass-shadow);
+    /* The rim: a full strength taupe line, so a field edge never fades into
+       the milk around it. */
+    --mi-rim: var(--mi-fg-muted);
+  }
+
+  /* Round type to match the round shapes. Titles get weight, not size. */
+  :where([data-theme="cocoa"]) { font-weight: 500; }
+  :where([data-theme="cocoa"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) { font-weight: 800; letter-spacing: -0.01em; }
+  :where([data-theme="cocoa"]) [data-slot="field-label"] { font-weight: 700; }
+  :where([data-theme="cocoa"]) [data-slot="menu-label"] { letter-spacing: 0.05em; }
+
+  /* ---------- Buttons: candy chips ---------- */
+  :where([data-theme="cocoa"]) .mi-button {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    font-weight: 700;
+    box-shadow: var(--mi-lift-sm);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease),
+      scale var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) .mi-button[data-variant="primary"] {
+    border-color: transparent;
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="cocoa"]) .mi-button[data-variant="danger"] {
+    border-color: transparent;
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="cocoa"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--mi-fg-muted);
+    box-shadow: none;
+  }
+  /* A chip gives a little under the thumb and settles back. No overshoot. */
+  :where([data-theme="cocoa"]) .mi-button:active:not(:disabled) { scale: 0.97; }
+  :where([data-theme="cocoa"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Surfaces: milk on cocoa ---------- */
+  :where([data-theme="cocoa"])
+    :is(
+      [data-slot="card"],
+      [data-slot="dialog-panel"],
+      [data-slot="popover-content"],
+      [data-slot="toast"],
+      [data-slot="select-content"],
+      [data-slot="menu-content"]
+    ) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-lift);
+  }
+  :where([data-theme="cocoa"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"]) {
+    border-radius: var(--mi-radius-md);
+  }
+  /* A twenty two pixel corner needs breathing room, or the first row's own
+     corner pokes out of the panel's curve. */
+  :where([data-theme="cocoa"]) :is([data-slot="select-content"], [data-slot="menu-content"]) { padding: var(--mi-space-2); }
+  /* A warm scrim, not a blackout. The room stays visible behind the dialog. */
+  :where([data-theme="cocoa"]) [data-slot="dialog"]::backdrop {
+    background: color-mix(in oklab, var(--mi-fg) 38%, transparent);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  :where([data-theme="cocoa"]) [data-slot="dialog-close-icon"] {
+    border: 1px solid transparent;
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) [data-slot="dialog-close-icon"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Overlays rise gently into place, the way steam settles. */
+  :where([data-theme="cocoa"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    opacity: 0;
+    translate: 0 4px;
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), translate var(--mi-duration) var(--mi-ease),
+      display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+  }
+  :where([data-theme="cocoa"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  :where([data-theme="cocoa"]) [data-slot="dialog"] {
+    opacity: 0;
+    translate: 0 6px;
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), translate var(--mi-duration) var(--mi-ease),
+      display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+  }
+  :where([data-theme="cocoa"]) [data-slot="dialog"][open] {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+
+  /* ---------- Items: the row you are on becomes a candy chip ---------- */
+  :where([data-theme="cocoa"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-sm);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="cocoa"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="cocoa"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="cocoa"]) [data-slot="menu-separator"] { background: var(--mi-border); }
+  /* The tick is candy on a resting row and inherits the chip's ink on the
+     focused one, where candy on candy would vanish. */
+  :where([data-theme="cocoa"]) [data-slot="select-item-check"] { opacity: 1; }
+  :where([data-theme="cocoa"]) [data-slot="select-item"]:not(:focus) [data-slot="select-item-check"] { color: var(--mi-accent); }
+
+  /* ---------- Inputs: milk wells with a taupe rim ---------- */
+  :where([data-theme="cocoa"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: 1px solid var(--mi-rim);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="cocoa"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="cocoa"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    border-color: var(--mi-danger);
+    box-shadow: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-danger);
+  }
+  :where([data-theme="cocoa"]) [data-slot="field-icon"] { color: var(--mi-fg-muted); }
+  :where([data-theme="cocoa"]) [data-slot="field-error"] { font-weight: 700; }
+  :where([data-theme="cocoa"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Checkbox and switch: empty is rimmed, on is candy ---------- */
+  :where([data-theme="cocoa"]) [data-slot="checkbox-box"] {
+    border: 1px solid var(--mi-rim);
+    border-radius: 8px;
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    border-color: transparent;
+    background: var(--mi-accent);
+  }
+  :where([data-theme="cocoa"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  /* The off track is the full taupe, not a pale ghost of it, so the state
+     reads at a glance and the thumb reads against the track in both modes. */
+  :where([data-theme="cocoa"]) [data-slot="switch-track"] {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    box-shadow: 0 2px 6px -2px var(--mi-glass-shadow);
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+  :where([data-theme="cocoa"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] { background: var(--mi-accent-fg); }
+  :where([data-theme="cocoa"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: a candy fill in a taupe groove ---------- */
+  :where([data-theme="cocoa"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-fg-muted) var(--mi-slider-fill));
+  }
+  :where([data-theme="cocoa"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-fg-muted) var(--mi-slider-fill));
+  }
+  :where([data-theme="cocoa"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 3px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+    box-shadow: 0 2px 6px -2px var(--mi-glass-shadow);
+  }
+  :where([data-theme="cocoa"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 3px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+    box-shadow: 0 2px 6px -2px var(--mi-glass-shadow);
+  }
+  :where([data-theme="cocoa"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="cocoa"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="cocoa"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: a cocoa tray, the active tab is the milk one ---------- */
+  :where([data-theme="cocoa"]) [data-slot="tabs-list"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="cocoa"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg-muted);
+    font-weight: 700;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    box-shadow: var(--mi-lift-sm);
+  }
+  :where([data-theme="cocoa"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip and toast ---------- */
+  /* The one inverted surface: cocoa ink as the material, milk as the ink. */
+  :where([data-theme="cocoa"]) [data-slot="tooltip"] {
+    border: 0;
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    box-shadow: 0 8px 18px -12px var(--mi-glass-shadow);
+  }
+  :where([data-theme="cocoa"]) [data-slot="toast"] { animation: mi-cocoa-rise var(--mi-duration) var(--mi-ease); }
+  :where([data-theme="cocoa"]) [data-slot="toast-title"] { font-weight: 700; }
+  :where([data-theme="cocoa"]) [data-slot="toast-action"] {
+    border: 1px solid var(--mi-rim);
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 700;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) [data-slot="toast-action"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="cocoa"]) [data-slot="toast-close"] {
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg-muted);
+    transition: color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="cocoa"]) [data-slot="toast-close"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="cocoa"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="cocoa"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="cocoa"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="cocoa"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  /* ---------- Hover (real pointers only) ---------- */
+  @media (hover: hover) {
+    :where([data-theme="cocoa"]) .mi-button:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-fg) 6%, var(--mi-glass-tint-strong)); }
+    :where([data-theme="cocoa"]) .mi-button[data-variant="primary"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-accent) 90%, var(--mi-fg)); }
+    :where([data-theme="cocoa"]) .mi-button[data-variant="danger"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-danger) 90%, var(--mi-fg)); }
+    :where([data-theme="cocoa"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 6%, transparent);
+      color: var(--mi-fg);
+    }
+    :where([data-theme="cocoa"]) [data-slot="tabs-trigger"]:not([data-state="active"]):hover:not(:disabled) { color: var(--mi-fg); }
+    :where([data-theme="cocoa"]) :is([data-slot="toast-close"], [data-slot="dialog-close-icon"]):hover { color: var(--mi-fg); }
+    :where([data-theme="cocoa"]) [data-slot="toast-action"]:hover { background: color-mix(in oklab, var(--mi-fg) 6%, transparent); }
+  }
+
+  @keyframes mi-cocoa-rise {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}
