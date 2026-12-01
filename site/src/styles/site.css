@@ -149,6 +149,11 @@ body {
   .folk-try { justify-content: flex-start; }
 }
 
+/* Each preview names its theme in a card-title, so the theme sets it in its own
+   title type. The preview is a panel, not a card, so a title that a theme pins
+   to a corner of the card (blueprint's title cell) stays in the flow here. */
+:is(.era-card, .folk-band, .style-card) [data-slot="card-title"] { position: static; width: fit-content; }
+
 /* ---------- Style clusters ----------
    A heading column beside a grid on wide screens. On a phone each cluster is
    one row that scrolls sideways, so 29 cards are four rows, not a long column. */
