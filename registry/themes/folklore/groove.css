@@ -1,0 +1,280 @@
+/*
+ * mitame theme: Folklore / groove
+ * A 70s earth print: mustard, burnt orange and olive inks on paper bag brown.
+ * Everything is flat ink on warm stock, the way a supergraphic poster is
+ * printed, so surfaces separate by tint and a hairline rule, never by glow or
+ * depth. The one recurring mark is the sunset band, three inks striped along
+ * the top of a panel. Light mode is kraft paper with deep silkscreen inks and
+ * leads with burnt orange; dark mode is the same pressroom after hours, cream
+ * ink on espresso stock, and leads with mustard. Corners are soft, motion is
+ * an easy glide, type is a round geometric sans with typewriter captions.
+ * Tokens are authored in repo (groove.tokens.css).
+ */
+@import "./groove.tokens.css";
+
+@layer components {
+  :where([data-theme="groove"]) {
+    --mi-slider-track-h: 8px;
+    --mi-ease: cubic-bezier(0.33, 0, 0.2, 1);
+    /* The sunset band: three inks screened edge to edge. */
+    --mi-band: linear-gradient(
+      90deg,
+      var(--mi-accent) 0 34%,
+      var(--mi-warning) 34% 67%,
+      var(--mi-success) 67% 100%
+    );
+    /* A printed panel sits on the stock with a hairline of ink, no lift. */
+    --mi-rule: 0 0 0 1px var(--mi-glass-edge);
+  }
+
+  :where([data-theme="groove"]) { font-family: var(--mi-font-sans); }
+  /* Headlines carry the poster weight; captions read like a typed credit line. */
+  :where([data-theme="groove"]) :is([data-slot="card-title"], [data-slot="dialog-title"], [data-slot="toast-title"]) {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  :where([data-theme="groove"]) [data-slot="field-label"] {
+    font-family: var(--mi-font-mono);
+    font-size: var(--mi-text-xs);
+    letter-spacing: 0.04em;
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Buttons: flat ink stamps ---------- */
+  :where([data-theme="groove"]) .mi-button {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    font-weight: 700;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="groove"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="groove"]) .mi-button[data-variant="danger"] {
+    background: var(--mi-danger);
+    border-color: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  /* A ghost is unprinted stock: just the legend. */
+  :where([data-theme="groove"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="groove"]) :is([data-slot="toast-action"], [data-slot="toast-close"], [data-slot="dialog-close-icon"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: transparent;
+    color: var(--mi-fg);
+  }
+
+  /* ---------- Focus: a second pass of the lead ink ---------- */
+  :where([data-theme="groove"])
+    :is(
+      .mi-button,
+      [data-slot="tabs-trigger"],
+      [data-slot="toast-action"],
+      [data-slot="toast-close"],
+      [data-slot="dialog-close-icon"],
+      [data-slot="slider"]
+    ):focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+  }
+  :where([data-theme="groove"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 1px;
+  }
+  :where([data-theme="groove"]) :is([data-slot="checkbox"], [data-slot="switch"]):has(:focus-visible) {
+    outline: 2px solid var(--mi-accent);
+    outline-offset: 2px;
+    border-radius: var(--mi-radius-sm);
+  }
+
+  /* ---------- Panels: printed sheets, the big ones banded ---------- */
+  :where([data-theme="groove"]) [data-slot="card"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-band) top / 100% 5px no-repeat, var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  :where([data-theme="groove"]) :is([data-slot="popover-content"], [data-slot="toast"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-rule), 0 12px 28px -16px var(--mi-glass-shadow);
+  }
+
+  /* ---------- Menus and selects ---------- */
+  :where([data-theme="groove"]) :is([data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-rule), 0 12px 28px -16px var(--mi-glass-shadow);
+  }
+  :where([data-theme="groove"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-sm);
+  }
+  :where([data-theme="groove"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="groove"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="groove"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="groove"]) [data-slot="menu-label"] {
+    font-family: var(--mi-font-mono);
+    font-size: var(--mi-text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="groove"]) [data-slot="menu-separator"] { background: var(--mi-glass-edge); }
+
+  /* ---------- Inputs: unprinted stock inside a ruled frame ---------- */
+  :where([data-theme="groove"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+  }
+  :where([data-theme="groove"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="groove"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+
+  /* ---------- Checkbox: a stamp that takes the lead ink ---------- */
+  :where([data-theme="groove"]) [data-slot="checkbox-box"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="groove"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+
+  /* ---------- Switch: a capsule that floods with ink ---------- */
+  :where([data-theme="groove"]) [data-slot="switch-track"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="groove"]) [data-slot="switch-thumb"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-highlight);
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="groove"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  /* The thumb prints in the counter ink once the capsule floods, so it still
+     reads on the flooded track. */
+  :where([data-theme="groove"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    background: var(--mi-accent-fg);
+    border-color: var(--mi-accent-fg);
+  }
+
+  /* ---------- Slider: an ink bar filling a paper groove ---------- */
+  :where([data-theme="groove"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), transparent var(--mi-slider-fill)),
+      var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="groove"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), transparent var(--mi-slider-fill)),
+      var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="groove"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: calc((var(--mi-slider-track-h) - 18px) / 2);
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-highlight);
+  }
+  :where([data-theme="groove"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-highlight);
+  }
+
+  /* ---------- Tabs: one sheet, the open page underlined in lead ink ---------- */
+  :where([data-theme="groove"]) [data-slot="tabs-list"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  :where([data-theme="groove"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-fg-muted);
+    font-weight: 700;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="groove"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    box-shadow: inset 0 -3px 0 var(--mi-accent);
+  }
+
+  /* ---------- Dialog: the poster itself, banded across the top ---------- */
+  :where([data-theme="groove"]) [data-slot="dialog-panel"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-band) top / 100% 6px no-repeat, var(--mi-glass-tint);
+    box-shadow: 0 20px 44px -20px var(--mi-glass-shadow);
+  }
+  :where([data-theme="groove"]) [data-slot="dialog"]::backdrop { background: rgb(26 19 10 / 0.5); }
+  :where([data-theme="groove"]) [data-slot="dialog-title"] {
+    font-size: var(--mi-text-xl);
+    line-height: 1.1;
+  }
+
+  /* ---------- Tooltip: the reversed plate, stock ink swapped ---------- */
+  :where([data-theme="groove"]) [data-slot="tooltip"] {
+    border: 1px solid var(--mi-fg);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-family: var(--mi-font-mono);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- Toast: the icon takes the ink of its message ---------- */
+  :where([data-theme="groove"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="groove"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="groove"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="groove"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  @media (hover: hover) {
+    :where([data-theme="groove"]) .mi-button:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-glass-tint-strong) 85%, var(--mi-fg));
+    }
+    :where([data-theme="groove"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 88%, var(--mi-fg));
+    }
+    :where([data-theme="groove"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-danger) 88%, var(--mi-fg));
+    }
+    :where([data-theme="groove"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: var(--mi-glass-tint);
+      color: var(--mi-fg);
+    }
+  }
+}
