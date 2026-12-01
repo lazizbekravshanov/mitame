@@ -1,0 +1,335 @@
+/*
+ * mitame theme: Styles / milk
+ * Flat milky pastel: everything is milk over cream, and four dessert hues do
+ * all the separating. Butter, strawberry, matcha and blueberry appear twice
+ * each, as a pastel wash and as a deep ink, and between them they carry every
+ * distinction a border or a shadow would normally make. There are no inset
+ * shadows anywhere and no modelling: where clay inflates a cushion and
+ * flatland climbs an elevation ladder, milk changes colour and stops.
+ *
+ * Surfaces are borderless milk white on the cream ground. Floating things sit
+ * on a saucer instead of a shadow: a hard zero blur ring of pastel, one
+ * flavour per surface, butter under menus, matcha under popovers, strawberry
+ * under the dialog, and a toast's saucer names its variant. Buttons are full
+ * pills, the primary one strawberry, the secondary one butter under full ink.
+ *
+ * Dark mode is berry milk at night rather than an inversion. The ground goes
+ * rose tinted near black, the washes go deep, and the pastels switch jobs to
+ * become the inks and the button fills. The ink stays genuinely dark in the
+ * light mode and genuinely cream in the dark one, so the softness lives in
+ * the hues and never in the contrast.
+ * Tokens are authored in the repo (milk.tokens.css).
+ */
+@import "./milk.tokens.css";
+
+@layer components {
+  :where([data-theme="milk"]) {
+    --mi-slider-track-h: 8px;
+    --mi-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+
+    /* The four flavours, each as a pastel wash and a deep ink. The deep
+       strawberry, matcha and butter already live in the accent, success and
+       warning tokens; blueberry carries its own pair. */
+    --milk-butter: #F8E3AE;
+    --milk-berry: #F7CBD6;
+    --milk-matcha: #D6E6C4;
+    --milk-blueberry: #DEDFF6;
+    --milk-blue-ink: #4B4D96;
+    /* A solid mid blueberry stands in for every groove and rail, flat and
+       deep enough to read at 3:1 against the milk surfaces. */
+    --milk-track: #7678BA;
+    --milk-scrim: color-mix(in oklab, var(--mi-accent) 30%, var(--mi-fg));
+  }
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="milk"]:not([data-mode="light"])) {
+      --milk-butter: #4D3F1F;
+      --milk-berry: #54303B;
+      --milk-matcha: #35452B;
+      --milk-blueberry: #373963;
+      --milk-blue-ink: #C7C8F2;
+      --milk-track: #8183C4;
+    }
+  }
+  :where([data-theme="milk"][data-mode="dark"]) {
+    --milk-butter: #4D3F1F;
+    --milk-berry: #54303B;
+    --milk-matcha: #35452B;
+    --milk-blueberry: #373963;
+    --milk-blue-ink: #C7C8F2;
+    --milk-track: #8183C4;
+  }
+
+  /* Weight carries the hierarchy, because nothing else is allowed to. */
+  :where([data-theme="milk"]) { font-weight: 500; }
+  :where([data-theme="milk"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) { font-weight: 700; }
+  :where([data-theme="milk"]) [data-slot="field-label"] { font-weight: 650; }
+
+  /* ---------- Buttons: flat pills, one per flavour ---------- */
+  :where([data-theme="milk"]) .mi-button {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--milk-butter);
+    color: var(--mi-fg);
+    font-weight: 650;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) .mi-button[data-variant="primary"] { background: var(--mi-accent); color: var(--mi-accent-fg); }
+  :where([data-theme="milk"]) .mi-button[data-variant="secondary"] { background: var(--milk-butter); color: var(--mi-fg); }
+  :where([data-theme="milk"]) .mi-button[data-variant="danger"] { background: var(--mi-danger); color: var(--mi-accent-fg); }
+  :where([data-theme="milk"]) .mi-button[data-variant="ghost"] { background: transparent; color: var(--mi-fg-muted); }
+  /* Pressing deepens the fill. Nothing dents, nothing sinks. */
+  :where([data-theme="milk"]) .mi-button:active:not(:disabled) { background: color-mix(in oklab, var(--milk-butter) 86%, var(--mi-fg)); }
+  :where([data-theme="milk"]) .mi-button[data-variant="primary"]:active:not(:disabled) { background: color-mix(in oklab, var(--mi-accent) 84%, var(--mi-fg)); }
+  :where([data-theme="milk"]) .mi-button[data-variant="danger"]:active:not(:disabled) { background: color-mix(in oklab, var(--mi-danger) 84%, var(--mi-fg)); }
+  :where([data-theme="milk"]) .mi-button[data-variant="ghost"]:active:not(:disabled) { background: var(--milk-berry); color: var(--mi-fg); }
+  :where([data-theme="milk"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Surfaces: milk on cream, nothing else ---------- */
+  :where([data-theme="milk"]) [data-slot="card"] {
+    border: 0;
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+  }
+  /* Floating surfaces sit on a saucer: a hard pastel ring, one flavour per
+     surface, doing the job a drop shadow would do anywhere else. */
+  :where([data-theme="milk"]) :is([data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 0;
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: 0 0 0 4px var(--milk-butter);
+  }
+  :where([data-theme="milk"]) [data-slot="popover-content"] {
+    border: 0;
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: 0 0 0 4px var(--milk-matcha);
+  }
+  :where([data-theme="milk"]) [data-slot="dialog-panel"] {
+    border: 0;
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: 0 0 0 6px var(--milk-berry);
+  }
+  /* A berry milk wash rather than a grey scrim. Flat, no blur. */
+  :where([data-theme="milk"]) [data-slot="dialog"]::backdrop {
+    background: color-mix(in oklab, var(--milk-scrim) 45%, transparent);
+  }
+  :where([data-theme="milk"]) [data-slot="dialog-close-icon"] {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) [data-slot="dialog-close-icon"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Overlays arrive as a gentle pour: a short fade with a whisper of scale.
+     The spring belongs to clay, so nothing here overshoots. */
+  :where([data-theme="milk"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    opacity: 0;
+    scale: 0.97;
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), scale var(--mi-duration-fast) var(--mi-ease),
+      display var(--mi-duration-fast) allow-discrete, overlay var(--mi-duration-fast) allow-discrete;
+  }
+  :where([data-theme="milk"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    scale: 1;
+    @starting-style {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  :where([data-theme="milk"]) [data-slot="dialog"] {
+    opacity: 0;
+    scale: 0.97;
+    transition: opacity var(--mi-duration) var(--mi-ease), scale var(--mi-duration) var(--mi-ease),
+      display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+  }
+  :where([data-theme="milk"]) [data-slot="dialog"][open] {
+    opacity: 1;
+    scale: 1;
+    @starting-style {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+
+  /* ---------- Items: the row you are on turns solid blueberry ---------- */
+  /* A pastel wash is too quiet to be the cue, so the fill goes all the way:
+     deep blueberry under milk ink in the light, pastel under dark ink at
+     night. Flat colour does the whole job. */
+  :where([data-theme="milk"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-sm);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--milk-blue-ink);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="milk"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="milk"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="milk"]) [data-slot="menu-separator"] { background: var(--milk-butter); }
+  :where([data-theme="milk"]) [data-slot="select-item-check"] { color: var(--milk-blue-ink); opacity: 1; }
+  /* The check would vanish into the focused fill in its own colour. */
+  :where([data-theme="milk"]) [data-slot="select-item"]:focus [data-slot="select-item-check"] { color: var(--mi-accent-fg); }
+
+  /* ---------- Inputs: deeper cream pills, no hollow ---------- */
+  :where([data-theme="milk"]) [data-slot="field-input"] {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  /* Focus pours milk into the field and rings it in strawberry. */
+  :where([data-theme="milk"]) [data-slot="field-input"]:focus-visible {
+    outline: none;
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="milk"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    background: var(--milk-berry);
+    box-shadow: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-danger);
+  }
+  :where([data-theme="milk"]) [data-slot="field-error"] { font-weight: 600; }
+  :where([data-theme="milk"]) [data-slot="select-trigger"] {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) [data-slot="select-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="milk"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Checkbox and switch: blueberry off, strawberry on ---------- */
+  /* The one drawn boundary in the theme, and it is a flavour, not a grey. */
+  :where([data-theme="milk"]) [data-slot="checkbox-box"] {
+    border: 2px solid var(--milk-blue-ink);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--mi-accent-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    border-color: var(--mi-accent);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="milk"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="milk"]) [data-slot="switch-track"] {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--milk-track);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  /* The knob is the page itself, so it reads against both track colours. */
+  :where([data-theme="milk"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+  :where([data-theme="milk"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: a blueberry rail filling with strawberry ---------- */
+  :where([data-theme="milk"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--milk-track) var(--mi-slider-fill));
+  }
+  :where([data-theme="milk"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--milk-track) var(--mi-slider-fill));
+  }
+  :where([data-theme="milk"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    box-shadow: 0 0 0 2px var(--mi-accent);
+  }
+  :where([data-theme="milk"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    box-shadow: 0 0 0 2px var(--mi-accent);
+  }
+  :where([data-theme="milk"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="milk"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="milk"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: a butter tray, the live tab is milk ---------- */
+  :where([data-theme="milk"]) [data-slot="tabs-list"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--milk-butter);
+  }
+  :where([data-theme="milk"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 600;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+  }
+  :where([data-theme="milk"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip and toast ---------- */
+  /* The tooltip is the one solid blueberry in the theme. */
+  :where([data-theme="milk"]) [data-slot="tooltip"] {
+    border-radius: var(--mi-radius-sm);
+    background: var(--milk-blue-ink);
+    color: var(--mi-bg);
+  }
+  /* A toast's saucer names its variant before the icon does. */
+  :where([data-theme="milk"]) [data-slot="toast"] {
+    border: 0;
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: 0 0 0 4px var(--milk-blueberry);
+  }
+  :where([data-theme="milk"]) [data-slot="toast"][data-variant="success"] { box-shadow: 0 0 0 4px var(--milk-matcha); }
+  :where([data-theme="milk"]) [data-slot="toast"][data-variant="error"] { box-shadow: 0 0 0 4px var(--milk-berry); }
+  :where([data-theme="milk"]) [data-slot="toast"][data-variant="warning"] { box-shadow: 0 0 0 4px var(--milk-butter); }
+  :where([data-theme="milk"]) [data-slot="toast-title"] { font-weight: 700; }
+  :where([data-theme="milk"]) [data-slot="toast-action"] {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--milk-butter);
+    color: var(--mi-fg);
+    font-weight: 650;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) [data-slot="toast-action"]:active { background: color-mix(in oklab, var(--milk-butter) 86%, var(--mi-fg)); }
+  :where([data-theme="milk"]) [data-slot="toast-action"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="milk"]) [data-slot="toast-close"] {
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="milk"]) [data-slot="toast-close"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="milk"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--milk-blue-ink); }
+  :where([data-theme="milk"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="milk"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="milk"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  /* ---------- Hover (real pointers only): the fill deepens a shade ---------- */
+  @media (hover: hover) {
+    :where([data-theme="milk"]) .mi-button:hover:not(:disabled) { background: color-mix(in oklab, var(--milk-butter) 92%, var(--mi-fg)); }
+    :where([data-theme="milk"]) .mi-button[data-variant="primary"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-accent) 90%, var(--mi-fg)); }
+    :where([data-theme="milk"]) .mi-button[data-variant="danger"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-danger) 90%, var(--mi-fg)); }
+    :where([data-theme="milk"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { background: var(--milk-berry); color: var(--mi-fg); }
+    :where([data-theme="milk"]) [data-slot="select-trigger"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-glass-tint-strong) 94%, var(--mi-fg)); }
+    :where([data-theme="milk"]) [data-slot="tabs-trigger"]:not([data-state="active"]):hover:not(:disabled) { background: color-mix(in oklab, var(--milk-butter) 88%, var(--mi-fg)); }
+    :where([data-theme="milk"]) [data-slot="dialog-close-icon"]:hover { background: var(--milk-berry); color: var(--mi-fg); }
+    :where([data-theme="milk"]) [data-slot="toast-action"]:hover { background: color-mix(in oklab, var(--milk-butter) 92%, var(--mi-fg)); }
+    :where([data-theme="milk"]) [data-slot="toast-close"]:hover { color: var(--mi-fg); }
+  }
+}
