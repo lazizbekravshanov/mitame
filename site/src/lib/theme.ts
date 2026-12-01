@@ -38,6 +38,11 @@ export const THEMES = [
   { id: "folio", group: "Styles", era: "Folio", year: "glossy", ready: true, blurb: "The loud fashion spread, bright white gloss stock with a heavy display serif, full ink hairlines and one fuchsia lipstick mark." },
   { id: "archive", group: "Styles", era: "Archive", year: "filed", ready: true, blurb: "A museum catalog card in a drawer: typed metadata, hairline frames and corner ticks in warm gray on manila and bone, with one aniline violet stamp." },
   { id: "swiss", group: "Styles", era: "Swiss", year: "gridded", ready: true, blurb: "Red, black and white on an exposed grid, with hairline rules and flush left grotesk type doing all the work." },
+  { id: "mercury", group: "Styles", era: "Mercury", year: "mirror", ready: true, blurb: "Opaque liquid metal, mirror gradient surfaces caught by hard white highlights, parted by machined dark seams, with chrome clipped headings." },
+  { id: "aurora", group: "Styles", era: "Aurora", year: "drift", ready: true, blurb: "Pastel washes of mint, lilac and rose drift through the page ground while every panel stays calm, quiet and legible." },
+  { id: "vapor", group: "Styles", era: "Vapor", year: "twilight", ready: true, blurb: "Pastel pink and cyan on deep twilight purple with chrome lit headings, faint scanlines and a ruled horizon, dreamy and crisp with no glow anywhere." },
+  { id: "solar", group: "Styles", era: "Solar", year: "golden", ready: true, blurb: "Golden hour as an interface: cream and apricot surfaces, deep brown ink and one ember accent under long soft shadows." },
+  { id: "milk", group: "Styles", era: "Milk", year: "creamy", ready: true, blurb: "Flat milk over cream where butter, strawberry, matcha and blueberry do all the separating, with pill shapes and not a shadow in sight." },
 ] as const;
 export const ERAS = THEMES.filter((t) => t.group === "Eras");
 export const STYLES = THEMES.filter((t) => t.group === "Styles");

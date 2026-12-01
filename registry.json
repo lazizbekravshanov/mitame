@@ -2294,6 +2294,176 @@
           "target": "@components/mitame/themes/tailwind.css"
         }
       ]
+    },
+    {
+      "name": "theme-mercury",
+      "type": "registry:theme",
+      "title": "mitame mercury",
+      "description": "The mercury look: one CSS file of tokens and component styling, keyed by data-theme=\"mercury\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/mercury.css\";\nThen set the theme on the page: <html data-theme=\"mercury\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/mercury.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/mercury.css"
+        },
+        {
+          "path": "registry/themes/styles/mercury.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/mercury.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-aurora",
+      "type": "registry:theme",
+      "title": "mitame aurora",
+      "description": "The aurora look: one CSS file of tokens and component styling, keyed by data-theme=\"aurora\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/aurora.css\";\nThen set the theme on the page: <html data-theme=\"aurora\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/aurora.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/aurora.css"
+        },
+        {
+          "path": "registry/themes/styles/aurora.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/aurora.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-vapor",
+      "type": "registry:theme",
+      "title": "mitame vapor",
+      "description": "The vapor look: one CSS file of tokens and component styling, keyed by data-theme=\"vapor\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/vapor.css\";\nThen set the theme on the page: <html data-theme=\"vapor\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/vapor.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/vapor.css"
+        },
+        {
+          "path": "registry/themes/styles/vapor.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/vapor.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-solar",
+      "type": "registry:theme",
+      "title": "mitame solar",
+      "description": "The solar look: one CSS file of tokens and component styling, keyed by data-theme=\"solar\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/solar.css\";\nThen set the theme on the page: <html data-theme=\"solar\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/solar.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/solar.css"
+        },
+        {
+          "path": "registry/themes/styles/solar.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/solar.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-milk",
+      "type": "registry:theme",
+      "title": "mitame milk",
+      "description": "The milk look: one CSS file of tokens and component styling, keyed by data-theme=\"milk\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/milk.css\";\nThen set the theme on the page: <html data-theme=\"milk\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/milk.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/milk.css"
+        },
+        {
+          "path": "registry/themes/styles/milk.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/milk.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
     }
   ]
 }

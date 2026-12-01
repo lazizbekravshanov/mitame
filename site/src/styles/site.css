@@ -35,6 +35,11 @@
 @import "../../../registry/themes/styles/folio.css";
 @import "../../../registry/themes/styles/archive.css";
 @import "../../../registry/themes/styles/swiss.css";
+@import "../../../registry/themes/styles/mercury.css";
+@import "../../../registry/themes/styles/aurora.css";
+@import "../../../registry/themes/styles/vapor.css";
+@import "../../../registry/themes/styles/solar.css";
+@import "../../../registry/themes/styles/milk.css";
 @import "../../../registry/themes/tailwind.css";
 @import "../../../registry/blocks/blocks.css";
 
@@ -479,6 +484,46 @@ body {
   background-image:
     repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 7%, transparent) 0 1px, transparent 1px 64px),
     repeating-linear-gradient(90deg, color-mix(in oklab, var(--mi-fg) 7%, transparent) 0 1px, transparent 1px 64px);
+}
+
+/* mercury: one tall sheet of metal behind everything, a single mirror gradient. */
+[data-theme="mercury"] .wallpaper {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, #ffffff 12%, var(--mi-bg)),
+    var(--mi-bg) 38%,
+    color-mix(in oklab, #000000 10%, var(--mi-bg)) 72%,
+    color-mix(in oklab, #ffffff 6%, var(--mi-bg))
+  );
+}
+/* aurora: mint, lilac and rose washes drifting through the ground. */
+[data-theme="aurora"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    radial-gradient(60% 50% at 14% 8%, color-mix(in oklab, #53d7ac 14%, transparent), transparent 70%),
+    radial-gradient(55% 45% at 86% 32%, color-mix(in oklab, #a08ae0 14%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 50% 96%, color-mix(in oklab, #e88cb4 12%, transparent), transparent 70%);
+}
+/* vapor: faint scanlines over a ruled horizon on the twilight gradient. */
+[data-theme="vapor"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 4%, transparent) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, transparent calc(66% - 1px), color-mix(in oklab, var(--mi-accent) 35%, transparent) calc(66% - 1px), color-mix(in oklab, var(--mi-accent) 35%, transparent) 66%, transparent 66%),
+    linear-gradient(180deg, color-mix(in oklab, #43b8d8 8%, var(--mi-bg)), var(--mi-bg) 66%, color-mix(in oklab, var(--mi-accent) 10%, var(--mi-bg)));
+}
+/* solar: late light falling across the page, cream into apricot. */
+[data-theme="solar"] .wallpaper {
+  background: linear-gradient(
+    200deg,
+    color-mix(in oklab, var(--mi-accent) 14%, var(--mi-bg)),
+    var(--mi-bg) 55%,
+    color-mix(in oklab, #000000 6%, var(--mi-bg))
+  );
+}
+/* milk: a flat pour of cream with nothing painted on it. */
+[data-theme="milk"] .wallpaper {
+  background: color-mix(in oklab, var(--mi-accent) 4%, var(--mi-bg));
 }
 
 /* The demo stage gets its own copy of the wallpaper instead of a window onto the page one. */

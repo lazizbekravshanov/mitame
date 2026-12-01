@@ -38,6 +38,11 @@ export const THEMES: Record<string, string> = {
   folio: "styles",
   archive: "styles",
   swiss: "styles",
+  mercury: "styles",
+  aurora: "styles",
+  vapor: "styles",
+  solar: "styles",
+  milk: "styles",
 };
 
 /** A theme's path under registry/themes/, without extension. */

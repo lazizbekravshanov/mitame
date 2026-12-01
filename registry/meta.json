@@ -886,6 +886,46 @@
       "era": "Swiss",
       "year": "gridded",
       "css": "themes/styles/swiss.css"
+    },
+    {
+      "name": "mercury",
+      "add": "mercury",
+      "group": "Styles",
+      "era": "Mercury",
+      "year": "mirror",
+      "css": "themes/styles/mercury.css"
+    },
+    {
+      "name": "aurora",
+      "add": "aurora",
+      "group": "Styles",
+      "era": "Aurora",
+      "year": "drift",
+      "css": "themes/styles/aurora.css"
+    },
+    {
+      "name": "vapor",
+      "add": "vapor",
+      "group": "Styles",
+      "era": "Vapor",
+      "year": "twilight",
+      "css": "themes/styles/vapor.css"
+    },
+    {
+      "name": "solar",
+      "add": "solar",
+      "group": "Styles",
+      "era": "Solar",
+      "year": "golden",
+      "css": "themes/styles/solar.css"
+    },
+    {
+      "name": "milk",
+      "add": "milk",
+      "group": "Styles",
+      "era": "Milk",
+      "year": "creamy",
+      "css": "themes/styles/milk.css"
     }
   ]
 }
