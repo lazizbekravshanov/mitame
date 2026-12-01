@@ -1,0 +1,246 @@
+/*
+ * mitame theme: Styles / swiss
+ *
+ * International Typographic Style: red, black and white only, flush left
+ * grotesk type, and hierarchy carried by scale and weight alone. The structure
+ * is exposed instead of decorated. Every module announces itself with a heavy
+ * ink rule at its top edge and a hairline everywhere else, the way a grid
+ * sheet shows through a Basel poster. Nothing is rounded, nothing casts a
+ * shadow, and nothing moves further than it has to.
+ *
+ * The one red is a signal, never a ground for reading. It marks the checked
+ * box, the switch that is on, the active tab's bar, the focus ring and the
+ * danger action, and it appears nowhere else. The primary action is the black
+ * block, because in this school the strongest voice is the heaviest ink, so
+ * primary inverts in dark mode while the red stays red. Status that is not
+ * danger is typographic: success and warning are tints of the ink, told apart
+ * by weight and words, not by hue.
+ *
+ * Dark mode is the negative print, the Musica Viva poster run white on black.
+ * The paper and the ink trade places, hairlines turn white, the red steps one
+ * stop brighter so it still burns against the black field, and its type flips
+ * to ink because black on bright red reads where white does not.
+ *
+ * Neighbors: brutalist is loud (thick outlines, hard offset shadows, a slam on
+ * press); swiss is systematic (hairlines, precision, calm). sumi is Japanese
+ * spatial ink with one vermilion seal; swiss is the European grid with a red
+ * accent, built from rules rather than intervals. Tokens are authored in the
+ * repo (swiss.tokens.css).
+ */
+@import "./swiss.tokens.css";
+
+@layer components {
+  :where([data-theme="swiss"]) {
+    --mi-slider-track-h: 2px;
+    --mi-hair: 1px solid var(--mi-border);
+    --mi-ease: cubic-bezier(0.2, 0, 0, 1);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+  }
+
+  /* Hierarchy from scale and weight, nothing else: no caps, no tracking games. */
+  :where([data-theme="swiss"]) {
+    font-weight: 400;
+  }
+  :where([data-theme="swiss"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  :where([data-theme="swiss"]) :is([data-slot="field-label"], [data-slot="menu-label"]) {
+    font-size: var(--mi-text-xs);
+    font-weight: 700;
+    color: var(--mi-fg);
+  }
+
+  /* ---------- Buttons: the heaviest ink is the primary voice ---------- */
+  :where([data-theme="swiss"]) .mi-button {
+    border: 1px solid var(--mi-fg);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 700;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease),
+      border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="swiss"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-fg);
+    border-color: var(--mi-fg);
+    color: var(--mi-bg);
+  }
+  :where([data-theme="swiss"]) .mi-button[data-variant="danger"] {
+    background: var(--mi-danger);
+    border-color: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="swiss"]) .mi-button[data-variant="ghost"] { border-color: transparent; background: transparent; }
+  :where([data-theme="swiss"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Surfaces: a module is a heavy rule and three hairlines ---------- */
+  :where([data-theme="swiss"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: var(--mi-hair);
+    border-top: 2px solid var(--mi-fg);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  /* The layout grid shows through the scrim: hairline columns, nothing more. */
+  :where([data-theme="swiss"]) [data-slot="dialog"]::backdrop {
+    background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.08) 0 1px, #0000 1px 96px), rgb(13 13 13 / 0.55);
+  }
+  :where([data-theme="swiss"]) [data-slot="dialog-close-icon"] {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Items: focus is a full inversion, print negative ---------- */
+  :where([data-theme="swiss"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: 0;
+    font-weight: 500;
+  }
+  :where([data-theme="swiss"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+  }
+  :where([data-theme="swiss"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="swiss"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="swiss"]) [data-slot="menu-separator"] { height: 1px; background: var(--mi-border); margin-inline: 0; }
+  :where([data-theme="swiss"]) [data-slot="select-item-check"] { color: var(--mi-accent); opacity: 1; }
+
+  /* ---------- Inputs: a grid cell, framed in red when it is live ---------- */
+  :where([data-theme="swiss"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="swiss"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: inset 0 0 0 1px var(--mi-accent);
+  }
+  :where([data-theme="swiss"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); box-shadow: inset 0 0 0 1px var(--mi-danger); }
+  :where([data-theme="swiss"]) [data-slot="field-error"] { font-weight: 700; }
+  :where([data-theme="swiss"]) [data-slot="select-chevron"] { color: var(--mi-fg); }
+
+  /* ---------- Checkbox and switch: the red marks the on state ---------- */
+  :where([data-theme="swiss"]) [data-slot="checkbox-box"] {
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="swiss"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="swiss"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="swiss"]) [data-slot="switch-track"] {
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    transition: background-color var(--mi-duration) var(--mi-ease), border-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="swiss"]) [data-slot="switch-thumb"] {
+    border-radius: 0;
+    background: var(--mi-fg);
+    box-shadow: none;
+    transition: transform var(--mi-duration) var(--mi-ease), background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="swiss"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="swiss"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    background: var(--mi-accent-fg);
+  }
+  :where([data-theme="swiss"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: a rule across the page, read by a red block ---------- */
+  :where([data-theme="swiss"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    background: linear-gradient(90deg, var(--mi-fg) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 30%, var(--mi-bg)) var(--mi-slider-fill));
+  }
+  :where([data-theme="swiss"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    background: linear-gradient(90deg, var(--mi-fg) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 30%, var(--mi-bg)) var(--mi-slider-fill));
+  }
+  :where([data-theme="swiss"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 0;
+    border-radius: 0;
+    background: var(--mi-accent);
+  }
+  :where([data-theme="swiss"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 0;
+    border-radius: 0;
+    background: var(--mi-accent);
+  }
+  :where([data-theme="swiss"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="swiss"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="swiss"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: the red bar sits on the baseline hairline ---------- */
+  :where([data-theme="swiss"]) [data-slot="tabs-list"] {
+    padding: 0;
+    border: 0;
+    border-bottom: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="swiss"]) [data-slot="tabs-trigger"] {
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg-muted);
+    font-weight: 700;
+  }
+  :where([data-theme="swiss"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: transparent;
+    color: var(--mi-fg);
+    box-shadow: inset 0 -3px 0 0 var(--mi-accent);
+  }
+  :where([data-theme="swiss"]) [data-slot="tabs-trigger"]:focus-visible { outline: 2px solid var(--mi-accent); outline-offset: -2px; }
+
+  /* ---------- Tooltip and toast ---------- */
+  :where([data-theme="swiss"]) [data-slot="tooltip"] {
+    border-radius: 0;
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-weight: 500;
+  }
+  :where([data-theme="swiss"]) [data-slot="toast-title"] { font-weight: 700; }
+  /* Status that is not danger stays ink; the module's top rule turns red for an error. */
+  :where([data-theme="swiss"]) [data-slot="toast"][data-variant="error"] { border-top-color: var(--mi-danger); }
+  :where([data-theme="swiss"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="swiss"]) [data-slot="toast"]:is([data-variant="success"], [data-variant="warning"]) [data-slot="toast-icon"] { color: var(--mi-fg); }
+  :where([data-theme="swiss"]) [data-slot="toast-action"] {
+    border: 1px solid var(--mi-fg);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 700;
+  }
+
+  @media (hover: hover) {
+    :where([data-theme="swiss"]) .mi-button:hover:not(:disabled) { background: var(--mi-fg); color: var(--mi-bg); }
+    :where([data-theme="swiss"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 80%, var(--mi-bg));
+      border-color: color-mix(in oklab, var(--mi-fg) 80%, var(--mi-bg));
+    }
+    :where([data-theme="swiss"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-danger) 85%, var(--mi-fg));
+      border-color: color-mix(in oklab, var(--mi-danger) 85%, var(--mi-fg));
+    }
+    :where([data-theme="swiss"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 8%, transparent);
+      color: var(--mi-fg);
+    }
+  }
+}
