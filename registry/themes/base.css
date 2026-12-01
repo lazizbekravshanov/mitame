@@ -12,6 +12,20 @@
     color: var(--mi-fg);
     -webkit-font-smoothing: antialiased;
   }
+  /* A theme nested inside another starts its typography fresh. Without this an
+     inner theme inherits the outer theme's root weight, tracking or case
+     wherever it sets none of its own. Zero specificity and earlier than every
+     theme file, so the inner theme's own root rule still wins. */
+  :where([data-theme] [data-theme]) {
+    font-weight: normal;
+    font-style: normal;
+    font-variant: normal;
+    font-feature-settings: normal;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-transform: none;
+    text-shadow: none;
+  }
   /* Zero specificity, so a theme's own :where([data-theme="x"]) block wins. */
   :where([data-theme]) {
     --mi-slider-track-h: 6px;
