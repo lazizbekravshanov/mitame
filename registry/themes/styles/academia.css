@@ -1,0 +1,283 @@
+/*
+ * mitame theme: Styles / academia
+ * The library after dark. Umber ground, oxblood leather surfaces, candlelit
+ * parchment ink and a candle gold accent that does all the pointing. Every
+ * sheet carries a visible paper grain, two passes of crosshatched fibre
+ * painted as repeating gradients, and the dialog wears a gilt rule along its
+ * top edge like a gilded page block. Light mode is the same room by day:
+ * aged parchment, walnut ink, the accent swapped to an oxblood wax seal and
+ * the gilt darkened to bronze. Rubric red marks danger the way a scribe
+ * marked a margin. velvet is polished monochrome gold on black with no
+ * texture; academia is textured, layered and warm. paper is clean print
+ * stock with a quiet serif; this parchment is aged, warmer, with candle gold
+ * and oxblood. Body type is an old style serif; load one (Iowan Old Style,
+ * Palatino) or override --mi-academia-serif. Tokens are authored in repo
+ * (academia.tokens.css).
+ */
+@import "./academia.tokens.css";
+
+@layer components {
+  :where([data-theme="academia"]) {
+    --mi-slider-track-h: 6px;
+    --mi-academia-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    /* A page turn: slow in, settled out. */
+    --mi-ease: cubic-bezier(0.3, 0.6, 0.18, 1);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    /* The paper grain: two passes of fibre, crosshatched off axis so it
+       reads as laid stock, never as a screen. Painted, not an image. */
+    --mi-grain-ink: color-mix(in oklab, var(--mi-fg) 4%, transparent);
+    --mi-grain:
+      repeating-linear-gradient(104deg, var(--mi-grain-ink) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(14deg, var(--mi-grain-ink) 0 1px, transparent 1px 7px);
+    /* The gilt: dark bronze leaf by day, overridden to candlelit gold at
+       night below. Used as the dialog's top rule and the title's leaf. */
+    --mi-gilt: linear-gradient(180deg, #8A5E1C 0%, #6E4512 55%, #7C5214 100%);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="academia"]:not([data-mode="light"])) {
+      --mi-gilt: linear-gradient(180deg, #F3D27A 0%, #DCA43E 55%, #B4822C 100%);
+    }
+  }
+  :where([data-theme="academia"][data-mode="dark"]) {
+    --mi-gilt: linear-gradient(180deg, #F3D27A 0%, #DCA43E 55%, #B4822C 100%);
+  }
+
+  /* ---------- Type: old style serif, spaced small capitals on labels ---------- */
+  :where([data-theme="academia"]) { font-family: var(--mi-academia-serif); }
+  :where([data-theme="academia"]) :is([data-slot="card-title"], [data-slot="dialog-title"], [data-slot="toast-title"]) {
+    font-family: var(--mi-academia-serif);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    /* The dialog title takes the leaf. The transparent fill lets the gilt
+       through wherever clipping is supported; the color declaration is the
+       measured ink, set to the page so the pair stands for the gilt glyphs
+       against the surface. Without clip support this block never applies
+       and the title keeps the default fg ink. */
+    :where([data-theme="academia"]) [data-slot="dialog-title"] {
+      background: var(--mi-gilt);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--mi-bg);
+    }
+  }
+  :where([data-theme="academia"]) :is([data-slot="field-label"], [data-slot="menu-label"]) {
+    font-family: var(--mi-academia-serif);
+    font-size: var(--mi-text-xs);
+    font-variant-caps: small-caps;
+    letter-spacing: 0.09em;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="academia"]) [data-slot="card-description"] { font-size: var(--mi-text-sm); }
+
+  /* ---------- Buttons: bound boards, the primary takes the seal ---------- */
+  :where([data-theme="academia"]) .mi-button {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-grain), var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    font-family: var(--mi-academia-serif);
+    font-weight: 600;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  /* Candle gold at night, an oxblood wax seal by day: both live in accent. */
+  :where([data-theme="academia"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="academia"]) .mi-button[data-variant="danger"] {
+    background: var(--mi-danger);
+    border-color: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="academia"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="academia"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="academia"]) :is([data-slot="toast-action"], [data-slot="toast-close"], [data-slot="dialog-close-icon"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: transparent;
+    color: var(--mi-fg);
+  }
+
+  /* ---------- Surfaces: grained leaves in umber frames ---------- */
+  :where([data-theme="academia"]) [data-slot="card"] {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-grain), var(--mi-glass-tint);
+    box-shadow: 0 16px 36px -24px var(--mi-glass-shadow);
+  }
+  :where([data-theme="academia"])
+    :is([data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-grain), var(--mi-glass-tint);
+    box-shadow: 0 16px 36px -22px var(--mi-glass-shadow);
+  }
+
+  /* ---------- Dialog: the lectern, gilt ruled along its top edge ---------- */
+  :where([data-theme="academia"]) [data-slot="dialog-panel"] {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-gilt) top / 100% 3px no-repeat, var(--mi-grain), var(--mi-glass-tint);
+    box-shadow: 0 24px 56px -24px var(--mi-glass-shadow);
+  }
+  /* The candle vignette: the room falls away from the page. Literal colours
+     because ::backdrop cannot be trusted with custom properties. */
+  :where([data-theme="academia"]) [data-slot="dialog"]::backdrop {
+    background: radial-gradient(ellipse at 50% 38%, rgb(46 26 18 / 0.5), rgb(16 9 6 / 0.82) 78%);
+  }
+
+  /* ---------- Menus and selects ---------- */
+  :where([data-theme="academia"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: var(--mi-radius-sm); }
+  :where([data-theme="academia"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="academia"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="academia"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="academia"]) [data-slot="menu-separator"] { background: var(--mi-glass-edge); }
+
+  /* ---------- Inputs: a fresh leaf inside a ruled frame ---------- */
+  :where([data-theme="academia"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+  }
+  :where([data-theme="academia"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="academia"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="academia"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+
+  /* ---------- Checkbox: a plate that takes the accent ---------- */
+  :where([data-theme="academia"]) [data-slot="checkbox-box"] {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="academia"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="academia"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Switch: a leather strap that floods with the accent ---------- */
+  :where([data-theme="academia"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    /* The muted ink already carries the 3:1 a resting boundary needs in
+       both modes, so the strap borrows it instead of a grey of its own. */
+    background: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="academia"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="academia"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+  /* The thumb prints in the counter ink once the strap floods, so it still
+     reads on the flooded track. */
+  :where([data-theme="academia"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    background: var(--mi-accent-fg);
+  }
+  :where([data-theme="academia"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: an accent fill in a ruled channel ---------- */
+  :where([data-theme="academia"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), transparent var(--mi-slider-fill)), var(--mi-glass-tint);
+  }
+  :where([data-theme="academia"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), transparent var(--mi-slider-fill)), var(--mi-glass-tint);
+  }
+  :where([data-theme="academia"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: calc((var(--mi-slider-track-h) - 18px) / 2);
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+  }
+  :where([data-theme="academia"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+  }
+  :where([data-theme="academia"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="academia"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="academia"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: the open page gilded along its top edge ---------- */
+  :where([data-theme="academia"]) [data-slot="tabs-list"] {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-grain), var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  :where([data-theme="academia"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-fg-muted);
+    font-family: var(--mi-academia-serif);
+    font-weight: 600;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="academia"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    box-shadow: inset 0 2px 0 var(--mi-accent);
+  }
+  :where([data-theme="academia"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip: the reversed plate, stock and ink swapped ---------- */
+  :where([data-theme="academia"]) [data-slot="tooltip"] {
+    border: 1px solid var(--mi-fg);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-family: var(--mi-academia-serif);
+  }
+
+  /* ---------- Toast: the icon takes the ink of its message ---------- */
+  :where([data-theme="academia"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="academia"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="academia"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="academia"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  @media (hover: hover) {
+    :where([data-theme="academia"]) .mi-button:hover:not(:disabled) {
+      background: var(--mi-grain), color-mix(in oklab, var(--mi-glass-tint-strong) 88%, var(--mi-fg));
+    }
+    :where([data-theme="academia"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 88%, var(--mi-fg));
+    }
+    :where([data-theme="academia"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-danger) 88%, var(--mi-fg));
+    }
+    :where([data-theme="academia"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: var(--mi-glass-tint);
+      color: var(--mi-fg);
+    }
+  }
+}
