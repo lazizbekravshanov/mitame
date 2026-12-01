@@ -1,0 +1,209 @@
+/*
+ * mitame theme: Folklore / briar
+ * A wine bar after close: muted dusty rose, pine green and old gold resting
+ * on a faded plum charcoal, serif type, candlelit edges and deep soft
+ * shadows. Romantic and low saturation; nothing here ever glows or shouts.
+ * Light mode is the same room at noon, rose linen with wine toned ink, a
+ * first class design rather than an inversion. Pairs with the Lora typeface;
+ * any warm text serif works. Tokens are authored in repo (briar.tokens.css).
+ */
+@import "./briar.tokens.css";
+
+@layer components {
+  :where([data-theme="briar"]) {
+    --mi-slider-track-h: 6px;
+    --mi-ease: cubic-bezier(0.33, 0.85, 0.3, 1);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    --mi-candle: inset 0 1px 0 var(--mi-glass-highlight);
+    --mi-settle: 0 18px 44px -20px var(--mi-glass-shadow), 0 2px 6px -2px var(--mi-glass-shadow);
+  }
+
+  :where([data-theme="briar"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  /* The soft voice of the theme: descriptions lean into the serif's italic. */
+  :where([data-theme="briar"]) :is([data-slot="card-description"], [data-slot="field-description"]) {
+    font-style: italic;
+  }
+  :where([data-theme="briar"]) [data-slot="field-label"] {
+    font-size: var(--mi-text-sm);
+    letter-spacing: 0.02em;
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Buttons: rose velvet, or a quiet hairline ---------- */
+  :where([data-theme="briar"]) .mi-button {
+    border: 1px solid transparent;
+    border-radius: var(--mi-radius-md);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--mi-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease),
+      border-color var(--mi-duration-fast) var(--mi-ease),
+      box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="briar"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+    box-shadow: var(--mi-candle), 0 10px 24px -14px var(--mi-glass-shadow);
+  }
+  :where([data-theme="briar"]) .mi-button[data-variant="secondary"] {
+    background: var(--mi-glass-tint);
+    border-color: var(--mi-border);
+    box-shadow: var(--mi-candle);
+  }
+  :where([data-theme="briar"]) .mi-button[data-variant="danger"] { background: var(--mi-danger); color: var(--mi-bg); }
+  :where([data-theme="briar"]) .mi-button[data-variant="ghost"] { background: transparent; color: var(--mi-fg-muted); }
+  :where([data-theme="briar"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Surfaces: candlelit panels, a thin bright lip and a deep settle ---------- */
+  :where([data-theme="briar"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-candle), var(--mi-settle);
+  }
+  :where([data-theme="briar"]) :is([data-slot="select-content"], [data-slot="menu-content"]) { border-radius: var(--mi-radius-md); }
+  :where([data-theme="briar"]) [data-slot="dialog"]::backdrop { background: rgb(24 16 24 / 0.6); }
+  :where([data-theme="briar"]) [data-slot="dialog-close-icon"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Items ---------- */
+  :where([data-theme="briar"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: var(--mi-radius-sm); }
+  :where([data-theme="briar"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="briar"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="briar"]) [data-slot="menu-item"][data-variant="danger"]:focus { background: var(--mi-danger); color: var(--mi-bg); }
+  :where([data-theme="briar"]) [data-slot="menu-label"] {
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="briar"]) [data-slot="menu-separator"] { background: var(--mi-glass-edge); }
+
+  /* ---------- Inputs ---------- */
+  :where([data-theme="briar"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    /* The hairline is the control's whole boundary, so it runs stronger than
+       the panel edge. */
+    border: 1px solid color-mix(in oklab, var(--mi-fg) 55%, transparent);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="briar"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="briar"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+
+  /* ---------- Checkbox and switch ---------- */
+  :where([data-theme="briar"]) [data-slot="checkbox-box"] {
+    border: 1px solid color-mix(in oklab, var(--mi-fg) 55%, transparent);
+    border-radius: 6px;
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="briar"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="briar"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="briar"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    /* The resting track is the whole control, so its grey carries the 3:1 a
+       non text boundary needs, and leaves the pale thumb its own 3:1 on the
+       track in both modes. 58% because the rose linen page is not white. */
+    background: color-mix(in oklab, var(--mi-fg) 58%, transparent);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="briar"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    box-shadow: 0 1px 2px var(--mi-glass-shadow);
+    transition: transform var(--mi-duration) var(--mi-ease), background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="briar"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+  :where([data-theme="briar"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] { background: var(--mi-accent-fg); }
+  :where([data-theme="briar"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider ---------- */
+  :where([data-theme="briar"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 18%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="briar"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 18%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="briar"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border: 3px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="briar"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="briar"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="briar"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="briar"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs ---------- */
+  :where([data-theme="briar"]) [data-slot="tabs-list"] {
+    padding: 4px;
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-candle);
+  }
+  :where([data-theme="briar"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-fg-muted);
+    font-weight: 600;
+  }
+  :where([data-theme="briar"]) [data-slot="tabs-trigger"][data-state="active"] { background: var(--mi-accent); color: var(--mi-accent-fg); }
+  :where([data-theme="briar"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip and toast ---------- */
+  /* Inverted, the one place the ink becomes the surface: plum card, pale text. */
+  :where([data-theme="briar"]) [data-slot="tooltip"] {
+    border: 1px solid transparent;
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-style: italic;
+  }
+  :where([data-theme="briar"]) [data-slot="toast-title"] { font-weight: 600; }
+  :where([data-theme="briar"]) [data-slot="toast-action"] {
+    border: 1px solid var(--mi-accent);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 600;
+  }
+  :where([data-theme="briar"]) [data-slot="toast-close"] { border-radius: var(--mi-radius-full); }
+
+  @media (hover: hover) {
+    :where([data-theme="briar"]) .mi-button[data-variant="primary"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-accent) 90%, var(--mi-fg)); }
+    :where([data-theme="briar"]) .mi-button[data-variant="secondary"]:hover:not(:disabled) { background: var(--mi-glass-tint-strong); border-color: var(--mi-accent); }
+    :where([data-theme="briar"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { color: var(--mi-fg); }
+  }
+}
