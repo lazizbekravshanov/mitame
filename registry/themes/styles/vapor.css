@@ -1,0 +1,294 @@
+/*
+ * mitame theme: Styles / vapor
+ * Dark retro futurist dusk: pastel pink and cyan on deep twilight purple,
+ * and the signage is chrome, not neon. Headings are chrome lit type, a
+ * vertical polish gradient clipped to the glyphs. Every surface carries a
+ * faint cyan scanline, the era's video artifact, and the dialog backdrop
+ * draws the horizon as flat horizontal rules that tighten toward the
+ * bottom edge, the same ruling a card repeats quietly at its foot. The
+ * warmth stays pink from top to bottom, never orange, and nothing here
+ * glows: edges are crisp, halos belong to neon. Light mode is the same
+ * skyline at dawn, a pale pink page with twilight ink, an orchid accent
+ * and the chrome repolished in dark steel. Motion is slow and dreamy.
+ * Pairs with Montserrat; any geometric sans stands in.
+ * Tokens are authored in the repo (vapor.tokens.css).
+ */
+@import "./vapor.tokens.css";
+
+@layer components {
+  :where([data-theme="vapor"]) {
+    --mi-slider-track-h: 6px;
+    --mi-ease: cubic-bezier(0.32, 0.94, 0.36, 1);
+    /* The cold half of the axis. The accent token holds the pink. */
+    --mi-cyan: #0E7490;
+    /* Chrome for the type: dark polished steel by day, overridden to the
+       lit bar at night below. */
+    --mi-chrome: linear-gradient(180deg, #241243 0%, #5A3E8C 36%, #0E7490 52%, #6C3B74 66%, #241243 100%);
+    /* The video artifact, kept faint enough to read through. */
+    --mi-scanline: repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-cyan) 6%, transparent) 0 1px, transparent 1px 4px);
+    /* Dusk falls across each panel, pink from above, cyan from below. */
+    --mi-dusk: linear-gradient(165deg, color-mix(in oklab, var(--mi-accent) 8%, transparent), transparent 45% 60%, color-mix(in oklab, var(--mi-cyan) 7%, transparent));
+    /* The horizon: flat rules that tighten toward the bottom edge. */
+    --mi-horizon-ink: color-mix(in oklab, var(--mi-accent) 22%, transparent);
+    --mi-horizon: linear-gradient(180deg,
+      transparent 0 58%,
+      var(--mi-horizon-ink) 58% calc(58% + 1px),
+      transparent calc(58% + 1px) 68%,
+      var(--mi-horizon-ink) 68% calc(68% + 1px),
+      transparent calc(68% + 1px) 76.5%,
+      var(--mi-horizon-ink) 76.5% calc(76.5% + 1px),
+      transparent calc(76.5% + 1px) 83.5%,
+      var(--mi-horizon-ink) 83.5% calc(83.5% + 1px),
+      transparent calc(83.5% + 1px) 89%,
+      var(--mi-horizon-ink) 89% calc(89% + 1px),
+      transparent calc(89% + 1px) 93%,
+      var(--mi-horizon-ink) 93% calc(93% + 1px),
+      transparent calc(93% + 1px) 96%,
+      var(--mi-horizon-ink) 96% calc(96% + 1px),
+      transparent calc(96% + 1px) 98%,
+      var(--mi-horizon-ink) 98% calc(98% + 1px),
+      transparent calc(98% + 1px) 100%);
+    /* Crisp two step ring in the cold colour. No blur anywhere in it. */
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-cyan);
+    /* A chrome bezel for filled controls: one hard light edge above, one
+       hard shade below, no halo. */
+    --mi-bezel: inset 0 1px 0 color-mix(in oklab, #ffffff 40%, transparent), inset 0 -1px 0 color-mix(in oklab, #000000 18%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="vapor"]:not([data-mode="light"])) {
+      --mi-cyan: #7FE9FF;
+      --mi-chrome: linear-gradient(180deg, #FFFFFF 0%, #FFC9E8 36%, #8FEAFF 52%, #E6D5FF 66%, #FFFFFF 100%);
+    }
+  }
+  :where([data-theme="vapor"][data-mode="dark"]) {
+    --mi-cyan: #7FE9FF;
+    --mi-chrome: linear-gradient(180deg, #FFFFFF 0%, #FFC9E8 36%, #8FEAFF 52%, #E6D5FF 66%, #FFFFFF 100%);
+  }
+
+  /* ---------- Type: chrome lit headings, lettered labels ---------- */
+  :where([data-theme="vapor"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 800;
+    letter-spacing: 0.015em;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    /* The chrome bar clipped to the glyphs. The color declaration is the
+       painted fallback and the measured ink; the transparent fill lets the
+       gradient through wherever clipping is supported. */
+    :where([data-theme="vapor"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+      background: var(--mi-chrome);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--mi-bg);
+    }
+  }
+  :where([data-theme="vapor"]) [data-slot="field-label"] {
+    font-family: var(--mi-font-mono);
+    font-size: var(--mi-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="vapor"]) [data-slot="menu-label"] {
+    font-family: var(--mi-font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  /* ---------- Surfaces: twilight panels under scanlines ---------- */
+  :where([data-theme="vapor"])
+    :is([data-slot="card"], [data-slot="dialog-panel"]) {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-scanline), var(--mi-horizon), var(--mi-dusk), var(--mi-glass-tint);
+    box-shadow: 0 20px 48px -24px var(--mi-glass-shadow);
+  }
+  :where([data-theme="vapor"])
+    :is([data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-scanline), var(--mi-dusk), var(--mi-glass-tint);
+    box-shadow: 0 20px 48px -24px var(--mi-glass-shadow);
+  }
+  /* Dusk over the whole room, and the horizon ruled across it. Literal
+     colours because ::backdrop cannot be trusted with custom properties. */
+  :where([data-theme="vapor"]) [data-slot="dialog"]::backdrop {
+    background:
+      linear-gradient(180deg,
+        transparent 0 58%,
+        rgb(255 163 216 / 0.34) 58% calc(58% + 1px),
+        transparent calc(58% + 1px) 68%,
+        rgb(255 163 216 / 0.34) 68% calc(68% + 1px),
+        transparent calc(68% + 1px) 76.5%,
+        rgb(255 163 216 / 0.34) 76.5% calc(76.5% + 1px),
+        transparent calc(76.5% + 1px) 83.5%,
+        rgb(255 163 216 / 0.34) 83.5% calc(83.5% + 1px),
+        transparent calc(83.5% + 1px) 89%,
+        rgb(255 163 216 / 0.34) 89% calc(89% + 1px),
+        transparent calc(89% + 1px) 93%,
+        rgb(255 163 216 / 0.34) 93% calc(93% + 1px),
+        transparent calc(93% + 1px) 96%,
+        rgb(255 163 216 / 0.34) 96% calc(96% + 1px),
+        transparent calc(96% + 1px) 98%,
+        rgb(255 163 216 / 0.34) 98% calc(98% + 1px),
+        transparent calc(98% + 1px) 100%),
+      linear-gradient(180deg, rgb(20 11 44 / 0.78), rgb(31 17 60 / 0.9));
+  }
+  :where([data-theme="vapor"]) [data-slot="dialog-close-icon"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Buttons: chrome bezel slabs, never halos ---------- */
+  :where([data-theme="vapor"]) .mi-button {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease), scale var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="vapor"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+    border-color: transparent;
+    box-shadow: var(--mi-bezel), 0 12px 28px -18px var(--mi-glass-shadow);
+  }
+  :where([data-theme="vapor"]) .mi-button[data-variant="danger"] {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+    border-color: transparent;
+    box-shadow: var(--mi-bezel);
+  }
+  :where([data-theme="vapor"]) .mi-button[data-variant="ghost"] { background: transparent; border-color: transparent; color: var(--mi-fg-muted); }
+  :where([data-theme="vapor"]) .mi-button:active:not(:disabled) { scale: 0.98; }
+  :where([data-theme="vapor"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Items ---------- */
+  :where([data-theme="vapor"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: var(--mi-radius-sm); }
+  :where([data-theme="vapor"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="vapor"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="vapor"]) [data-slot="menu-item"][data-variant="danger"]:focus { background: var(--mi-danger); color: var(--mi-accent-fg); }
+  :where([data-theme="vapor"]) [data-slot="menu-separator"] { background: var(--mi-glass-edge); }
+
+  /* ---------- Inputs ---------- */
+  :where([data-theme="vapor"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    /* The hairline is the whole boundary of these controls, so it runs in
+       the muted ink rather than the pink panel edge. */
+    border: 1px solid var(--mi-fg-muted);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+  }
+  :where([data-theme="vapor"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="vapor"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+
+  /* ---------- Checkbox and switch ---------- */
+  :where([data-theme="vapor"]) [data-slot="checkbox-box"] {
+    border: 1px solid var(--mi-fg-muted);
+    border-radius: 6px;
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="vapor"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: transparent;
+    box-shadow: var(--mi-bezel);
+  }
+  :where([data-theme="vapor"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="vapor"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    /* The muted ink already carries the 3:1 a resting boundary needs in
+       both modes, so the track borrows it instead of a grey of its own. */
+    background: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="vapor"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-bezel);
+  }
+  :where([data-theme="vapor"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); box-shadow: var(--mi-bezel); }
+  :where([data-theme="vapor"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider ---------- */
+  :where([data-theme="vapor"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 24%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="vapor"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 24%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="vapor"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border: 3px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="vapor"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="vapor"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="vapor"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="vapor"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs ---------- */
+  :where([data-theme="vapor"]) [data-slot="tabs-list"] {
+    padding: 4px;
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+  }
+  :where([data-theme="vapor"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-fg-muted);
+    font-weight: 700;
+  }
+  :where([data-theme="vapor"]) [data-slot="tabs-trigger"][data-state="active"] { background: var(--mi-accent); color: var(--mi-accent-fg); box-shadow: var(--mi-bezel); }
+  :where([data-theme="vapor"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip and toast ---------- */
+  :where([data-theme="vapor"]) [data-slot="tooltip"] {
+    border: 1px solid var(--mi-cyan);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-weight: 600;
+  }
+  :where([data-theme="vapor"]) [data-slot="toast-action"] {
+    border: 1px solid var(--mi-accent);
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 700;
+  }
+  :where([data-theme="vapor"]) [data-slot="toast-close"] { border-radius: var(--mi-radius-full); }
+
+  @media (hover: hover) {
+    /* Mixed toward the ink, so hover lightens the pink at night and
+       deepens the orchid at dawn without losing either label. */
+    :where([data-theme="vapor"]) .mi-button[data-variant="primary"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-accent) 88%, var(--mi-fg)); }
+    :where([data-theme="vapor"]) .mi-button[data-variant="secondary"]:hover:not(:disabled) { border-color: var(--mi-accent); }
+    :where([data-theme="vapor"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { color: var(--mi-fg); }
+  }
+}
