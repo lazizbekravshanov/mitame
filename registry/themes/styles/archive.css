@@ -1,0 +1,379 @@
+/*
+ * mitame theme: Styles / archive
+ *
+ * A museum catalog card in a drawer. Four decisions carry it:
+ *
+ *   - The grounds are stock, not screens. Manila for the drawer, bone for the
+ *     card, and every frame is a warm gray hairline, because a catalog is
+ *     printed, and print separates with rules, not with shadows.
+ *   - Metadata is lettered, content is set. Labels, captions, descriptions and
+ *     the index tabs take the mono token, uppercase and widely tracked at the
+ *     micro sizes, the way an accession label is typed. Prose and buttons keep
+ *     the sans, so the typed metadata reads as metadata and not as voice.
+ *   - Every specimen is registered. Cards carry a tick at each corner, drawn
+ *     as background gradients just inside the hairline, the way a plate is
+ *     registered before it is trimmed. The dialog, the one plate shown large,
+ *     gets a second inner hairline instead, which is how a plate is framed.
+ *   - The stamp is violet. The one saturated thing on the card is the aniline
+ *     violet of a library date stamp: the primary button, the focus frame, the
+ *     measured part of the slider. A checked control is simply inked, in full
+ *     warm black, because a record is marked with the pen that is in hand.
+ *
+ * Light is the reading room: warm gray ink on manila and bone. Dark is the
+ * closed stacks after hours: the same cards by lamplight, bone ink on deep
+ * umber, the stamp faded a shade toward lavender. Nearest neighbors: blueprint
+ * letters its controls and rules its ground (a drawing of a thing), archive
+ * letters only its metadata and frames its cards (the record of a thing);
+ * paper is the warm document you read, archive is the labeled card about it.
+ * Tokens are authored in the repo (archive.tokens.css).
+ */
+@import "./archive.tokens.css";
+
+@layer components {
+  :where([data-theme="archive"]) {
+    --mi-slider-track-h: 12px;
+    /* A drawer slides and settles, nothing springs. */
+    --mi-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    /* The hairline every frame is drawn with: warm ink pressed to 3:1. */
+    --mi-hair: 1px solid color-mix(in oklab, var(--mi-fg) 55%, transparent);
+    /* The registration ticks, one pair per corner, each a solid gradient. */
+    --mi-tick-ink: color-mix(in oklab, var(--mi-fg) 45%, transparent);
+    --mi-tick: linear-gradient(var(--mi-tick-ink), var(--mi-tick-ink));
+    --mi-ticks:
+      var(--mi-tick) 0 0 / 9px 1px no-repeat, var(--mi-tick) 0 0 / 1px 9px no-repeat,
+      var(--mi-tick) 100% 0 / 9px 1px no-repeat, var(--mi-tick) 100% 0 / 1px 9px no-repeat,
+      var(--mi-tick) 0 100% / 9px 1px no-repeat, var(--mi-tick) 0 100% / 1px 9px no-repeat,
+      var(--mi-tick) 100% 100% / 9px 1px no-repeat, var(--mi-tick) 100% 100% / 1px 9px no-repeat;
+    /* Focus is the stamp coming down: a violet frame a little off the edge. */
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    background-color: var(--mi-bg);
+  }
+
+  /* ---------- The typed metadata ---------- */
+  /* Labels and captions are typed: micro mono, uppercase, tracked wide. The
+     caption under a card title is the catalog entry's one line of provenance. */
+  :where([data-theme="archive"])
+    :is(
+      [data-slot="field-label"],
+      [data-slot="field-error"],
+      [data-slot="card-description"],
+      [data-slot="menu-label"],
+      [data-slot="tooltip"],
+      [data-slot="tabs-trigger"]
+    ) {
+    font-family: var(--mi-font-mono);
+    font-size: var(--mi-text-xs);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  /* The card title is the object's name: set in the sans, spaced like a
+     caption, never shouting. */
+  :where([data-theme="archive"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 550;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Buttons: quiet boxes, one of them stamped ---------- */
+  :where([data-theme="archive"]) .mi-button {
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="archive"]) .mi-button[data-variant="primary"] {
+    border-color: var(--mi-accent);
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="archive"]) .mi-button[data-variant="danger"] {
+    border-color: color-mix(in oklab, var(--mi-danger) 60%, transparent);
+    color: var(--mi-danger);
+  }
+  :where([data-theme="archive"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="archive"]) .mi-button:focus-visible {
+    outline: none;
+    box-shadow: var(--mi-ring);
+  }
+
+  /* ---------- Cards: specimen frames with registered corners ---------- */
+  :where([data-theme="archive"]) [data-slot="card"] {
+    position: relative;
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  /* The ticks sit just inside the hairline, drawn on a pseudo element so the
+     card's own background stays one flat color for anything painted on it. */
+  :where([data-theme="archive"]) [data-slot="card"]::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: var(--mi-ticks);
+    pointer-events: none;
+  }
+  /* The entry's one line of provenance sits clear of the name. */
+  :where([data-theme="archive"]) [data-slot="card-title"] + [data-slot="card-description"] {
+    margin-top: var(--mi-space-1);
+  }
+
+  /* ---------- Floating sheets: cards lifted out of the drawer ---------- */
+  :where([data-theme="archive"])
+    :is(
+      [data-slot="select-content"],
+      [data-slot="menu-content"],
+      [data-slot="popover-content"],
+      [data-slot="toast"],
+      [data-slot="tooltip"]
+    ) {
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    box-shadow: 0 10px 24px -14px var(--mi-glass-shadow);
+  }
+
+  /* The dialog is the one plate shown large: a double hairline frame, the
+     inner rule drawn on a pseudo element so the panel stays one flat sheet. */
+  :where([data-theme="archive"]) [data-slot="dialog-panel"] {
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    box-shadow: none;
+  }
+  :where([data-theme="archive"]) [data-slot="dialog-panel"]::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid var(--mi-border);
+    pointer-events: none;
+  }
+  :where([data-theme="archive"]) [data-slot="dialog-title"] {
+    padding-bottom: var(--mi-space-2);
+    border-bottom: var(--mi-hair);
+    font-size: var(--mi-text-lg);
+  }
+  :where([data-theme="archive"]) [data-slot="dialog-close-icon"] {
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="archive"]) [data-slot="dialog-close-icon"]:focus-visible {
+    outline: none;
+    box-shadow: var(--mi-ring);
+  }
+  /* The backdrop is the reading room dimmed, flat ink because a ::backdrop
+     cannot count on inheriting a custom property. */
+  :where([data-theme="archive"]) [data-slot="dialog"]::backdrop {
+    background: rgb(43 38 32 / 0.5);
+  }
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="archive"]:not([data-mode="light"])) [data-slot="dialog"]::backdrop {
+      background: rgb(0 0 0 / 0.62);
+    }
+  }
+  :where([data-theme="archive"][data-mode="dark"]) [data-slot="dialog"]::backdrop {
+    background: rgb(0 0 0 / 0.62);
+  }
+
+  /* Overlays settle into place, they do not slide. */
+  :where([data-theme="archive"])
+    :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    opacity: 0;
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), display var(--mi-duration-fast) allow-discrete,
+      overlay var(--mi-duration-fast) allow-discrete;
+  }
+  :where([data-theme="archive"])
+    :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Rows: the pointed-at record reads in reverse ---------- */
+  :where([data-theme="archive"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: 0; }
+  :where([data-theme="archive"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+  }
+  :where([data-theme="archive"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="archive"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="archive"]) [data-slot="menu-separator"] {
+    margin-inline: 0;
+    background: var(--mi-border);
+  }
+  :where([data-theme="archive"]) [data-slot="menu-label"] { color: var(--mi-fg-muted); }
+  :where([data-theme="archive"]) [data-slot="select-item-check"] { color: var(--mi-bg); }
+
+  /* ---------- Fields: ruled boxes on the card ---------- */
+  :where([data-theme="archive"]) [data-slot="field-label"] { color: var(--mi-fg-muted); }
+  :where([data-theme="archive"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="archive"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="archive"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="archive"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+  :where([data-theme="archive"]) [data-slot="field-error"] { color: var(--mi-danger); }
+  :where([data-theme="archive"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Checkbox: an empty frame, inked when marked ---------- */
+  :where([data-theme="archive"]) [data-slot="checkbox-box"] {
+    width: 16px;
+    height: 16px;
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-bg);
+  }
+  :where([data-theme="archive"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    border-color: var(--mi-fg);
+    background: var(--mi-fg);
+  }
+  :where([data-theme="archive"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] {
+    box-shadow: var(--mi-ring);
+  }
+
+  /* ---------- Switch: an empty frame that is inked when on ---------- */
+  :where([data-theme="archive"]) [data-slot="switch-track"] {
+    width: 40px;
+    height: 20px;
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    transition: background-color var(--mi-duration) var(--mi-ease), border-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="archive"]) [data-slot="switch-thumb"] {
+    top: 3px;
+    left: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    background: var(--mi-fg);
+    box-shadow: none;
+    transition: transform var(--mi-duration) var(--mi-ease), background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="archive"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    border-color: var(--mi-fg);
+    background: var(--mi-fg);
+  }
+  :where([data-theme="archive"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    transform: translateX(20px);
+    background: var(--mi-bg);
+  }
+  :where([data-theme="archive"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] {
+    box-shadow: var(--mi-ring);
+  }
+
+  /* ---------- Slider: a hairline scale, the measured part stamped ---------- */
+  :where([data-theme="archive"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border: 0;
+    background: linear-gradient(90deg, var(--mi-accent) 0 var(--mi-slider-fill), var(--mi-glass-edge) var(--mi-slider-fill)) 0 50% / 100% 2px no-repeat;
+  }
+  :where([data-theme="archive"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border: 0;
+    background: linear-gradient(90deg, var(--mi-accent) 0 var(--mi-slider-fill), var(--mi-glass-edge) var(--mi-slider-fill)) 0 50% / 100% 2px no-repeat;
+  }
+  /* The index is a small inked block standing on the line. */
+  :where([data-theme="archive"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 10px;
+    height: 16px;
+    margin-top: calc((var(--mi-slider-track-h) - 16px) / 2);
+    border: 0;
+    border-radius: 0;
+    background: var(--mi-fg);
+  }
+  :where([data-theme="archive"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 10px;
+    height: 16px;
+    border: 0;
+    border-radius: 0;
+    background: var(--mi-fg);
+  }
+  :where([data-theme="archive"]) [data-slot="slider"]:focus-visible {
+    outline: none;
+    box-shadow: var(--mi-ring);
+  }
+
+  /* ---------- Tabs: the divider cards in the drawer ---------- */
+  :where([data-theme="archive"]) [data-slot="tabs-list"] {
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="archive"]) [data-slot="tabs-trigger"] {
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+  /* The open divider stands proud of the row: framed on three sides, the
+     bottom rule left open onto the content it fronts. */
+  :where([data-theme="archive"]) [data-slot="tabs-trigger"][data-state="active"] {
+    position: relative;
+    border: var(--mi-hair);
+    border-bottom-color: transparent;
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    box-shadow: 0 1px 0 0 var(--mi-glass-tint);
+  }
+  :where([data-theme="archive"]) [data-slot="tabs-trigger"]:focus-visible {
+    outline: none;
+    box-shadow: var(--mi-ring);
+  }
+
+  /* ---------- Tooltip and toast: slips of the same stock ---------- */
+  :where([data-theme="archive"]) [data-slot="tooltip"] { color: var(--mi-fg); }
+  :where([data-theme="archive"]) [data-slot="toast-title"] { font-weight: 600; }
+  :where([data-theme="archive"]) [data-slot="toast-action"] {
+    border: var(--mi-hair);
+    border-radius: 0;
+    background: transparent;
+    color: var(--mi-fg);
+    font-size: var(--mi-text-xs);
+  }
+  :where([data-theme="archive"]) [data-slot="toast-action"]:focus-visible,
+  :where([data-theme="archive"]) [data-slot="toast-close"]:focus-visible {
+    outline: none;
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="archive"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="archive"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="archive"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  @media (hover: hover) {
+    /* Hover presses the hairline to full ink; it never fills the box. */
+    :where([data-theme="archive"]) .mi-button:hover:not(:disabled) { border-color: var(--mi-fg); }
+    :where([data-theme="archive"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 88%, var(--mi-fg));
+      border-color: color-mix(in oklab, var(--mi-accent) 88%, var(--mi-fg));
+    }
+    :where([data-theme="archive"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { color: var(--mi-fg); }
+    :where([data-theme="archive"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):hover:not(:disabled) {
+      border-color: var(--mi-fg);
+    }
+    :where([data-theme="archive"]) [data-slot="tabs-trigger"]:hover:not(:disabled):not([data-state="active"]) { color: var(--mi-fg); }
+  }
+}
