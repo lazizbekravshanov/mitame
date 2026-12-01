@@ -1,0 +1,237 @@
+/*
+ * mitame theme: Styles / eink
+ *
+ * A modern continuous tone reading device. Every value in both modes has
+ * equal channels, so the whole theme is one gray ramp: light mode is paper
+ * white under full ink, dark mode is the reader's true black night mode
+ * with the ink softened so nothing glares. There are no shadows, because
+ * the screen has no depth, and nothing moves, because the motion duration
+ * tokens are 0: a state change refreshes instantly, like a page turn.
+ * Reading surfaces (card and dialog titles and descriptions, toast text)
+ * use a soft book serif; the UI chrome stays in the quiet sans. Status is
+ * grayscale too, and destruction is marked with an underline, because on
+ * this screen a mark does what a hue cannot. The one strong thing in the
+ * theme is focus: a thick ink outline on every control. system is 1 bit
+ * dither and inversion; paper is warm stock with serif headings; eink is
+ * neutral, cool, midtoned, and never inverts. The serif wants Literata;
+ * load it or override --mi-eink-serif.
+ * Tokens are authored in repo (eink.tokens.css).
+ */
+@import "./eink.tokens.css";
+
+@layer components {
+  :where([data-theme="eink"]) {
+    --mi-slider-track-h: 4px;
+    --mi-eink-serif: "Literata", Charter, "Iowan Old Style", Georgia, serif;
+    /* The rule carries the 3:1 a control boundary needs on this quiet
+       ground; the hair is for edges nobody has to find. */
+    --mi-rule: 1px solid color-mix(in oklab, var(--mi-fg) 60%, transparent);
+    --mi-hair: color-mix(in oklab, var(--mi-fg) 22%, transparent);
+  }
+
+  /* The reading voice: what a user reads is serif, what a user operates
+     stays sans. Paper does the opposite, serif headings over a document. */
+  :where([data-theme="eink"]) :is([data-slot="card-title"], [data-slot="dialog-title"], [data-slot="toast-title"]) {
+    font-family: var(--mi-eink-serif);
+    font-weight: 550;
+    letter-spacing: 0.002em;
+  }
+  :where([data-theme="eink"]) :is([data-slot="card-description"], [data-slot="dialog-description"], [data-slot="toast-description"]) {
+    font-family: var(--mi-eink-serif);
+    line-height: 1.6;
+  }
+  :where([data-theme="eink"]) [data-slot="field-label"] {
+    font-size: var(--mi-text-sm);
+    font-weight: 550;
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Buttons: steps on the ramp ---------- */
+  :where([data-theme="eink"]) .mi-button {
+    border: var(--mi-rule);
+    border-radius: var(--mi-radius-md);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 500;
+    transition: background-color var(--mi-duration-fast) linear, border-color var(--mi-duration-fast) linear;
+  }
+  /* The darkest step of the ramp goes on the action that matters. */
+  :where([data-theme="eink"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  /* No hue to spend on danger, so the mark is typographic. */
+  :where([data-theme="eink"]) .mi-button[data-variant="danger"] {
+    color: var(--mi-danger);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  :where([data-theme="eink"]) .mi-button[data-variant="ghost"] { border-color: transparent; color: var(--mi-fg-muted); }
+  :where([data-theme="eink"]) .mi-button:focus-visible { outline: 3px solid var(--mi-fg); outline-offset: 2px; }
+
+  /* ---------- Surfaces: flat panels, hairline edges, no depth ---------- */
+  :where([data-theme="eink"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  /* Floating panels get a stronger rule instead of a shadow: on this
+     screen an edge separates, elevation cannot. */
+  :where([data-theme="eink"]) :is([data-slot="popover-content"], [data-slot="select-content"], [data-slot="menu-content"], [data-slot="toast"], [data-slot="dialog-panel"]) {
+    border: var(--mi-rule);
+  }
+  :where([data-theme="eink"]) [data-slot="card"] { padding: var(--mi-space-7); }
+  /* A flat neutral scrim. ::backdrop cannot count on inherited custom
+     properties, and gray on gray reads over both modes. */
+  :where([data-theme="eink"]) [data-slot="dialog"]::backdrop { background: rgb(10 10 10 / 0.45); }
+  :where([data-theme="eink"]) [data-slot="dialog-close-icon"] {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="eink"]) [data-slot="dialog-close-icon"]:focus-visible { outline: 3px solid var(--mi-fg); outline-offset: 2px; }
+
+  /* ---------- Items: a midtone wash, and the outline says where ---------- */
+  :where([data-theme="eink"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: var(--mi-radius-sm); }
+  :where([data-theme="eink"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: color-mix(in oklab, var(--mi-fg) 10%, transparent);
+    outline: 2px solid var(--mi-fg);
+    outline-offset: -2px;
+  }
+  :where([data-theme="eink"]) [data-slot="menu-item"][data-variant="danger"] {
+    color: var(--mi-danger);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  :where([data-theme="eink"]) [data-slot="menu-separator"] { background: var(--mi-hair); }
+
+  /* ---------- Inputs: a ruled box, no fill of its own ---------- */
+  :where([data-theme="eink"]) [data-slot="field-input"] {
+    border: var(--mi-rule);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+  }
+  :where([data-theme="eink"]) [data-slot="field-input"]:focus-visible { outline: 3px solid var(--mi-fg); outline-offset: 1px; }
+  :where([data-theme="eink"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); border-width: 2px; }
+  :where([data-theme="eink"]) [data-slot="field-error"] { font-weight: 600; }
+  :where([data-theme="eink"]) [data-slot="select-trigger"] {
+    border: var(--mi-rule);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+  }
+  :where([data-theme="eink"]) [data-slot="select-trigger"]:focus-visible { outline: 3px solid var(--mi-fg); outline-offset: 1px; }
+  :where([data-theme="eink"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Checkbox and switch: ink fills, page colored marks ---------- */
+  :where([data-theme="eink"]) [data-slot="checkbox-box"] {
+    border: var(--mi-rule);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="eink"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="eink"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { outline: 3px solid var(--mi-fg); outline-offset: 2px; }
+
+  :where([data-theme="eink"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    /* The off track is the middle of the ramp, 3:1 on its own ground. */
+    background: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration) linear;
+  }
+  :where([data-theme="eink"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    box-shadow: none;
+    transition: transform var(--mi-duration) linear;
+  }
+  :where([data-theme="eink"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-fg); }
+  :where([data-theme="eink"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { outline: 3px solid var(--mi-fg); outline-offset: 2px; }
+
+  /* ---------- Slider: the unfilled track is the ramp itself ---------- */
+  :where([data-theme="eink"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-fg) var(--mi-slider-fill), transparent var(--mi-slider-fill)),
+      linear-gradient(90deg, color-mix(in oklab, var(--mi-fg) 14%, transparent), color-mix(in oklab, var(--mi-fg) 45%, transparent));
+  }
+  :where([data-theme="eink"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-fg) var(--mi-slider-fill), transparent var(--mi-slider-fill)),
+      linear-gradient(90deg, color-mix(in oklab, var(--mi-fg) 14%, transparent), color-mix(in oklab, var(--mi-fg) 45%, transparent));
+  }
+  :where([data-theme="eink"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 18px; height: 18px; margin-top: -7px;
+    border: 2px solid var(--mi-fg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+  }
+  :where([data-theme="eink"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border: 2px solid var(--mi-fg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+  }
+  :where([data-theme="eink"]) [data-slot="slider"]:focus-visible { outline: 3px solid var(--mi-fg); outline-offset: 2px; }
+
+  /* ---------- Tabs: a hairline shelf, ink underlines the open page ---------- */
+  :where([data-theme="eink"]) [data-slot="tabs-list"] {
+    gap: var(--mi-space-4);
+    padding: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--mi-border);
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="eink"]) [data-slot="tabs-trigger"] {
+    position: relative;
+    padding: 0 var(--mi-space-1) 10px;
+    border-radius: 0;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="eink"]) [data-slot="tabs-trigger"][data-state="active"] { color: var(--mi-fg); background: transparent; box-shadow: none; }
+  :where([data-theme="eink"]) [data-slot="tabs-trigger"][data-state="active"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--mi-fg);
+  }
+  :where([data-theme="eink"]) [data-slot="tabs-trigger"]:focus-visible { outline: 3px solid var(--mi-fg); outline-offset: 2px; }
+
+  /* ---------- Tooltip and toast ---------- */
+  :where([data-theme="eink"]) [data-slot="tooltip"] {
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    font-size: var(--mi-text-xs);
+  }
+  :where([data-theme="eink"]) [data-slot="toast-action"] {
+    border: var(--mi-rule);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 500;
+  }
+  :where([data-theme="eink"]) :is([data-slot="toast-action"], [data-slot="toast-close"]):focus-visible { outline: 3px solid var(--mi-fg); outline-offset: 2px; }
+  :where([data-theme="eink"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="eink"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="eink"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  @media (hover: hover) {
+    :where([data-theme="eink"]) .mi-button:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-fg) 6%, transparent); }
+    :where([data-theme="eink"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 88%, var(--mi-bg));
+    }
+    :where([data-theme="eink"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { color: var(--mi-fg); }
+  }
+}
