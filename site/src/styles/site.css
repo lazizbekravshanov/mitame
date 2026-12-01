@@ -542,9 +542,24 @@ body {
 [data-theme="floe"] {
   --wp-image: linear-gradient(180deg, color-mix(in oklab, var(--mi-accent) 10%, var(--mi-bg)), var(--mi-bg) 55%);
 }
-/* moss: light through a canopy, two soft green patches on the ground. */
+/* moss: light through a canopy, two soft green patches on the ground. On the
+   sunlit oat ground a green mix darkens instead of glowing, so by day the
+   patches are only a breath of tint, or they read as smudges. At dusk the
+   same green lifts off the loam and keeps its strength. */
 [data-theme="moss"] {
   --wp-color: var(--mi-bg);
+  --wp-image:
+    radial-gradient(42% 34% at 16% 10%, color-mix(in oklab, var(--mi-success) 6%, transparent), transparent 70%),
+    radial-gradient(38% 30% at 84% 86%, color-mix(in oklab, var(--mi-accent) 5%, transparent), transparent 70%);
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="moss"]:not([data-mode="light"]) {
+    --wp-image:
+      radial-gradient(42% 34% at 16% 10%, color-mix(in oklab, var(--mi-success) 16%, transparent), transparent 70%),
+      radial-gradient(38% 30% at 84% 86%, color-mix(in oklab, var(--mi-accent) 12%, transparent), transparent 70%);
+  }
+}
+[data-theme="moss"][data-mode="dark"] {
   --wp-image:
     radial-gradient(42% 34% at 16% 10%, color-mix(in oklab, var(--mi-success) 16%, transparent), transparent 70%),
     radial-gradient(38% 30% at 84% 86%, color-mix(in oklab, var(--mi-accent) 12%, transparent), transparent 70%);
