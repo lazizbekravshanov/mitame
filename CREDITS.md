@@ -12,6 +12,18 @@ mitame does not redistribute the dataset. A colour name paired with a hex value 
 
 Worth recording, since it is the kind of thing that gets missed: every open dataset of these colours traces back to [nipponcolors.com](http://nipponcolors.com/), which publishes no licence of its own. An MIT licence applied downstream does not create a permission upstream. That is why mitame takes a handful of values and not the file.
 
+## Palette homages
+
+The folklore shelf keeps the mood of seven community colour schemes and none of their numbers. Every shipped value is re derived in oklab: the hue families, temperatures and contrast strategies are the homage, the hexes are mitame's own. No file from any of these projects is redistributed, and no published value ships.
+
+- **Catppuccin** (MIT) is the mood behind `cocoa`.
+- **Nord** (MIT) behind `floe`.
+- **Everforest** (MIT) behind `moss`.
+- **Rose Pine** (MIT) behind `briar`.
+- **Dracula** (MIT) behind `fang`.
+- **Tokyo Night** (MIT) behind `rainfall`.
+- **Gruvbox** behind `groove`. Its repository ships no licence file; the README says MIT/X11, and as with Hero Patterns under Patterns below, a statement outside a licence file grants nothing. That costs mitame nothing here, because the homage takes no file and no value, so nothing needs the grant.
+
 ## Patterns
 
 The seigaiha (青海波) in the `sumi` dialog backdrop is written from scratch in CSS, as two offset radial gradients. The wagara motifs themselves — seigaiha, asanoha, ichimatsu, kikkō — are centuries old and belong to nobody, but a particular drawing of one is a work with its own copyright, so mitame drew its own rather than take one.
