@@ -2464,6 +2464,142 @@
           "target": "@components/mitame/themes/tailwind.css"
         }
       ]
+    },
+    {
+      "name": "theme-velvet",
+      "type": "registry:theme",
+      "title": "mitame velvet",
+      "description": "The velvet look: one CSS file of tokens and component styling, keyed by data-theme=\"velvet\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/velvet.css\";\nThen set the theme on the page: <html data-theme=\"velvet\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/velvet.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/velvet.css"
+        },
+        {
+          "path": "registry/themes/styles/velvet.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/velvet.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-abyss",
+      "type": "registry:theme",
+      "title": "mitame abyss",
+      "description": "The abyss look: one CSS file of tokens and component styling, keyed by data-theme=\"abyss\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/abyss.css\";\nThen set the theme on the page: <html data-theme=\"abyss\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/abyss.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/abyss.css"
+        },
+        {
+          "path": "registry/themes/styles/abyss.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/abyss.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-academia",
+      "type": "registry:theme",
+      "title": "mitame academia",
+      "description": "The academia look: one CSS file of tokens and component styling, keyed by data-theme=\"academia\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/academia.css\";\nThen set the theme on the page: <html data-theme=\"academia\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/academia.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/academia.css"
+        },
+        {
+          "path": "registry/themes/styles/academia.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/academia.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-gothic",
+      "type": "registry:theme",
+      "title": "mitame gothic",
+      "description": "The gothic look: one CSS file of tokens and component styling, keyed by data-theme=\"gothic\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/styles/gothic.css\";\nThen set the theme on the page: <html data-theme=\"gothic\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/styles/gothic.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/gothic.css"
+        },
+        {
+          "path": "registry/themes/styles/gothic.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/styles/gothic.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
     }
   ]
 }

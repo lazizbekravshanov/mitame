@@ -926,6 +926,38 @@
       "era": "Milk",
       "year": "creamy",
       "css": "themes/styles/milk.css"
+    },
+    {
+      "name": "velvet",
+      "add": "velvet",
+      "group": "Styles",
+      "era": "Velvet",
+      "year": "midnight",
+      "css": "themes/styles/velvet.css"
+    },
+    {
+      "name": "abyss",
+      "add": "abyss",
+      "group": "Styles",
+      "era": "Abyss",
+      "year": "sunken",
+      "css": "themes/styles/abyss.css"
+    },
+    {
+      "name": "academia",
+      "add": "academia",
+      "group": "Styles",
+      "era": "Academia",
+      "year": "candlelit",
+      "css": "themes/styles/academia.css"
+    },
+    {
+      "name": "gothic",
+      "add": "gothic",
+      "group": "Styles",
+      "era": "Gothic",
+      "year": "blackletter",
+      "css": "themes/styles/gothic.css"
     }
   ]
 }

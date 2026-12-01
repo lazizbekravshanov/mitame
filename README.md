@@ -4,7 +4,7 @@
 
 **Old UI, brought back to life.**
 
-Copy-paste React components that wear any look: 40 themes, a timeline from 1977 beige plastic through 1-bit 1984, beveled 1995, Aqua gel and 2014 flat to liquid glass, plus a folklore shelf and brutalist, terminal, neon, ink and more.
+Copy-paste React components that wear any look: 44 themes, a timeline from 1977 beige plastic through 1-bit 1984, beveled 1995, Aqua gel and 2014 flat to liquid glass, plus a folklore shelf and brutalist, terminal, neon, ink and more.
 *Mitame* (見た目) is Japanese for "the way it looks". Same code, new 見た目.
 
 [mitame.dev](https://mitame.dev) · [Components](https://mitame.dev/docs/components) · [Themes](https://mitame.dev/themes)

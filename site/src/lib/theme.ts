@@ -43,6 +43,10 @@ export const THEMES = [
   { id: "vapor", group: "Styles", era: "Vapor", year: "twilight", ready: true, blurb: "Pastel pink and cyan on deep twilight purple with chrome lit headings, faint scanlines and a ruled horizon, dreamy and crisp with no glow anywhere." },
   { id: "solar", group: "Styles", era: "Solar", year: "golden", ready: true, blurb: "Golden hour as an interface: cream and apricot surfaces, deep brown ink and one ember accent under long soft shadows." },
   { id: "milk", group: "Styles", era: "Milk", year: "creamy", ready: true, blurb: "Flat milk over cream where butter, strawberry, matcha and blueberry do all the separating, with pill shapes and not a shadow in sight." },
+  { id: "velvet", group: "Styles", era: "Velvet", year: "midnight", ready: true, blurb: "The hotel bar at midnight: warm near black, champagne gold, hairline rules and slow fades, polished and empty." },
+  { id: "abyss", group: "Styles", era: "Abyss", year: "sunken", ready: true, blurb: "The trench: the deepest black on the shelf, lit only by a few tiny bioluminescent teal creatures." },
+  { id: "academia", group: "Styles", era: "Academia", year: "candlelit", ready: true, blurb: "The library after dark, oxblood leather and candle gold on grained paper, and aged parchment with walnut ink by day." },
+  { id: "gothic", group: "Styles", era: "Gothic", year: "blackletter", ready: true, blurb: "Blackletter headlines in ink and rubric red on a clean modern page." },
 ] as const;
 export const ERAS = THEMES.filter((t) => t.group === "Eras");
 export const STYLES = THEMES.filter((t) => t.group === "Styles");

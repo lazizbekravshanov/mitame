@@ -1,6 +1,6 @@
 ---
 name: mitame
-description: Use when adding, styling or theming UI with mitame (見た目), the copy-paste React component library, or when a project contains mitame.json or a components/mitame directory. Covers installing components, the CSS import order, the data-slot styling contract and the 40 themes.
+description: Use when adding, styling or theming UI with mitame (見た目), the copy-paste React component library, or when a project contains mitame.json or a components/mitame directory. Covers installing components, the CSS import order, the data-slot styling contract and the 44 themes.
 ---
 
 # mitame
@@ -53,7 +53,7 @@ To restyle one component everywhere, write a rule against its slot. To restyle o
 
 ## Themes
 
-40 of them, in three shelves. Eras are looks that existed: `module` (1977), `system` (1984), `cube` (1989), `bevel` (1995), `platinum` (1997), `homepage` (1998), `aqua` (2001), `gloss` (2006), `aero` (2009), `linen` (2012), `flatland` (2014), `glow` (2021), `liquid` (2026). Folklore are looks that keep a mood rather than a moment: `cocoa`, `floe`, `moss`, `briar`, `fang`, `rainfall`, `groove`. Styles are looks that are just looks: `brutalist`, `urban`, `paper`, `terminal`, `neon`, `sumi`, `pixel`, `clay`, `blueprint`, `notebook`, `riso`, `broadsheet`, `folio`, `archive`, `swiss`, `mercury`, `aurora`, `vapor`, `solar`, `milk`.
+44 of them, in three shelves. Eras are looks that existed: `module` (1977), `system` (1984), `cube` (1989), `bevel` (1995), `platinum` (1997), `homepage` (1998), `aqua` (2001), `gloss` (2006), `aero` (2009), `linen` (2012), `flatland` (2014), `glow` (2021), `liquid` (2026). Folklore are looks that keep a mood rather than a moment: `cocoa`, `floe`, `moss`, `briar`, `fang`, `rainfall`, `groove`. Styles are looks that are just looks: `brutalist`, `urban`, `paper`, `terminal`, `neon`, `sumi`, `pixel`, `clay`, `blueprint`, `notebook`, `riso`, `broadsheet`, `folio`, `archive`, `swiss`, `mercury`, `aurora`, `vapor`, `solar`, `milk`, `velvet`, `abyss`, `academia`, `gothic`.
 
 Switching is one attribute plus one import. Every component works in every theme, because a theme only supplies material and never structure.
 

@@ -43,6 +43,10 @@ export const THEMES: Record<string, string> = {
   vapor: "styles",
   solar: "styles",
   milk: "styles",
+  velvet: "styles",
+  abyss: "styles",
+  academia: "styles",
+  gothic: "styles",
 };
 
 /** A theme's path under registry/themes/, without extension. */

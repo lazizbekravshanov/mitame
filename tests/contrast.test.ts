@@ -89,6 +89,10 @@ const PINNED_PAIRS: Record<string, number> = {
   vapor: 98,
   solar: 88,
   milk: 88,
+  velvet: 88,
+  abyss: 86,
+  academia: 86,
+  gothic: 84,
 };
 
 describe("every theme", () => {

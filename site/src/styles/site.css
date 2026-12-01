@@ -40,6 +40,10 @@
 @import "../../../registry/themes/styles/vapor.css";
 @import "../../../registry/themes/styles/solar.css";
 @import "../../../registry/themes/styles/milk.css";
+@import "../../../registry/themes/styles/velvet.css";
+@import "../../../registry/themes/styles/abyss.css";
+@import "../../../registry/themes/styles/academia.css";
+@import "../../../registry/themes/styles/gothic.css";
 @import "../../../registry/themes/tailwind.css";
 @import "../../../registry/blocks/blocks.css";
 
@@ -524,6 +528,42 @@ body {
 /* milk: a flat pour of cream with nothing painted on it. */
 [data-theme="milk"] .wallpaper {
   background: color-mix(in oklab, var(--mi-accent) 4%, var(--mi-bg));
+}
+
+/* velvet: the polished dark of the bar, one slow pour of light and no texture at all. */
+[data-theme="velvet"] .wallpaper {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--mi-accent) 7%, var(--mi-bg)),
+    var(--mi-bg) 48%,
+    color-mix(in oklab, #000000 10%, var(--mi-bg))
+  );
+}
+/* abyss: the trench, a faint glow far above and a few tiny creatures below. */
+[data-theme="abyss"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    radial-gradient(2px 2px at 24% 42%, color-mix(in oklab, var(--mi-accent) 65%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 69% 68%, color-mix(in oklab, var(--mi-accent) 50%, transparent), transparent),
+    radial-gradient(1px 1px at 46% 84%, color-mix(in oklab, var(--mi-accent) 55%, transparent), transparent),
+    radial-gradient(120% 55% at 50% 0%, color-mix(in oklab, var(--mi-accent) 8%, transparent), transparent 70%);
+}
+/* academia: lamplight pooling on grained paper. */
+[data-theme="academia"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    radial-gradient(70% 55% at 50% 10%, color-mix(in oklab, var(--mi-accent) 9%, transparent), transparent 70%),
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-fg) 3%, transparent) 0 1px, transparent 1px 3px);
+}
+/* gothic: a clean page with one rubric red rule across the head. */
+[data-theme="gothic"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--mi-accent) 60%, transparent) 0,
+    color-mix(in oklab, var(--mi-accent) 60%, transparent) 4px,
+    transparent 4px
+  );
 }
 
 /* The demo stage gets its own copy of the wallpaper instead of a window onto the page one. */
