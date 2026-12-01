@@ -1,0 +1,393 @@
+/*
+ * mitame theme: Styles / candy
+ * Toy box plastic at full volume. Four primaries do the talking: blue is the
+ * accent, yellow is the plain button, red is danger and green means on, and
+ * none of them is ever softened into a pastel. Everything is flat colour; the
+ * only modelling is a hard ledge straight down, the thickness of the plastic.
+ *
+ * The signature is the sticker edge. Every fill wears a thick rim in its own
+ * hue, so a blue button has a deep blue edge and a yellow one an amber edge,
+ * never a black or grey line. The ledge under a pressable part is the same rim
+ * colour, and pressing pushes the part down onto it.
+ *
+ * Shapes are fat and fully rounded: pills for buttons, fields and tabs, big
+ * corners for panels. The motion bounces. The ease overshoots on anything that
+ * moves or scales, a switch knob boings past its stop, overlays pop open, and
+ * the dialog and toasts land like a sticker slapped onto a page. Colour
+ * changes settle without overshoot, because a colour has nowhere to bounce to.
+ *
+ * Dark mode is the same toy box with the lights off. The ground goes deep
+ * navy, the fills brighten and take navy ink, and the rims turn into pale
+ * tints of their hue, so every sticker edge glows instead of shading.
+ * Tokens are authored in the repo (candy.tokens.css).
+ */
+@import "./candy.tokens.css";
+
+@layer components {
+  :where([data-theme="candy"]) {
+    --mi-slider-track-h: 12px;
+    /* The bounce. Only motion uses it; colour uses the settle below. */
+    --mi-ease: cubic-bezier(0.34, 1.85, 0.5, 1);
+    --candy-settle: cubic-bezier(0.2, 0.8, 0.3, 1);
+
+    /* The toy set. Blue and red live in the accent and danger tokens; each
+       fill gets a rim of its own hue, deep here and pale at night. */
+    --candy-yellow: #FFC61A;
+    --candy-yellow-rim: #B06400;
+    --candy-blue-rim: #0D3796;
+    --candy-red-rim: #8A0F19;
+    --candy-green: #18923F;
+    --candy-off: #6F67B8;
+    /* The ink that sits on yellow, navy in both modes. */
+    --candy-ink: #1C1840;
+    /* Focus is a hot pink nobody else in the box wears, so it reads on blue,
+       yellow and red alike. The first band is the page, a gap before the ring. */
+    --candy-pop: #D6137C;
+    --mi-ring: 0 0 0 3px var(--mi-bg), 0 0 0 6px var(--candy-pop);
+
+    /* A part sets its own fill and rim, and the shared rules draw both. */
+    --candy-fill: var(--candy-yellow);
+    --candy-rim: var(--candy-yellow-rim);
+  }
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="candy"]:not([data-mode="light"])) {
+      --candy-yellow: #FFD23F;
+      --candy-yellow-rim: #FFE89A;
+      --candy-blue-rim: #BBD3FF;
+      --candy-red-rim: #FFB3B6;
+      --candy-green: #4FDB7E;
+      --candy-off: #8B84D6;
+      --candy-pop: #FF5CB8;
+    }
+  }
+  :where([data-theme="candy"][data-mode="dark"]) {
+    --candy-yellow: #FFD23F;
+    --candy-yellow-rim: #FFE89A;
+    --candy-blue-rim: #BBD3FF;
+    --candy-red-rim: #FFB3B6;
+    --candy-green: #4FDB7E;
+    --candy-off: #8B84D6;
+    --candy-pop: #FF5CB8;
+  }
+
+  /* A rounded face set heavy, because toy type is never thin. */
+  :where([data-theme="candy"]) { font-weight: 500; }
+  :where([data-theme="candy"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) { font-weight: 700; letter-spacing: -0.01em; }
+  :where([data-theme="candy"]) [data-slot="field-label"] { font-weight: 650; }
+  :where([data-theme="candy"]) [data-slot="menu-label"] { font-weight: 700; letter-spacing: 0.04em; }
+
+  /* ---------- Buttons: stickers on a plastic ledge ---------- */
+  :where([data-theme="candy"]) .mi-button {
+    border: 3px solid var(--candy-rim);
+    border-radius: var(--mi-radius-full);
+    background: var(--candy-fill);
+    color: var(--candy-ink);
+    font-weight: 650;
+    box-shadow: 0 4px 0 var(--candy-rim);
+    transition: translate var(--mi-duration) var(--mi-ease), box-shadow var(--mi-duration) var(--mi-ease),
+      background-color var(--mi-duration-fast) var(--candy-settle);
+  }
+  :where([data-theme="candy"]) .mi-button[data-variant="primary"] {
+    --candy-fill: var(--mi-accent);
+    --candy-rim: var(--candy-blue-rim);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="candy"]) .mi-button[data-variant="danger"] {
+    --candy-fill: var(--mi-danger);
+    --candy-rim: var(--candy-red-rim);
+    color: var(--mi-accent-fg);
+  }
+  /* A ghost is a sticker not stuck on yet: no fill, no rim, no ledge. The
+     transparent border keeps it the same size as its neighbours. */
+  :where([data-theme="candy"]) .mi-button[data-variant="ghost"] {
+    --candy-fill: transparent;
+    --candy-rim: transparent;
+    color: var(--mi-fg);
+    box-shadow: none;
+  }
+  /* Pressing pushes the part down onto its ledge, and letting go springs it
+     back past its rest before it settles. */
+  :where([data-theme="candy"]) .mi-button:active:not(:disabled) { translate: 0 3px; box-shadow: 0 1px 0 var(--candy-rim); }
+  :where([data-theme="candy"]) .mi-button[data-variant="ghost"]:active:not(:disabled) { box-shadow: none; }
+  :where([data-theme="candy"]) .mi-button:focus-visible { outline: none; box-shadow: 0 4px 0 var(--candy-rim), var(--mi-ring); }
+  :where([data-theme="candy"]) .mi-button[data-variant="ghost"]:focus-visible { box-shadow: var(--mi-ring); }
+
+  /* ---------- Surfaces: big white stickers, rimmed in toy blue ---------- */
+  :where([data-theme="candy"]) :is([data-slot="card"], [data-slot="dialog-panel"]) {
+    border: 3px solid var(--mi-border);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+  }
+  :where([data-theme="candy"]) [data-slot="card"] { box-shadow: 0 5px 0 var(--mi-border); }
+  :where([data-theme="candy"]) :is([data-slot="popover-content"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 3px solid var(--mi-border);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: 0 4px 0 var(--mi-border);
+  }
+  /* The dialog is the one sticker peeled up whole, so it shows its die cut:
+     a fat margin of backing paper outside the rim. */
+  :where([data-theme="candy"]) [data-slot="dialog-panel"] { box-shadow: 0 0 0 7px var(--mi-glass-highlight); }
+  /* Behind it, a navy wash scattered with confetti dots in yellow and pink. */
+  :where([data-theme="candy"]) [data-slot="dialog"]::backdrop {
+    background:
+      radial-gradient(circle, var(--candy-yellow) 0 2.5px, transparent 3px) 0 0 / 28px 28px,
+      radial-gradient(circle, var(--candy-pop) 0 2.5px, transparent 3px) 14px 14px / 28px 28px,
+      color-mix(in oklab, var(--candy-ink) 62%, transparent);
+  }
+  :where([data-theme="candy"]) [data-slot="dialog-close-icon"] {
+    border: 2px solid var(--candy-yellow-rim);
+    border-radius: var(--mi-radius-full);
+    background: var(--candy-yellow);
+    color: var(--candy-ink);
+    box-shadow: 0 3px 0 var(--candy-yellow-rim);
+    transition: translate var(--mi-duration) var(--mi-ease), box-shadow var(--mi-duration) var(--mi-ease),
+      background-color var(--mi-duration-fast) var(--candy-settle);
+  }
+  :where([data-theme="candy"]) [data-slot="dialog-close-icon"] > svg { stroke-width: 3; }
+  :where([data-theme="candy"]) [data-slot="dialog-close-icon"]:active { translate: 0 2px; box-shadow: 0 1px 0 var(--candy-yellow-rim); }
+  :where([data-theme="candy"]) [data-slot="dialog-close-icon"]:focus-visible { outline: none; box-shadow: 0 3px 0 var(--candy-yellow-rim), var(--mi-ring); }
+
+  /* Overlays pop open past full size and settle back. */
+  :where([data-theme="candy"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    opacity: 0;
+    scale: 0.82;
+    transition: opacity var(--mi-duration-fast) var(--candy-settle), scale var(--mi-duration) var(--mi-ease),
+      display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+  }
+  :where([data-theme="candy"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    scale: 1;
+    @starting-style {
+      opacity: 0;
+      scale: 0.82;
+    }
+  }
+  /* The dialog lands like a sticker slapped down: a little tilted, a little
+     small, then flat and full size with a bounce. */
+  :where([data-theme="candy"]) [data-slot="dialog"] {
+    opacity: 0;
+    scale: 0.7;
+    rotate: -4deg;
+    transition: opacity var(--mi-duration-fast) var(--candy-settle), scale var(--mi-duration) var(--mi-ease),
+      rotate var(--mi-duration) var(--mi-ease), display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+  }
+  :where([data-theme="candy"]) [data-slot="dialog"][open] {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+    @starting-style {
+      opacity: 0;
+      scale: 0.7;
+      rotate: -4deg;
+    }
+  }
+
+  /* ---------- Items: the row you are on turns solid blue ---------- */
+  :where([data-theme="candy"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-full);
+    font-weight: 550;
+    transition: background-color var(--mi-duration-fast) var(--candy-settle);
+  }
+  :where([data-theme="candy"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="candy"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="candy"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="candy"]) [data-slot="menu-separator"] { background: var(--mi-border); }
+  :where([data-theme="candy"]) [data-slot="select-item-check"] { color: var(--mi-accent); opacity: 1; }
+  /* The check would vanish into the focused fill in its own colour. */
+  :where([data-theme="candy"]) [data-slot="select-item"]:focus [data-slot="select-item-check"] { color: var(--mi-accent-fg); }
+
+  /* ---------- Inputs: lemon pills with a sticker rim ---------- */
+  :where([data-theme="candy"]) [data-slot="field-input"] {
+    border: 3px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    transition: box-shadow var(--mi-duration-fast) var(--candy-settle), border-color var(--mi-duration-fast) var(--candy-settle);
+  }
+  :where([data-theme="candy"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="candy"]) [data-slot="field-input"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="candy"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+  :where([data-theme="candy"]) [data-slot="field"][data-invalid] [data-slot="field-input"]:focus-visible {
+    box-shadow: 0 0 0 3px var(--mi-bg), 0 0 0 6px var(--mi-danger);
+  }
+  :where([data-theme="candy"]) [data-slot="field-icon"] { color: var(--mi-fg-muted); }
+  :where([data-theme="candy"]) [data-slot="field-error"] { font-weight: 650; }
+  /* A select opens something, so it is a pressable sticker with a ledge. */
+  :where([data-theme="candy"]) [data-slot="select-trigger"] {
+    border: 3px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint);
+    font-weight: 550;
+    box-shadow: 0 4px 0 var(--mi-border);
+    transition: translate var(--mi-duration) var(--mi-ease), box-shadow var(--mi-duration) var(--mi-ease),
+      background-color var(--mi-duration-fast) var(--candy-settle);
+  }
+  :where([data-theme="candy"]) [data-slot="select-trigger"]:active:not(:disabled) { translate: 0 3px; box-shadow: 0 1px 0 var(--mi-border); }
+  :where([data-theme="candy"]) [data-slot="select-trigger"]:focus-visible { outline: none; box-shadow: 0 4px 0 var(--mi-border), var(--mi-ring); }
+  :where([data-theme="candy"]) [data-slot="select-chevron"] { color: var(--mi-border); }
+
+  /* ---------- Checkbox: a white square that fills blue ---------- */
+  /* A small part takes a thinner rim at its own scale, and keeps a corner so
+     it never reads as a radio. */
+  :where([data-theme="candy"]) [data-slot="checkbox-box"] {
+    border: 2px solid var(--mi-border);
+    border-radius: 6px;
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+    transition: background-color var(--mi-duration-fast) var(--candy-settle), border-color var(--mi-duration-fast) var(--candy-settle);
+  }
+  :where([data-theme="candy"]) [data-slot="checkbox-box"] > svg { stroke-width: 3.5; }
+  :where([data-theme="candy"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    border-color: var(--candy-blue-rim);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="candy"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Switch: purple off, green on, a knob that boings ---------- */
+  :where([data-theme="candy"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--candy-off);
+    transition: background-color var(--mi-duration-fast) var(--candy-settle);
+  }
+  /* The knob is the page itself, rimmed like every other sticker, so it reads
+     on both track colours. The ease overshoots, so it travels past its stop
+     and springs back. */
+  :where([data-theme="candy"]) [data-slot="switch-thumb"] {
+    border: 2px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="candy"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--candy-green); }
+  :where([data-theme="candy"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: a lemon rail filling blue, a yellow ball on it ---------- */
+  /* The rim is an inset shadow rather than a border, so the thumb stays
+     centred on the rail the base positions it against. */
+  :where([data-theme="candy"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-glass-tint-strong) var(--mi-slider-fill));
+    box-shadow: inset 0 0 0 2px var(--mi-border);
+  }
+  :where([data-theme="candy"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-glass-tint-strong) var(--mi-slider-fill));
+    box-shadow: inset 0 0 0 2px var(--mi-border);
+  }
+  :where([data-theme="candy"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 3px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--candy-yellow);
+    box-shadow: 0 2px 0 var(--mi-border);
+  }
+  :where([data-theme="candy"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 3px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--candy-yellow);
+    box-shadow: 0 2px 0 var(--mi-border);
+  }
+  :where([data-theme="candy"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="candy"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="candy"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: a lemon tray, the live tab is a blue pill ---------- */
+  :where([data-theme="candy"]) [data-slot="tabs-list"] {
+    border: 3px solid var(--mi-border);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="candy"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 650;
+    transition: background-color var(--mi-duration-fast) var(--candy-settle), color var(--mi-duration-fast) var(--candy-settle),
+      scale var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="candy"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="candy"]) [data-slot="tabs-trigger"]:active:not(:disabled) { scale: 0.92; }
+  :where([data-theme="candy"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip and toast ---------- */
+  /* The tooltip is a little yellow speech sticker. */
+  :where([data-theme="candy"]) [data-slot="tooltip"] {
+    border: 2px solid var(--candy-yellow-rim);
+    border-radius: var(--mi-radius-sm);
+    background: var(--candy-yellow);
+    color: var(--candy-ink);
+    font-weight: 600;
+  }
+  /* A toast is a white sticker slapped on, its rim in the colour of its news. */
+  :where([data-theme="candy"]) [data-slot="toast"] {
+    --candy-rim: var(--mi-border);
+    border: 3px solid var(--candy-rim);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    box-shadow: 0 4px 0 var(--candy-rim);
+    animation: mi-candy-slap var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="candy"]) [data-slot="toast"][data-variant="success"] { --candy-rim: var(--mi-success); }
+  :where([data-theme="candy"]) [data-slot="toast"][data-variant="error"] { --candy-rim: var(--mi-danger); }
+  :where([data-theme="candy"]) [data-slot="toast"][data-variant="warning"] { --candy-rim: var(--mi-warning); }
+  :where([data-theme="candy"]) [data-slot="toast-title"] { font-weight: 700; }
+  :where([data-theme="candy"]) [data-slot="toast-action"] {
+    border: 2px solid var(--candy-yellow-rim);
+    border-radius: var(--mi-radius-full);
+    background: var(--candy-yellow);
+    color: var(--candy-ink);
+    font-weight: 650;
+    box-shadow: 0 3px 0 var(--candy-yellow-rim);
+    transition: translate var(--mi-duration) var(--mi-ease), box-shadow var(--mi-duration) var(--mi-ease),
+      background-color var(--mi-duration-fast) var(--candy-settle);
+  }
+  :where([data-theme="candy"]) [data-slot="toast-action"]:active { translate: 0 2px; box-shadow: 0 1px 0 var(--candy-yellow-rim); }
+  :where([data-theme="candy"]) [data-slot="toast-action"]:focus-visible { outline: none; box-shadow: 0 3px 0 var(--candy-yellow-rim), var(--mi-ring); }
+  :where([data-theme="candy"]) [data-slot="toast-close"] {
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration-fast) var(--candy-settle), color var(--mi-duration-fast) var(--candy-settle);
+  }
+  :where([data-theme="candy"]) [data-slot="toast-close"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="candy"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="candy"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="candy"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="candy"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  /* ---------- Hover (real pointers only): the fill leans toward its rim ---------- */
+  /* Hover changes colour and never moves the part, so a popover anchored to a
+     control does not jump under the pointer. Leaning toward the rim darkens a
+     fill by day and brightens it at night, and both widen the gap to its ink. */
+  @media (hover: hover) {
+    :where([data-theme="candy"]) .mi-button:hover:not(:disabled) { background: color-mix(in oklab, var(--candy-fill) 82%, var(--candy-rim)); }
+    :where([data-theme="candy"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { background: var(--mi-glass-tint-strong); color: var(--mi-fg); }
+    :where([data-theme="candy"]) [data-slot="select-trigger"]:hover:not(:disabled) { background: var(--mi-glass-tint-strong); }
+    :where([data-theme="candy"]) [data-slot="tabs-trigger"]:not([data-state="active"]):hover:not(:disabled) {
+      background: var(--candy-yellow);
+      color: var(--candy-ink);
+    }
+    :where([data-theme="candy"]) :is([data-slot="dialog-close-icon"], [data-slot="toast-action"]):hover {
+      background: color-mix(in oklab, var(--candy-yellow) 82%, var(--candy-yellow-rim));
+    }
+    :where([data-theme="candy"]) [data-slot="toast-close"]:hover { background: var(--mi-glass-tint-strong); color: var(--mi-fg); }
+  }
+
+  @keyframes mi-candy-slap {
+    from {
+      opacity: 0;
+      scale: 0.6;
+      rotate: -6deg;
+    }
+  }
+}
