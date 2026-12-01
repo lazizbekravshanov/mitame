@@ -1,0 +1,253 @@
+/*
+ * mitame theme: Folklore / moss
+ * Living green over warm bark. Dark mode is the forest floor at dusk: a deep
+ * loam ground, panels one leaf litter step lighter, and a single leaf green
+ * accent doing all the pointing. Light mode is its own place, a sunlit
+ * clearing: oat meadow ground, cream panels that sit brighter than the page,
+ * deep fern ink. The quiet lives in surfaces and soft canopy shade; ink pairs
+ * stay honest. Boundaries that must read (inputs, boxes, the switch groove)
+ * are drawn with a bark line, a 62% ink mix, while card hairlines stay faint.
+ * Growth is slow, so motion is long and settles without a bounce.
+ * Tokens come from moss.tokens.css.
+ */
+@import "./moss.tokens.css";
+
+@layer components {
+  :where([data-theme="moss"]) {
+    --mi-slider-track-h: 8px;
+    --mi-ease: cubic-bezier(0.26, 0.6, 0.2, 1);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    /* The bark line carries the 3:1 a control boundary needs; the vein is the
+       quiet hairline a resting surface gets. */
+    --mi-bark: color-mix(in oklab, var(--mi-fg) 62%, transparent);
+    --mi-vein: 1px solid var(--mi-border);
+    --mi-shade: 0 20px 44px -22px var(--mi-glass-shadow);
+    --mi-shade-sm: 0 10px 22px -14px var(--mi-glass-shadow);
+  }
+
+  :where([data-theme="moss"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  :where([data-theme="moss"]) [data-slot="field-label"] { color: var(--mi-fg); }
+
+  /* Buttons: one leaf green fill, everything else is undergrowth */
+  :where([data-theme="moss"]) .mi-button {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="moss"]) .mi-button[data-variant="primary"] {
+    border-color: transparent;
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--mi-accent-fg) 18%, transparent), var(--mi-shade-sm);
+  }
+  :where([data-theme="moss"]) .mi-button[data-variant="danger"] {
+    border-color: transparent;
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="moss"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--mi-fg-muted);
+    box-shadow: none;
+  }
+  :where([data-theme="moss"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Surfaces: a step off the ground, under soft canopy shade */
+  :where([data-theme="moss"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: var(--mi-vein);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight), var(--mi-shade-sm);
+  }
+  :where([data-theme="moss"])
+    :is([data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border-radius: var(--mi-radius-md);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight), var(--mi-shade);
+  }
+  /* Mist rather than blackout, so the forest stays visible behind the dialog. */
+  :where([data-theme="moss"]) [data-slot="dialog"]::backdrop {
+    background: color-mix(in oklab, var(--mi-fg) 30%, transparent);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  :where([data-theme="moss"]) [data-slot="dialog-close-icon"] { border-radius: var(--mi-radius-full); background: transparent; }
+  :where([data-theme="moss"]) [data-slot="dialog-close-icon"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Overlays settle into place like something growing toward light. */
+  :where([data-theme="moss"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    opacity: 0;
+    scale: 0.97;
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), scale var(--mi-duration) var(--mi-ease),
+      display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+  }
+  :where([data-theme="moss"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    scale: 1;
+    @starting-style {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+
+  /* Items: the row you are on takes a leaf wash and a stem */
+  :where([data-theme="moss"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: var(--mi-radius-sm); }
+  :where([data-theme="moss"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: color-mix(in oklab, var(--mi-accent) 14%, transparent);
+    color: var(--mi-fg);
+    box-shadow: inset 3px 0 0 0 var(--mi-accent);
+  }
+  :where([data-theme="moss"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="moss"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: color-mix(in oklab, var(--mi-danger) 10%, transparent);
+    color: var(--mi-danger);
+  }
+  :where([data-theme="moss"]) [data-slot="menu-separator"] { background: var(--mi-border); }
+  :where([data-theme="moss"]) [data-slot="select-item-check"] { color: var(--mi-accent); }
+
+  /* Inputs: hollows in the ground, bounded by a bark line */
+  :where([data-theme="moss"]) [data-slot="field-input"] {
+    border: 1px solid var(--mi-bark);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="moss"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="moss"]) [data-slot="field-input"]:focus-visible { outline: none; border-color: var(--mi-accent); box-shadow: var(--mi-ring); }
+  :where([data-theme="moss"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+  :where([data-theme="moss"]) [data-slot="select-trigger"] {
+    border: 1px solid var(--mi-bark);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="moss"]) [data-slot="select-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="moss"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* Checkbox and switch: bark boundaries, leaf green when alive */
+  :where([data-theme="moss"]) [data-slot="checkbox-box"] {
+    border: 1px solid var(--mi-bark);
+    border-radius: 6px;
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-accent-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="moss"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    border-color: var(--mi-accent);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="moss"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="moss"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    /* The groove is bark, not a tint of the page, so the resting state reads
+       at 3:1 on any panel it sits on. */
+    background: color-mix(in oklab, var(--mi-fg) 62%, var(--mi-bg));
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="moss"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-shade-sm);
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="moss"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+  :where([data-theme="moss"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* Slider: a stream with a leaf green reach */
+  :where([data-theme="moss"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 30%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="moss"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 30%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="moss"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 0 0 2px var(--mi-accent), var(--mi-shade-sm);
+  }
+  :where([data-theme="moss"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint);
+    box-shadow: inset 0 0 0 2px var(--mi-accent), var(--mi-shade-sm);
+  }
+  :where([data-theme="moss"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="moss"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb {
+    box-shadow: inset 0 0 0 2px var(--mi-accent), var(--mi-ring);
+  }
+  :where([data-theme="moss"]) [data-slot="slider"]:focus-visible::-moz-range-thumb {
+    box-shadow: inset 0 0 0 2px var(--mi-accent), var(--mi-ring);
+  }
+
+  /* Tabs: a sunken bed with one raised stone */
+  :where([data-theme="moss"]) [data-slot="tabs-list"] {
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint-strong);
+    box-shadow: inset 0 1px 2px var(--mi-glass-edge);
+  }
+  :where([data-theme="moss"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-sm);
+    color: var(--mi-fg-muted);
+    transition: color var(--mi-duration-fast) var(--mi-ease), background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="moss"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    box-shadow: inset 0 1px 0 var(--mi-glass-highlight), var(--mi-shade-sm);
+  }
+  :where([data-theme="moss"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Tooltip and toast */
+  :where([data-theme="moss"]) [data-slot="tooltip"] {
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+  }
+  :where([data-theme="moss"]) [data-slot="toast"] { animation: mi-moss-rise var(--mi-duration) var(--mi-ease); }
+  :where([data-theme="moss"]) [data-slot="toast-action"] {
+    border: 1px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="moss"]) [data-slot="toast-action"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="moss"]) [data-slot="toast-close"]:focus-visible { outline: none; box-shadow: var(--mi-ring); border-radius: var(--mi-radius-full); }
+  :where([data-theme="moss"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="moss"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="moss"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="moss"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+
+  /* Hover (real pointers only): wet moss goes a shade deeper */
+  @media (hover: hover) {
+    :where([data-theme="moss"]) .mi-button:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-glass-tint-strong) 86%, var(--mi-fg)); }
+    :where([data-theme="moss"]) .mi-button[data-variant="primary"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-accent) 86%, var(--mi-fg)); }
+    :where([data-theme="moss"]) .mi-button[data-variant="danger"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-danger) 86%, var(--mi-fg)); }
+    :where([data-theme="moss"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 8%, transparent);
+      color: var(--mi-fg);
+    }
+    :where([data-theme="moss"]) [data-slot="tabs-trigger"]:not([data-state="active"]):hover:not(:disabled) { color: var(--mi-fg); }
+    :where([data-theme="moss"]) [data-slot="toast-close"]:hover { color: var(--mi-fg); }
+  }
+
+  @keyframes mi-moss-rise {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+}
