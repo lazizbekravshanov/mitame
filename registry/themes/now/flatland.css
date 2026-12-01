@@ -1,0 +1,333 @@
+/*
+ * mitame theme: Now / flatland (2014)
+ * The year the borders disappeared. Surfaces are flat screen white on a cool
+ * grey ground, separated only by a ladder of faint elevation shadows: resting
+ * cards low, menus higher, the dialog highest. One saturated indigo does all
+ * the pointing; everything else is thin ink. Buttons set their labels in
+ * spaced capitals, the raised one floats, the flat ones are bare ink on the
+ * page. The toast is the inverted bar of the era: near black in the light
+ * mode, near white in the dark one. No gradients anywhere, and no border
+ * where a shadow can do the separating. Tokens are authored in the repo
+ * (flatland.tokens.css).
+ */
+@import "./flatland.tokens.css";
+
+@layer components {
+  :where([data-theme="flatland"]) {
+    --mi-slider-track-h: 2px;
+    /* The standard curve: fast out, slow in. */
+    --mi-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    /* The elevation ladder. Depth is the only separator, so each step is a
+       real jump: resting, raised, floating, modal. */
+    --fl-z1: 0 1px 3px var(--mi-glass-shadow);
+    --fl-z2: 0 1px 2px var(--mi-glass-shadow), 0 2px 6px color-mix(in oklab, var(--mi-glass-shadow) 60%, transparent);
+    --fl-z8: 0 5px 10px var(--mi-glass-shadow), 0 2px 18px color-mix(in oklab, var(--mi-glass-shadow) 50%, transparent);
+    --fl-z24: 0 11px 15px var(--mi-glass-shadow), 0 24px 38px color-mix(in oklab, var(--mi-glass-shadow) 60%, transparent);
+    /* The inverted bar the era used for its toasts. */
+    --fl-bar: #26282c;
+    --fl-bar-ink: #f2f3f5;
+    --fl-bar-muted: #c3c7ce;
+    --fl-bar-accent: #b9c3ff;
+  }
+
+  /* At night the bar inverts the other way: a light slab on the dark page. */
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="flatland"]:not([data-mode="light"])) {
+      --fl-bar: #e9eaee;
+      --fl-bar-ink: #1b1d21;
+      --fl-bar-muted: #45484f;
+      --fl-bar-accent: #3d4ec4;
+    }
+  }
+  :where([data-theme="flatland"][data-mode="dark"]) {
+    --fl-bar: #e9eaee;
+    --fl-bar-ink: #1b1d21;
+    --fl-bar-muted: #45484f;
+    --fl-bar-accent: #3d4ec4;
+  }
+
+  /* Thin ink: regular weight everywhere, titles included. Hierarchy comes
+     from size and from the muted ink, not from bolding. */
+  :where([data-theme="flatland"]) :is([data-slot="card-title"], [data-slot="dialog-title"], [data-slot="toast-title"]) {
+    font-weight: 400;
+  }
+  :where([data-theme="flatland"]) [data-slot="field-label"] {
+    font-size: var(--mi-text-sm);
+    font-weight: 400;
+    color: var(--mi-fg-muted);
+  }
+
+  /* ---------- Buttons: spaced capitals; only the primary floats ---------- */
+  :where([data-theme="flatland"]) .mi-button {
+    border: 0;
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-accent);
+    font-weight: 500;
+    font-size: var(--mi-text-md);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="flatland"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+    box-shadow: var(--fl-z2);
+  }
+  :where([data-theme="flatland"]) .mi-button[data-variant="primary"]:active:not(:disabled) { box-shadow: var(--fl-z8); }
+  :where([data-theme="flatland"]) .mi-button[data-variant="secondary"] {
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    box-shadow: var(--fl-z2);
+  }
+  :where([data-theme="flatland"]) .mi-button[data-variant="danger"] { color: var(--mi-danger); }
+  :where([data-theme="flatland"]) .mi-button[data-variant="ghost"] { color: var(--mi-fg-muted); }
+  :where([data-theme="flatland"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+  :where([data-theme="flatland"]) .mi-button[data-variant="primary"]:focus-visible { box-shadow: var(--mi-ring), var(--fl-z2); }
+
+  /* ---------- Surfaces: white sheets, no border, a shadow each ---------- */
+  :where([data-theme="flatland"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 0;
+    background: var(--mi-glass-tint);
+  }
+  :where([data-theme="flatland"]) [data-slot="card"] {
+    border-radius: var(--mi-radius-sm);
+    box-shadow: var(--fl-z1);
+  }
+  :where([data-theme="flatland"]) :is([data-slot="popover-content"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--fl-z8);
+    padding-block: var(--mi-space-2);
+  }
+  :where([data-theme="flatland"]) [data-slot="dialog-panel"] {
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--fl-z24);
+  }
+  :where([data-theme="flatland"]) [data-slot="dialog-title"] { font-size: var(--mi-text-lg); }
+  :where([data-theme="flatland"]) [data-slot="dialog"]::backdrop { background: rgb(0 0 0 / 0.5); }
+  :where([data-theme="flatland"]) [data-slot="dialog-close-icon"] {
+    border-radius: var(--mi-radius-full);
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+
+  /* Floating surfaces drop in from just above, on the standard curve. */
+  :where([data-theme="flatland"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    opacity: 0;
+    translate: 0 -4px;
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), translate var(--mi-duration-fast) var(--mi-ease),
+      display var(--mi-duration-fast) allow-discrete, overlay var(--mi-duration-fast) allow-discrete;
+  }
+  :where([data-theme="flatland"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  /* ---------- Items: an ink wash, and the indigo marks the row ---------- */
+  :where([data-theme="flatland"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: 0; }
+  :where([data-theme="flatland"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: color-mix(in oklab, var(--mi-fg) 8%, transparent);
+    color: var(--mi-fg);
+    /* The wash alone is too quiet to be the cue; the bar carries it. */
+    box-shadow: inset 3px 0 0 0 var(--mi-accent);
+  }
+  :where([data-theme="flatland"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="flatland"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: color-mix(in oklab, var(--mi-danger) 10%, transparent);
+    color: var(--mi-danger);
+    box-shadow: inset 3px 0 0 0 var(--mi-danger);
+  }
+  :where([data-theme="flatland"]) [data-slot="menu-separator"] { background: var(--mi-border); }
+  :where([data-theme="flatland"]) [data-slot="select-item-check"] { color: var(--mi-accent); opacity: 1; }
+
+  /* ---------- Inputs: the underline, thickening to indigo on focus ---------- */
+  :where([data-theme="flatland"]) [data-slot="field-input"] {
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--mi-fg) 60%, transparent);
+    border-radius: 0;
+    padding-inline: 0;
+    background: transparent;
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="flatland"]) [data-slot="field-icon"] { left: 0; }
+  :where([data-theme="flatland"]) [data-slot="field-icon"] + [data-slot="field-input"] { padding-left: 28px; }
+  :where([data-theme="flatland"]) [data-slot="field-input"]:focus-visible {
+    outline: none;
+    border-bottom-color: var(--mi-accent);
+    box-shadow: 0 1px 0 0 var(--mi-accent);
+  }
+  :where([data-theme="flatland"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    border-bottom-color: var(--mi-danger);
+    box-shadow: 0 1px 0 0 var(--mi-danger);
+  }
+  :where([data-theme="flatland"]) [data-slot="select-trigger"] {
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--mi-fg) 60%, transparent);
+    border-radius: 0;
+    padding-inline: 0;
+    background: transparent;
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="flatland"]) [data-slot="select-trigger"]:focus-visible {
+    outline: none;
+    border-bottom-color: var(--mi-accent);
+    box-shadow: 0 1px 0 0 var(--mi-accent);
+  }
+  :where([data-theme="flatland"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Checkbox and switch ---------- */
+  :where([data-theme="flatland"]) [data-slot="checkbox-box"] {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--mi-fg-muted);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-accent-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="flatland"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="flatland"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  /* The 2014 switch: a thin pill of a track, and a round thumb that rides
+     over it rather than inside it, carrying its own small shadow. */
+  :where([data-theme="flatland"]) [data-slot="switch-track"] {
+    width: 34px;
+    height: 14px;
+    margin-block: 5px;
+    border-radius: var(--mi-radius-full);
+    background: color-mix(in oklab, var(--mi-fg) 60%, transparent);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="flatland"]) [data-slot="switch-thumb"] {
+    top: -3px;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    box-shadow: var(--fl-z2);
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="flatland"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+  :where([data-theme="flatland"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    transform: translateX(14px);
+  }
+  :where([data-theme="flatland"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: a hairline track, an indigo dot ---------- */
+  :where([data-theme="flatland"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 30%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="flatland"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 30%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="flatland"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: calc((var(--mi-slider-track-h) - 14px) / 2);
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="flatland"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="flatland"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="flatland"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="flatland"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: capitals on a divider, indigo underneath the live one ---------- */
+  :where([data-theme="flatland"]) [data-slot="tabs-list"] {
+    gap: var(--mi-space-5);
+    padding: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--mi-border);
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="flatland"]) [data-slot="tabs-trigger"] {
+    position: relative;
+    padding: 0 0 10px;
+    height: auto;
+    border-radius: 0;
+    color: var(--mi-fg-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="flatland"]) [data-slot="tabs-trigger"][data-state="active"] { color: var(--mi-accent); background: transparent; box-shadow: none; }
+  :where([data-theme="flatland"]) [data-slot="tabs-trigger"][data-state="active"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--mi-accent);
+  }
+  :where([data-theme="flatland"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip and the inverted toast bar ---------- */
+  :where([data-theme="flatland"]) [data-slot="tooltip"] {
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+  }
+  :where([data-theme="flatland"]) [data-slot="toast"] {
+    border: 0;
+    border-radius: var(--mi-radius-sm);
+    background: var(--fl-bar);
+    color: var(--fl-bar-ink);
+    box-shadow: var(--fl-z8);
+  }
+  :where([data-theme="flatland"]) [data-slot="toast-title"] { color: var(--fl-bar-ink); }
+  :where([data-theme="flatland"]) [data-slot="toast-description"] { color: var(--fl-bar-muted); }
+  :where([data-theme="flatland"]) [data-slot="toast-icon"] { color: var(--fl-bar-ink); }
+  :where([data-theme="flatland"]) [data-slot="toast-close"] { color: var(--fl-bar-muted); }
+  :where([data-theme="flatland"]) [data-slot="toast-action"] {
+    border: 0;
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--fl-bar-accent);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  @media (hover: hover) {
+    :where([data-theme="flatland"]) .mi-button:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-accent) 10%, transparent); }
+    :where([data-theme="flatland"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 88%, var(--mi-fg));
+      box-shadow: var(--fl-z8);
+    }
+    :where([data-theme="flatland"]) .mi-button[data-variant="secondary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-glass-tint) 94%, var(--mi-fg));
+    }
+    :where([data-theme="flatland"]) .mi-button[data-variant="danger"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-danger) 10%, transparent); }
+    :where([data-theme="flatland"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 6%, transparent);
+      color: var(--mi-fg);
+    }
+    :where([data-theme="flatland"]) [data-slot="toast-action"]:hover { background: color-mix(in oklab, var(--fl-bar-accent) 14%, transparent); }
+  }
+}
