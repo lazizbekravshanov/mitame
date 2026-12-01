@@ -1,0 +1,201 @@
+/*
+ * mitame theme: Folklore / fang
+ * The loud one in the family: a near black purple ground with saturated
+ * cartoon accents, playful spooky, poppy. Every accent is a flat opaque fill
+ * carrying dark ink, with no glow halo and no blur anywhere; where neon
+ * straps light to its controls, fang just paints them louder. Panels sit on
+ * chunky two pixel edges and big friendly radii, states swap hues like a
+ * candy jar (violet buttons, a magenta focus ring, a spearmint switch), and
+ * presses squash on a bouncy ease. The light mode is the same cartoon drawn
+ * on lavender paper in daylight: deep violet ink, the accents dropped to
+ * poster darkness, nothing inverted. Tokens are authored in the repo
+ * (fang.tokens.css).
+ */
+@import "./fang.tokens.css";
+
+@layer components {
+  :where([data-theme="fang"]) {
+    --mi-slider-track-h: 8px;
+    --mi-ease: cubic-bezier(0.3, 1.4, 0.4, 1);
+    /* The magenta pop: mixed from the theme's own crimson and violet so it
+       tracks both modes without a token of its own. */
+    --mi-pop: color-mix(in oklab, var(--mi-danger) 55%, var(--mi-accent));
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-pop);
+    --mi-lift: 0 16px 40px -20px var(--mi-glass-shadow);
+  }
+
+  :where([data-theme="fang"]) ::selection { background: var(--mi-pop); color: var(--mi-bg); }
+
+  :where([data-theme="fang"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  /* Surfaces: flat opaque panels on chunky edges, never blurred */
+  :where([data-theme="fang"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="toast"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 2px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-lg);
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-lift);
+  }
+  :where([data-theme="fang"]) :is([data-slot="select-content"], [data-slot="menu-content"]) { border-radius: var(--mi-radius-md); }
+  :where([data-theme="fang"]) [data-slot="dialog"]::backdrop { background: color-mix(in oklab, var(--mi-bg) 78%, transparent); }
+  :where([data-theme="fang"]) [data-slot="dialog-close-icon"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint-strong);
+    color: var(--mi-fg-muted);
+  }
+
+  /* Buttons: flat saturated fills with dark ink, squashed on press */
+  :where([data-theme="fang"]) .mi-button {
+    border: 2px solid transparent;
+    border-radius: var(--mi-radius-md);
+    font-weight: 800;
+    color: var(--mi-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease),
+      scale var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="fang"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="fang"]) .mi-button[data-variant="secondary"] {
+    background: var(--mi-glass-tint-strong);
+    border-color: var(--mi-glass-edge);
+  }
+  :where([data-theme="fang"]) .mi-button[data-variant="danger"] { background: var(--mi-danger); color: var(--mi-bg); }
+  :where([data-theme="fang"]) .mi-button[data-variant="ghost"] { background: transparent; color: var(--mi-fg-muted); }
+  :where([data-theme="fang"]) .mi-button:active:not(:disabled) { scale: 0.95; }
+  :where([data-theme="fang"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Items: the whole row floods violet */
+  :where([data-theme="fang"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-sm);
+    font-weight: 600;
+  }
+  :where([data-theme="fang"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="fang"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="fang"]) [data-slot="menu-item"][data-variant="danger"]:focus { background: var(--mi-danger); color: var(--mi-bg); }
+  :where([data-theme="fang"]) [data-slot="menu-separator"] { background: var(--mi-glass-edge); }
+
+  /* Inputs: chunky outline, magenta ring on focus */
+  :where([data-theme="fang"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    /* This border is the control's whole boundary, so it runs stronger than
+       the panel edge. */
+    border: 2px solid color-mix(in oklab, var(--mi-fg) 55%, transparent);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+  }
+  :where([data-theme="fang"]) :is([data-slot="field-input"], [data-slot="select-trigger"]):focus-visible {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: var(--mi-ring);
+  }
+  :where([data-theme="fang"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+
+  /* Checkbox checks violet, the switch wakes up spearmint */
+  :where([data-theme="fang"]) [data-slot="checkbox-box"] {
+    border: 2px solid color-mix(in oklab, var(--mi-fg) 55%, transparent);
+    border-radius: 8px;
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="fang"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="fang"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="fang"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    /* The resting track is the whole control, so its grey carries the 3:1 a
+       non text boundary needs in both modes, and 50% is where the pale thumb
+       keeps its own 3:1 on the track in the dark mode. */
+    background: color-mix(in oklab, var(--mi-fg) 50%, transparent);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="fang"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-fg);
+    box-shadow: none;
+    transition: transform var(--mi-duration) var(--mi-ease), background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="fang"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-success); }
+  :where([data-theme="fang"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] { background: var(--mi-accent-fg); }
+  :where([data-theme="fang"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* Slider: a fat violet fill and a chunky thumb */
+  :where([data-theme="fang"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 18%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="fang"]) [data-slot="slider"]::-moz-range-track {
+    height: var(--mi-slider-track-h);
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), color-mix(in oklab, var(--mi-fg) 18%, transparent) var(--mi-slider-fill));
+  }
+  :where([data-theme="fang"]) [data-slot="slider"]::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+    border: 3px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="fang"]) [data-slot="slider"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--mi-bg);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-accent);
+  }
+  :where([data-theme="fang"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="fang"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="fang"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* Tabs: a pill rail, the active tab floods violet */
+  :where([data-theme="fang"]) [data-slot="tabs-list"] {
+    padding: 4px;
+    border: 2px solid var(--mi-glass-edge);
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  :where([data-theme="fang"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-full);
+    color: var(--mi-fg-muted);
+    font-weight: 700;
+  }
+  :where([data-theme="fang"]) [data-slot="tabs-trigger"][data-state="active"] { background: var(--mi-accent); color: var(--mi-accent-fg); }
+  :where([data-theme="fang"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Tooltip and toast: the magenta gets its own stage */
+  :where([data-theme="fang"]) [data-slot="tooltip"] {
+    border: none;
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-pop);
+    color: var(--mi-bg);
+    font-weight: 700;
+  }
+  :where([data-theme="fang"]) [data-slot="toast-title"] { font-weight: 800; }
+  :where([data-theme="fang"]) [data-slot="toast-action"] {
+    border: 2px solid var(--mi-accent);
+    border-radius: var(--mi-radius-md);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 800;
+  }
+  :where([data-theme="fang"]) [data-slot="toast-close"] { border-radius: var(--mi-radius-full); }
+
+  @media (hover: hover) {
+    :where([data-theme="fang"]) .mi-button[data-variant="primary"]:hover:not(:disabled) { background: color-mix(in oklab, var(--mi-accent) 85%, white); }
+    :where([data-theme="fang"]) .mi-button[data-variant="secondary"]:hover:not(:disabled) { background: var(--mi-glass-tint-strong); border-color: var(--mi-pop); }
+    :where([data-theme="fang"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) { color: var(--mi-fg); }
+  }
+}
