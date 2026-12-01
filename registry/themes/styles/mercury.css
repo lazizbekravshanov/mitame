@@ -71,11 +71,18 @@
 
   /* ---------- chrome type on the headings ---------- */
   :where([data-theme="mercury"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
-    background: var(--mi-chrome-type);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
     letter-spacing: 0.01em;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    /* The transparent fill only ships where clipping exists, so an engine
+       without background-clip: text keeps the measured ink instead of
+       rendering invisible titles. */
+    :where([data-theme="mercury"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) {
+      background: var(--mi-chrome-type);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   }
 
   /* Surfaces arrive like a bead settling: one short glide, no bounce. */
