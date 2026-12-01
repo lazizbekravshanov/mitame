@@ -32,7 +32,7 @@ Do not hand-edit these. Change the source and run the generator:
 
 | Generated | From | Command |
 |---|---|---|
-| `registry/themes/**/*.tokens.css` | `tokens/*.json` (designed in Figma) | `npm run tokens` |
+| `registry/themes/**/*.tokens.css` | `tokens/*.json` (designed in Figma or authored in repo; `$source` says which) | `npm run tokens` |
 | `registry/icons/*.tsx` | `icons/svg/*.svg` | `npm run icons` |
 | `registry.json` | the registry itself | `npm run registry` |
 | `registry/meta.json` | `site/src/data` | `npm run meta` |
