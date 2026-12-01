@@ -1,0 +1,302 @@
+/*
+ * mitame theme: Vintage / cube (1989)
+ * NeXTSTEP, the workstation on the black cube. Every raised face is machined,
+ * not drawn: a vertical gradient lights it from above, and the bevel is a two
+ * pixel ramp that brightens toward the lamp and falls into shade, so an edge
+ * reads as a chamfer rather than a line. A press flips the lamp instead of
+ * moving the control. The accent is the machine itself, dark charcoal, so the
+ * primary button is a small rendering of the hardware, and the dialog sits in
+ * a machined charcoal casing drawn as a spread ring. Type is tight Helvetica
+ * in two weights. Nothing eases and nothing is rounded. Dark mode is the dock
+ * at night: a black page where the faces come back lighter and the chisel
+ * light turns grey, so the same lamp reads on graphite.
+ * Tokens are authored in the repo (cube.tokens.css).
+ */
+@import "./cube.tokens.css";
+
+@layer components {
+  :where([data-theme="cube"]) {
+    --mi-slider-track-h: 8px;
+    letter-spacing: -0.01em;
+    /* The lamp sits above and to the left. The outer pixel of a chamfer takes
+       the full light or the full shade, the inner pixel takes half, which is
+       what makes the bevel read as a ramp instead of bevel's flat two tone. */
+    --mi-lit-half: color-mix(in oklab, var(--mi-glass-highlight) 55%, transparent);
+    --mi-shade-half: color-mix(in oklab, var(--mi-glass-edge) 55%, transparent);
+    --mi-chisel-up: inset 0 1px 0 0 var(--mi-glass-highlight), inset 1px 0 0 0 var(--mi-glass-highlight),
+      inset 0 2px 0 0 var(--mi-lit-half), inset 2px 0 0 0 var(--mi-lit-half),
+      inset 0 -1px 0 0 var(--mi-glass-edge), inset -1px 0 0 0 var(--mi-glass-edge),
+      inset 0 -2px 0 0 var(--mi-shade-half), inset -2px 0 0 0 var(--mi-shade-half);
+    --mi-chisel-down: inset 0 1px 0 0 var(--mi-glass-edge), inset 1px 0 0 0 var(--mi-glass-edge),
+      inset 0 2px 0 0 var(--mi-shade-half), inset 2px 0 0 0 var(--mi-shade-half),
+      inset 0 -1px 0 0 var(--mi-glass-highlight), inset -1px 0 0 0 var(--mi-glass-highlight),
+      inset 0 -2px 0 0 var(--mi-lit-half), inset -2px 0 0 0 var(--mi-lit-half);
+    /* The one pixel chamfer for parts too small to carry the ramp. */
+    --mi-chisel-sm: inset 0 1px 0 0 var(--mi-glass-highlight), inset 1px 0 0 0 var(--mi-glass-highlight),
+      inset 0 -1px 0 0 var(--mi-glass-edge), inset -1px 0 0 0 var(--mi-glass-edge);
+    --mi-well-sm: inset 0 1px 0 0 var(--mi-shade-half), inset 1px 0 0 0 var(--mi-shade-half),
+      inset 0 -1px 0 0 var(--mi-lit-half), inset -1px 0 0 0 var(--mi-lit-half);
+    /* Every raised face is lit from above; a pressed one faces away from the lamp. */
+    --mi-face: linear-gradient(180deg, color-mix(in oklab, var(--mi-glass-tint) 70%, var(--mi-glass-highlight)) 0%,
+      var(--mi-glass-tint) 55%, color-mix(in oklab, var(--mi-glass-tint) 86%, var(--mi-glass-edge)) 100%);
+    --mi-face-pressed: linear-gradient(180deg, color-mix(in oklab, var(--mi-glass-tint) 86%, var(--mi-glass-edge)) 0%,
+      var(--mi-glass-tint) 60%, var(--mi-glass-tint) 100%);
+    /* A coloured face machines its own chamfer out of its fill, lit the same way. */
+    --mi-tone: var(--mi-accent);
+    --mi-face-tone: linear-gradient(180deg, color-mix(in oklab, var(--mi-tone) 80%, white) 0%,
+      var(--mi-tone) 55%, color-mix(in oklab, var(--mi-tone) 80%, black) 100%);
+    --mi-chisel-tone: inset 0 1px 0 0 color-mix(in oklab, var(--mi-tone) 55%, white),
+      inset 1px 0 0 0 color-mix(in oklab, var(--mi-tone) 55%, white),
+      inset 0 -1px 0 0 color-mix(in oklab, var(--mi-tone) 55%, black),
+      inset -1px 0 0 0 color-mix(in oklab, var(--mi-tone) 55%, black);
+    /* Hardware drops one hard shadow and nothing is ever blurred. */
+    --mi-drop: 3px 3px 0 0 var(--mi-glass-shadow);
+  }
+
+  /* The workstation does not ease. Scoped to mitame's own parts, so a page can
+     still animate its own elements. */
+  :where([data-theme="cube"]) :is([data-slot], .mi-button) { transition: none; }
+
+  /* Helvetica came in two weights here: a medium for controls, a bold for titles. */
+  :where([data-theme="cube"])
+    :is(.mi-button, [data-slot="field-label"], [data-slot="tabs-trigger"], [data-slot="toast-action"]) {
+    font-weight: 500;
+  }
+  :where([data-theme="cube"])
+    :is(
+      [data-slot="card-title"],
+      [data-slot="dialog-title"],
+      [data-slot="toast-title"],
+      [data-slot="menu-label"],
+      [data-slot="tabs-trigger"][data-state="active"]
+    ) {
+    font-weight: 700;
+  }
+  :where([data-theme="cube"]) :is([data-slot="card-title"], [data-slot="dialog-title"]) { letter-spacing: -0.02em; }
+
+  /* ---------- Raised controls: machined faces ---------- */
+  :where([data-theme="cube"]) :is(.mi-button, [data-slot="tabs-trigger"], [data-slot="toast-action"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-face);
+    box-shadow: var(--mi-chisel-up);
+    color: var(--mi-fg);
+  }
+  /* A press turns the face away from the lamp: gradient and ramp both flip,
+     and the control itself stays put, because machined metal does not slide. */
+  :where([data-theme="cube"]) :is(.mi-button, [data-slot="toast-action"]):active:not(:disabled) {
+    background: var(--mi-face-pressed);
+    box-shadow: var(--mi-chisel-down);
+  }
+  /* The primary button is the machine: a charcoal face in light mode, and in
+     dark mode the lit grey face of a dock tile, chamfered out of its own fill. */
+  :where([data-theme="cube"]) .mi-button[data-variant="primary"] {
+    --mi-tone: var(--mi-accent);
+    background: var(--mi-face-tone);
+    box-shadow: var(--mi-chisel-tone);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="cube"]) .mi-button[data-variant="danger"] {
+    --mi-tone: var(--mi-danger);
+    background: var(--mi-face-tone);
+    box-shadow: var(--mi-chisel-tone);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="cube"]) .mi-button:is([data-variant="primary"], [data-variant="danger"]):active:not(:disabled) {
+    background: color-mix(in oklab, var(--mi-tone) 88%, black);
+  }
+  /* A ghost control is unmachined surface: it never grows a chamfer, it just
+     takes a wash of ink under the pointer and a deeper one on the press. */
+  :where([data-theme="cube"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--mi-fg);
+  }
+  :where([data-theme="cube"]) .mi-button[data-variant="ghost"]:active:not(:disabled) {
+    background: color-mix(in oklab, var(--mi-fg) 16%, transparent);
+  }
+
+  /* ---------- Focus: a solid machined line in the page's ink ---------- */
+  :where([data-theme="cube"])
+    :is(
+      .mi-button,
+      [data-slot="tabs-trigger"],
+      [data-slot="toast-action"],
+      [data-slot="field-input"],
+      [data-slot="select-trigger"],
+      [data-slot="dialog-close-icon"],
+      [data-slot="toast-close"]
+    ):focus-visible {
+    outline: 2px solid var(--mi-fg);
+    outline-offset: 1px;
+  }
+  :where([data-theme="cube"]) :is([data-slot="checkbox"], [data-slot="switch"]):has(:focus-visible) {
+    outline: 2px solid var(--mi-fg);
+    outline-offset: 2px;
+  }
+  :where([data-theme="cube"]) [data-slot="slider"]:focus-visible {
+    outline: 2px solid var(--mi-fg);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Panels ---------- */
+  :where([data-theme="cube"]) [data-slot="card"] {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-face);
+    box-shadow: var(--mi-chisel-up);
+  }
+  :where([data-theme="cube"]) :is([data-slot="popover-content"], [data-slot="toast"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-face);
+    box-shadow: var(--mi-chisel-up), var(--mi-drop);
+  }
+
+  /* ---------- Menus: flat sheets, charcoal selection ---------- */
+  :where([data-theme="cube"]) :is([data-slot="menu-content"], [data-slot="select-content"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-drop);
+  }
+  :where([data-theme="cube"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: 0; }
+  :where([data-theme="cube"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="cube"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="cube"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="cube"]) [data-slot="menu-separator"] { background: var(--mi-glass-edge); }
+  :where([data-theme="cube"]) [data-slot="menu-label"] { color: var(--mi-fg); }
+
+  /* ---------- Wells: sunken inputs ---------- */
+  :where([data-theme="cube"]) [data-slot="field-input"] {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-chisel-down);
+  }
+  :where([data-theme="cube"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="cube"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    border-color: var(--mi-danger);
+  }
+  :where([data-theme="cube"]) [data-slot="select-trigger"] {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-chisel-down);
+  }
+  :where([data-theme="cube"]) [data-slot="select-chevron"] { color: var(--mi-fg); }
+
+  /* ---------- Checkbox: a well that becomes a pressed charcoal key ---------- */
+  :where([data-theme="cube"]) [data-slot="checkbox-box"] {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-well-sm);
+  }
+  :where([data-theme="cube"]) [data-slot="checkbox-box"] > svg { stroke-width: 3; }
+  :where([data-theme="cube"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    box-shadow: var(--mi-chisel-tone);
+    color: var(--mi-accent-fg);
+  }
+
+  /* ---------- Switch: a square thumb riding a machined channel ---------- */
+  :where([data-theme="cube"]) [data-slot="switch-track"] {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-well-sm);
+  }
+  :where([data-theme="cube"]) [data-slot="switch-thumb"] {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-face);
+    box-shadow: var(--mi-chisel-sm);
+  }
+  :where([data-theme="cube"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    background: var(--mi-accent);
+  }
+
+  /* ---------- Slider: a channel with a machined knob ---------- */
+  :where([data-theme="cube"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-glass-tint-strong) var(--mi-slider-fill));
+    box-shadow: var(--mi-well-sm);
+  }
+  :where([data-theme="cube"]) [data-slot="slider"]::-moz-range-track {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-glass-tint-strong) var(--mi-slider-fill));
+    box-shadow: var(--mi-well-sm);
+  }
+  :where([data-theme="cube"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-face);
+    box-shadow: var(--mi-chisel-sm);
+  }
+  :where([data-theme="cube"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-face);
+    box-shadow: var(--mi-chisel-sm);
+  }
+
+  /* ---------- Tabs: a row of faces with one pressed in and held ---------- */
+  :where([data-theme="cube"]) [data-slot="tabs-list"] {
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  :where([data-theme="cube"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint-strong);
+    box-shadow: var(--mi-chisel-down);
+    color: var(--mi-fg);
+  }
+
+  /* ---------- Dialog: a window in its machined charcoal casing ---------- */
+  /* The spread ring is the cube's own material around the panel, so in dark
+     mode it comes back as the lit grey of a dock tile. */
+  :where([data-theme="cube"]) [data-slot="dialog-panel"] {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-face);
+    box-shadow: var(--mi-chisel-up), 0 0 0 6px var(--mi-accent), 9px 9px 0 0 var(--mi-glass-shadow);
+  }
+  :where([data-theme="cube"]) [data-slot="dialog"]::backdrop { background: rgb(0 0 0 / 0.5); }
+  :where([data-theme="cube"]) [data-slot="dialog-close-icon"] { color: var(--mi-fg); }
+
+  /* ---------- Tooltip: an engraved nameplate ---------- */
+  :where([data-theme="cube"]) [data-slot="tooltip"] {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+    box-shadow: var(--mi-drop);
+  }
+
+  /* ---------- Toast ---------- */
+  :where([data-theme="cube"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-fg); }
+  :where([data-theme="cube"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="cube"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="cube"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+  :where([data-theme="cube"]) :is([data-slot="toast-close"], [data-slot="dialog-close-icon"]) { color: var(--mi-fg); }
+
+  /* ---------- Hover (real pointers only) ---------- */
+  @media (hover: hover) {
+    :where([data-theme="cube"]) :is(.mi-button, [data-slot="tabs-trigger"], [data-slot="toast-action"]):hover:not(:disabled, [data-variant="ghost"]) {
+      filter: brightness(1.04);
+    }
+    :where([data-theme="cube"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-fg) 10%, transparent);
+    }
+  }
+}
