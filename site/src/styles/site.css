@@ -495,19 +495,17 @@ body {
     repeating-linear-gradient(0deg, color-mix(in oklab, var(--mi-accent) 16%, transparent) 0 1px, transparent 1px 26px);
 }
 
-/* module: the beige enclosure, lit from above and falling off below, with the
-   fine sand texture a mold leaves on plastic. The grain is two dot fields at 5
-   and 7px pitch so it never settles into rows; ruled lines read as aqua's
-   pinstripes at a glance. */
+/* module: the beige enclosure as one molded shell, lit from above, shading
+   off toward the bottom and round the two sides where the case curves away.
+   No tiled texture: ruled lines read as aqua's pinstripes and a dot grain
+   reads as broadsheet's halftone, so the ground is light and shade only. The
+   shade is black, not ink, so it darkens in both modes. */
 [data-theme="module"] {
   --wp-color: var(--mi-bg);
   --wp-image:
-    radial-gradient(80% 50% at 50% 0%, color-mix(in oklab, #ffffff 22%, transparent), transparent 70%),
-    linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--mi-fg) 6%, transparent)),
-    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--mi-fg) 6%, transparent) 0.6px, transparent 1.1px),
-    radial-gradient(circle at 1px 1px, color-mix(in oklab, #ffffff 8%, transparent) 0.6px, transparent 1.1px);
-  --wp-size: auto, auto, 5px 5px, 7px 7px;
-  --wp-position: 0 0, 0 0, 0 0, 3px 2px;
+    radial-gradient(80% 50% at 50% 0%, color-mix(in oklab, #ffffff 18%, transparent), transparent 70%),
+    linear-gradient(180deg, transparent 40%, color-mix(in oklab, #000000 9%, transparent)),
+    linear-gradient(90deg, color-mix(in oklab, #000000 5%, transparent), transparent 12% 88%, color-mix(in oklab, #000000 5%, transparent));
 }
 /* cube: the NeXT desktop, a machined gray lit from the top of the screen. */
 [data-theme="cube"] {
