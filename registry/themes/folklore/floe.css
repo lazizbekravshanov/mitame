@@ -1,0 +1,307 @@
+/*
+ * mitame theme: Folklore / floe
+ *
+ * Sea ice in daylight. Flat arctic blue greys, matte cold surfaces, icy
+ * accents used sparingly, and Scandinavian restraint throughout: no gradients,
+ * no glow, no glass. It is the one cold entry in the family, and against
+ * liquid and aqua the rule is absolute: nothing here is translucent. Every
+ * surface is an opaque slab of ice, every hover state is a solid colour mixed
+ * in oklab rather than an alpha wash, and the only transparency in the whole
+ * theme is the dialog scrim, which is dimmed water, not frosted glass.
+ * Boundaries are crisp hairlines instead of shadows; the few shadows that
+ * remain sit under floating surfaces only, soft and grey like overcast light.
+ * The signature mark is the keel, a short 2px line of colour along a left
+ * edge: it points at the focused row, the active tab and the toast variant.
+ * Light mode is the shelf at noon, pale ice over slate ink. Dark mode is the
+ * same water at night, deep blue black under an icy cyan accent. Tokens are
+ * authored in the repo (floe.tokens.css).
+ */
+@import "./floe.tokens.css";
+
+@layer components {
+  :where([data-theme="floe"]) {
+    /* A calm standard curve. Nothing in this theme bounces or overshoots. */
+    --mi-ease: cubic-bezier(0.2, 0, 0, 1);
+    --mi-ring: 0 0 0 2px var(--mi-bg), 0 0 0 4px var(--mi-accent);
+    /* Opaque mixes carry every hover and wash, so nothing shows through. */
+    --floe-wash: color-mix(in oklab, var(--mi-fg) 7%, var(--mi-bg));
+    --floe-frost: color-mix(in oklab, var(--mi-accent) 16%, var(--mi-bg));
+    /* Control boundaries carry real ink; the quiet hairline is for cards. */
+    --floe-line: 1px solid var(--mi-fg-muted);
+    --floe-hairline: 1px solid var(--mi-border);
+    /* The two shadows that survive: floating surfaces and the modal. */
+    --floe-float: 0 8px 24px -12px var(--mi-glass-shadow);
+    --floe-deep: 0 16px 48px -16px var(--mi-glass-shadow);
+  }
+
+  :where([data-theme="floe"]) :is([data-slot="card-title"], [data-slot="dialog-title"], [data-slot="toast-title"]) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  :where([data-theme="floe"]) [data-slot="field-label"] {
+    font-weight: 500;
+    color: var(--mi-fg);
+  }
+
+  /* ---------- Buttons: flat slabs, no shadow, nothing moves ---------- */
+  :where([data-theme="floe"]) .mi-button {
+    border: 1px solid transparent;
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 500;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease),
+      color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="floe"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="floe"]) .mi-button[data-variant="secondary"] {
+    background: var(--mi-glass-tint);
+    border-color: var(--mi-border);
+  }
+  :where([data-theme="floe"]) .mi-button[data-variant="danger"] {
+    background: var(--mi-danger);
+    border-color: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="floe"]) .mi-button[data-variant="ghost"] { color: var(--mi-fg-muted); }
+  /* Pressing darkens the slab one step. Restraint means no scale, no lift. */
+  :where([data-theme="floe"]) .mi-button[data-variant="primary"]:active:not(:disabled) {
+    background: color-mix(in oklab, var(--mi-accent) 82%, var(--mi-fg));
+    border-color: color-mix(in oklab, var(--mi-accent) 82%, var(--mi-fg));
+  }
+  :where([data-theme="floe"]) .mi-button:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* The danger slab keeps its ice ink in the dark mode too, where the token
+     ink would be dark on dark. */
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="floe"]:not([data-mode="light"])) .mi-button[data-variant="danger"] { color: var(--mi-accent-fg); }
+  }
+
+  /* ---------- Surfaces: opaque ice, a hairline each, no shadow at rest ---------- */
+  :where([data-theme="floe"])
+    :is([data-slot="card"], [data-slot="dialog-panel"], [data-slot="popover-content"], [data-slot="select-content"], [data-slot="menu-content"], [data-slot="toast"]) {
+    border: var(--floe-hairline);
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  :where([data-theme="floe"]) [data-slot="card"] { border-radius: var(--mi-radius-lg); }
+  :where([data-theme="floe"]) :is([data-slot="popover-content"], [data-slot="select-content"], [data-slot="menu-content"]) {
+    border-radius: var(--mi-radius-md);
+    box-shadow: var(--floe-float);
+  }
+  :where([data-theme="floe"]) [data-slot="dialog-panel"] {
+    border-radius: var(--mi-radius-lg);
+    box-shadow: var(--floe-deep);
+  }
+  /* Dimmed water, not frosted glass: a flat scrim and no blur. */
+  :where([data-theme="floe"]) [data-slot="dialog"]::backdrop { background: rgb(9 15 23 / 0.5); }
+  :where([data-theme="floe"]) [data-slot="dialog-close-icon"] {
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-fg-muted);
+  }
+  :where([data-theme="floe"]) [data-slot="dialog-close-icon"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* Overlays drift in by two pixels and settle. No scale, no spring. */
+  :where([data-theme="floe"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]) {
+    opacity: 0;
+    translate: 0 -2px;
+    transition: opacity var(--mi-duration-fast) var(--mi-ease), translate var(--mi-duration-fast) var(--mi-ease),
+      display var(--mi-duration-fast) allow-discrete, overlay var(--mi-duration-fast) allow-discrete;
+  }
+  :where([data-theme="floe"]) :is([data-slot="select-content"], [data-slot="menu-content"], [data-slot="popover-content"], [data-slot="tooltip"]):popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -2px;
+    }
+  }
+  :where([data-theme="floe"]) [data-slot="dialog"] {
+    opacity: 0;
+    translate: 0 4px;
+    transition: opacity var(--mi-duration) var(--mi-ease), translate var(--mi-duration) var(--mi-ease),
+      display var(--mi-duration) allow-discrete, overlay var(--mi-duration) allow-discrete;
+  }
+  :where([data-theme="floe"]) [data-slot="dialog"][open] {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  /* ---------- Items: a frost fill and the keel on the left ---------- */
+  :where([data-theme="floe"]) :is([data-slot="select-item"], [data-slot="menu-item"]) {
+    border-radius: var(--mi-radius-sm);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="floe"]) :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--floe-frost);
+    color: var(--mi-fg);
+    box-shadow: inset 2px 0 0 0 var(--mi-accent);
+  }
+  :where([data-theme="floe"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="floe"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: color-mix(in oklab, var(--mi-danger) 14%, var(--mi-bg));
+    color: var(--mi-danger);
+    box-shadow: inset 2px 0 0 0 var(--mi-danger);
+  }
+  :where([data-theme="floe"]) [data-slot="menu-separator"] { background: var(--mi-border); }
+  :where([data-theme="floe"]) [data-slot="select-item-check"] { color: var(--mi-accent); opacity: 1; }
+
+  /* ---------- Inputs: a framed box, and focus doubles the line ---------- */
+  :where([data-theme="floe"]) :is([data-slot="field-input"], [data-slot="select-trigger"]) {
+    border: var(--floe-line);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    transition: border-color var(--mi-duration-fast) var(--mi-ease), box-shadow var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="floe"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="floe"]) :is([data-slot="field-input"]:focus-visible, [data-slot="select-trigger"]:focus-visible) {
+    outline: none;
+    border-color: var(--mi-accent);
+    box-shadow: inset 0 0 0 1px var(--mi-accent);
+  }
+  :where([data-theme="floe"]) [data-slot="field"][data-invalid] [data-slot="field-input"] { border-color: var(--mi-danger); }
+  :where([data-theme="floe"]) [data-slot="field"][data-invalid] [data-slot="field-input"]:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--mi-danger);
+  }
+  :where([data-theme="floe"]) [data-slot="select-chevron"] { color: var(--mi-fg-muted); }
+
+  /* ---------- Checkbox and switch: ink frames, ice fills ---------- */
+  :where([data-theme="floe"]) [data-slot="checkbox-box"] {
+    border: var(--floe-line);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    color: var(--mi-accent-fg);
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), border-color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="floe"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    background: var(--mi-accent);
+    border-color: var(--mi-accent);
+  }
+  :where([data-theme="floe"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"] { box-shadow: var(--mi-ring); }
+
+  :where([data-theme="floe"]) [data-slot="switch-track"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-fg-muted);
+    transition: background-color var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="floe"]) [data-slot="switch-thumb"] {
+    border-radius: var(--mi-radius-full);
+    background: var(--mi-bg);
+    box-shadow: none;
+    transition: transform var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="floe"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] { background: var(--mi-accent); }
+  :where([data-theme="floe"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] [data-slot="switch-thumb"] {
+    background: var(--mi-accent-fg);
+  }
+  :where([data-theme="floe"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] { box-shadow: var(--mi-ring); }
+
+  /* ---------- Slider: two flat fills meeting at a hard stop ---------- */
+  :where([data-theme="floe"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-border) var(--mi-slider-fill));
+  }
+  :where([data-theme="floe"]) [data-slot="slider"]::-moz-range-track {
+    border-radius: var(--mi-radius-full);
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), var(--mi-border) var(--mi-slider-fill));
+  }
+  /* The thumb is a small ice block, square cut like everything else here. */
+  :where([data-theme="floe"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: var(--floe-line);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  :where([data-theme="floe"]) [data-slot="slider"]::-moz-range-thumb {
+    border: var(--floe-line);
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-glass-tint);
+    box-shadow: none;
+  }
+  :where([data-theme="floe"]) [data-slot="slider"]:focus-visible { outline: none; }
+  :where([data-theme="floe"]) [data-slot="slider"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--mi-ring); }
+  :where([data-theme="floe"]) [data-slot="slider"]:focus-visible::-moz-range-thumb { box-shadow: var(--mi-ring); }
+
+  /* ---------- Tabs: a framed slab, and the keel marks the active one ---------- */
+  :where([data-theme="floe"]) [data-slot="tabs-list"] {
+    border: var(--floe-hairline);
+    border-radius: var(--mi-radius-md);
+    background: var(--mi-glass-tint-strong);
+    box-shadow: none;
+  }
+  :where([data-theme="floe"]) [data-slot="tabs-trigger"] {
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-fg-muted);
+    font-weight: 500;
+    transition: background-color var(--mi-duration-fast) var(--mi-ease), color var(--mi-duration-fast) var(--mi-ease);
+  }
+  :where([data-theme="floe"]) [data-slot="tabs-trigger"][data-state="active"] {
+    background: var(--mi-glass-tint);
+    color: var(--mi-fg);
+    box-shadow: inset 2px 0 0 0 var(--mi-accent);
+  }
+  :where([data-theme="floe"]) [data-slot="tabs-trigger"]:focus-visible { outline: none; box-shadow: var(--mi-ring); }
+
+  /* ---------- Tooltip: the inverted slab ---------- */
+  :where([data-theme="floe"]) [data-slot="tooltip"] {
+    border-radius: var(--mi-radius-sm);
+    background: var(--mi-fg);
+    color: var(--mi-bg);
+    box-shadow: none;
+  }
+
+  /* ---------- Toast: the keel carries the variant ---------- */
+  :where([data-theme="floe"]) [data-slot="toast"] {
+    border-radius: var(--mi-radius-md);
+    box-shadow: var(--floe-float), inset 2px 0 0 0 var(--mi-accent);
+    animation: mi-floe-toast-in var(--mi-duration) var(--mi-ease);
+  }
+  :where([data-theme="floe"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="floe"]) [data-slot="toast"][data-variant="success"] { box-shadow: var(--floe-float), inset 2px 0 0 0 var(--mi-success); }
+  :where([data-theme="floe"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="floe"]) [data-slot="toast"][data-variant="error"] { box-shadow: var(--floe-float), inset 2px 0 0 0 var(--mi-danger); }
+  :where([data-theme="floe"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="floe"]) [data-slot="toast"][data-variant="warning"] { box-shadow: var(--floe-float), inset 2px 0 0 0 var(--mi-warning); }
+  :where([data-theme="floe"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+  :where([data-theme="floe"]) [data-slot="toast-action"] {
+    border: var(--floe-hairline);
+    border-radius: var(--mi-radius-sm);
+    background: transparent;
+    color: var(--mi-fg);
+    font-weight: 500;
+  }
+  :where([data-theme="floe"]) [data-slot="toast-close"] { border-radius: var(--mi-radius-sm); }
+
+  /* ---------- Hover: solid mixes only, on real pointers only ---------- */
+  @media (hover: hover) {
+    :where([data-theme="floe"]) .mi-button:hover:not(:disabled) { background: var(--floe-wash); }
+    :where([data-theme="floe"]) .mi-button[data-variant="primary"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-accent) 90%, var(--mi-fg));
+    }
+    :where([data-theme="floe"]) .mi-button[data-variant="secondary"]:hover:not(:disabled) {
+      background: var(--mi-glass-tint-strong);
+    }
+    :where([data-theme="floe"]) .mi-button[data-variant="danger"]:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--mi-danger) 90%, var(--mi-fg));
+    }
+    :where([data-theme="floe"]) [data-slot="dialog-close-icon"]:hover { background: var(--floe-wash); color: var(--mi-fg); }
+    :where([data-theme="floe"]) [data-slot="toast-close"]:hover { background: var(--floe-wash); }
+  }
+
+  @keyframes mi-floe-toast-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}
