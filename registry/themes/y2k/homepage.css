@@ -1,0 +1,341 @@
+/*
+ * mitame theme: Y2K / homepage (1998)
+ * The personal homepage, hand written in a text editor and proud of it. The
+ * ground is a tiled background texture, the type is the Times stack because
+ * nobody set a font, and every box is a table cell: a two tone bevel, light
+ * along one corner and shaded along the other, raised for things you press and
+ * sunken for things you type into. Links are the heart of it. A bare anchor is
+ * browser blue, turns purple once visited, and the ghost button is an underlined
+ * link rather than a button at all. Focus is the browser's own dotted rectangle,
+ * drawn outside the control in link blue. Nothing eases and nothing glows,
+ * because the page is HTML, not chrome. Dark mode is the same homepage on a
+ * black bgcolor: the tile faint in white, the cells dark, the gray widgets
+ * still gray, and the links lightened the way late nineties dark pages did.
+ * Tokens are authored in the repo (homepage.tokens.css).
+ */
+@import "./homepage.tokens.css";
+
+@layer components {
+  :where([data-theme="homepage"]) {
+    --mi-slider-track-h: 12px;
+    /* The two edges of a raised cell. A sunken one swaps them below. */
+    --mi-lit: var(--mi-glass-highlight);
+    --mi-shade: var(--mi-glass-edge);
+    /* A sunken cell leads with its readable edge: the shade in light mode, the
+       pale rim in dark mode, so the well's outline carries 3:1 on both pages. */
+    --mi-well-top: var(--mi-glass-edge);
+    --mi-well-bottom: var(--mi-glass-highlight);
+    /* Gray widget faces. The knob stays gray in dark mode, the way the era's
+       form controls ignored a black bgcolor. */
+    --mi-face: var(--mi-bg);
+    --mi-knob: var(--mi-bg);
+    /* Browser link colors: blue, and purple once visited. */
+    --mi-link: #0000EE;
+    --mi-visited: #551A8B;
+    /* A floating panel drops a hard offset, like a table with a shadow GIF. */
+    --mi-cast: 4px 4px 0 var(--mi-glass-shadow);
+    /* The tile: a faint 8px grid, the one texture a repeating GIF could afford. */
+    --mi-tile-ink: rgb(0 0 0 / 0.04);
+    --mi-tile-x: repeating-linear-gradient(90deg, var(--mi-tile-ink) 0 1px, transparent 1px 8px);
+    --mi-tile-y: repeating-linear-gradient(180deg, var(--mi-tile-ink) 0 1px, transparent 1px 8px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :where([data-theme="homepage"]:not([data-mode="light"])) {
+      --mi-face: #3B3831;
+      --mi-knob: #B5B0A4;
+      --mi-well-top: var(--mi-glass-highlight);
+      --mi-well-bottom: #3A3831;
+      --mi-link: #9DC1FF;
+      --mi-visited: #CDA9E8;
+      --mi-tile-ink: rgb(255 255 255 / 0.05);
+    }
+  }
+  :where([data-theme="homepage"][data-mode="dark"]) {
+    --mi-face: #3B3831;
+    --mi-knob: #B5B0A4;
+    --mi-well-top: var(--mi-glass-highlight);
+    --mi-well-bottom: #3A3831;
+    --mi-link: #9DC1FF;
+    --mi-visited: #CDA9E8;
+    --mi-tile-ink: rgb(255 255 255 / 0.05);
+  }
+
+  /* ---------- The ground: a tiled texture behind everything ---------- */
+  :where([data-theme="homepage"]),
+  :where([data-theme="homepage"]) body {
+    background: var(--mi-tile-x), var(--mi-tile-y), var(--mi-bg);
+  }
+
+  /* ---------- Links: blue, and purple once you have been there ---------- */
+  /* Color is all :visited allows, and color is all the era changed. */
+  :where([data-theme="homepage"]) a:link { color: var(--mi-link); }
+  :where([data-theme="homepage"]) a:visited { color: var(--mi-visited); }
+
+  /* Times ships two weights that matter, regular and bold. */
+  :where([data-theme="homepage"])
+    :is(.mi-button, [data-slot="field-label"], [data-slot="tabs-trigger"], [data-slot="toast-action"]) {
+    font-weight: 400;
+  }
+  :where([data-theme="homepage"])
+    :is(
+      [data-slot="card-title"],
+      [data-slot="dialog-title"],
+      [data-slot="toast-title"],
+      [data-slot="field-label"],
+      [data-slot="tabs-trigger"][data-state="active"]
+    ) {
+    font-weight: 700;
+  }
+
+  /* ---------- Raised cells: buttons and everything that acts like one ---------- */
+  /* The bevel is the border itself, two tones of the same table cell, which is
+     the whole difference from an OS bevel drawn in shadows: view source and the
+     edges are right there in the border. */
+  :where([data-theme="homepage"])
+    :is(.mi-button, [data-slot="tabs-trigger"], [data-slot="toast-action"], [data-slot="dialog-close-icon"], [data-slot="toast-close"]) {
+    border: 2px solid var(--mi-shade);
+    border-top-color: var(--mi-lit);
+    border-left-color: var(--mi-lit);
+    border-radius: 0;
+    background: var(--mi-face);
+    color: var(--mi-fg);
+  }
+  /* A press turns the cell inside out and nudges it a pixel into the page. */
+  :where([data-theme="homepage"])
+    :is(.mi-button, [data-slot="toast-action"], [data-slot="dialog-close-icon"], [data-slot="toast-close"]):active:not(:disabled) {
+    border-color: var(--mi-lit);
+    border-top-color: var(--mi-shade);
+    border-left-color: var(--mi-shade);
+    translate: 1px 1px;
+  }
+  /* A colored fill still sits in the same gray frame, like an image someone
+     dropped into a table cell. */
+  :where([data-theme="homepage"]) .mi-button[data-variant="primary"] {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="homepage"]) .mi-button[data-variant="danger"] {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  /* The ghost button is not a button, it is a link: underlined, blue, and it
+     flashes visited when pressed. The transparent border keeps it the size of
+     its raised neighbors. */
+  :where([data-theme="homepage"]) .mi-button[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--mi-link);
+    text-decoration: underline;
+  }
+  :where([data-theme="homepage"]) .mi-button[data-variant="ghost"]:active:not(:disabled) {
+    border-color: transparent;
+    color: var(--mi-visited);
+    translate: 0 0;
+  }
+
+  /* ---------- Focus: the browser's dotted rectangle, in link blue ---------- */
+  :where([data-theme="homepage"])
+    :is(
+      .mi-button,
+      [data-slot="tabs-trigger"],
+      [data-slot="toast-action"],
+      [data-slot="toast-close"],
+      [data-slot="field-input"],
+      [data-slot="select-trigger"],
+      [data-slot="dialog-close-icon"],
+      [data-slot="slider"]
+    ):focus-visible {
+    outline: 2px dotted var(--mi-link);
+    outline-offset: 2px;
+  }
+  :where([data-theme="homepage"]) [data-slot="checkbox-input"]:focus-visible + [data-slot="checkbox-box"],
+  :where([data-theme="homepage"]) [data-slot="switch-input"]:focus-visible + [data-slot="switch-track"] {
+    outline: 2px dotted var(--mi-link);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Panels: white cells on the tile ---------- */
+  :where([data-theme="homepage"]) [data-slot="card"] {
+    border: 2px solid var(--mi-shade);
+    border-top-color: var(--mi-lit);
+    border-left-color: var(--mi-lit);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+  }
+  :where([data-theme="homepage"]) :is([data-slot="popover-content"], [data-slot="toast"]) {
+    border: 2px solid var(--mi-shade);
+    border-top-color: var(--mi-lit);
+    border-left-color: var(--mi-lit);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-cast);
+  }
+
+  /* ---------- Menus: a plain white sheet with one navy row ---------- */
+  :where([data-theme="homepage"]) :is([data-slot="select-content"], [data-slot="menu-content"]) {
+    border: 1px solid var(--mi-border);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-cast);
+  }
+  :where([data-theme="homepage"]) :is([data-slot="select-item"], [data-slot="menu-item"]) { border-radius: 0; }
+  :where([data-theme="homepage"])
+    :is([data-slot="select-item"], [data-slot="menu-item"]):focus:not([aria-disabled="true"]) {
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+  :where([data-theme="homepage"]) [data-slot="menu-item"][data-variant="danger"]:not(:focus) { color: var(--mi-danger); }
+  :where([data-theme="homepage"]) [data-slot="menu-item"][data-variant="danger"]:focus {
+    background: var(--mi-danger);
+    color: var(--mi-accent-fg);
+  }
+  /* The <hr>: a shade line with a lit line under it, width 100%. */
+  :where([data-theme="homepage"]) [data-slot="menu-separator"] {
+    height: 0;
+    border-top: 1px solid var(--mi-shade);
+    border-bottom: 1px solid var(--mi-lit);
+  }
+
+  /* ---------- Sunken cells: everything you type into ---------- */
+  :where([data-theme="homepage"]) [data-slot="field-input"] {
+    border: 2px solid var(--mi-well-top);
+    border-bottom-color: var(--mi-well-bottom);
+    border-right-color: var(--mi-well-bottom);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="homepage"]) [data-slot="field-input"]::placeholder { color: var(--mi-fg-muted); }
+  :where([data-theme="homepage"]) [data-slot="field"][data-invalid] [data-slot="field-input"] {
+    border-color: var(--mi-danger);
+  }
+  :where([data-theme="homepage"]) [data-slot="select-trigger"] {
+    border: 2px solid var(--mi-well-top);
+    border-bottom-color: var(--mi-well-bottom);
+    border-right-color: var(--mi-well-bottom);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="homepage"]) [data-slot="select-chevron"] { color: var(--mi-fg); }
+
+  /* ---------- Checkbox: a small well, ticked in navy ---------- */
+  :where([data-theme="homepage"]) [data-slot="checkbox-box"] {
+    border: 1px solid var(--mi-well-top);
+    border-bottom-color: var(--mi-well-bottom);
+    border-right-color: var(--mi-well-bottom);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="homepage"]) [data-slot="checkbox-box"] > svg { stroke-width: 3; }
+  :where([data-theme="homepage"]) [data-slot="checkbox-input"]:is(:checked, :indeterminate) + [data-slot="checkbox-box"] {
+    color: var(--mi-accent);
+  }
+
+  /* ---------- Switch: a well that fills navy, with a gray knob ---------- */
+  :where([data-theme="homepage"]) [data-slot="switch-track"] {
+    border: 1px solid var(--mi-well-top);
+    border-bottom-color: var(--mi-well-bottom);
+    border-right-color: var(--mi-well-bottom);
+    border-radius: 0;
+    background: var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="homepage"]) [data-slot="switch-input"]:checked + [data-slot="switch-track"] {
+    background: var(--mi-accent);
+  }
+  :where([data-theme="homepage"]) [data-slot="switch-thumb"] {
+    border: 1px solid var(--mi-shade);
+    border-top-color: var(--mi-lit);
+    border-left-color: var(--mi-lit);
+    border-radius: 0;
+    background: var(--mi-knob);
+  }
+
+  /* ---------- Slider: a sunken channel filling in navy ---------- */
+  :where([data-theme="homepage"]) [data-slot="slider"]::-webkit-slider-runnable-track {
+    border: 1px solid var(--mi-well-top);
+    border-bottom-color: var(--mi-well-bottom);
+    border-right-color: var(--mi-well-bottom);
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), transparent var(--mi-slider-fill)),
+      var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="homepage"]) [data-slot="slider"]::-moz-range-track {
+    border: 1px solid var(--mi-well-top);
+    border-bottom-color: var(--mi-well-bottom);
+    border-right-color: var(--mi-well-bottom);
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--mi-accent) var(--mi-slider-fill), transparent var(--mi-slider-fill)),
+      var(--mi-glass-tint-strong);
+  }
+  :where([data-theme="homepage"]) [data-slot="slider"]::-webkit-slider-thumb {
+    border: 1px solid var(--mi-shade);
+    border-top-color: var(--mi-lit);
+    border-left-color: var(--mi-lit);
+    border-radius: 0;
+    background: var(--mi-knob);
+  }
+  :where([data-theme="homepage"]) [data-slot="slider"]::-moz-range-thumb {
+    border: 1px solid var(--mi-shade);
+    border-top-color: var(--mi-lit);
+    border-left-color: var(--mi-lit);
+    border-radius: 0;
+    background: var(--mi-knob);
+  }
+
+  /* ---------- Tabs: the navigation strip, you are the navy cell ---------- */
+  :where([data-theme="homepage"]) [data-slot="tabs-list"] {
+    border-radius: 0;
+    background: transparent;
+  }
+  :where([data-theme="homepage"]) [data-slot="tabs-trigger"] { color: var(--mi-fg); }
+  :where([data-theme="homepage"]) [data-slot="tabs-trigger"][data-state="active"] {
+    border-color: var(--mi-lit);
+    border-top-color: var(--mi-shade);
+    border-left-color: var(--mi-shade);
+    background: var(--mi-accent);
+    color: var(--mi-accent-fg);
+  }
+
+  /* ---------- Dialog: the page's one big cell, titled over an <hr> ---------- */
+  :where([data-theme="homepage"]) [data-slot="dialog-panel"] {
+    border: 3px solid var(--mi-shade);
+    border-top-color: var(--mi-lit);
+    border-left-color: var(--mi-lit);
+    border-radius: 0;
+    background: var(--mi-glass-tint);
+    box-shadow: var(--mi-cast);
+  }
+  :where([data-theme="homepage"]) [data-slot="dialog"]::backdrop { background: rgb(0 0 0 / 0.4); }
+  :where([data-theme="homepage"]) [data-slot="dialog-title"] {
+    border-bottom: 3px groove var(--mi-lit);
+    font-weight: 700;
+  }
+  :where([data-theme="homepage"]) [data-slot="dialog-close-icon"] { color: var(--mi-fg); }
+
+  /* ---------- Tooltip: the status bar, in the mono stack ---------- */
+  :where([data-theme="homepage"]) [data-slot="tooltip"] {
+    border: 1px solid var(--mi-well-top);
+    border-bottom-color: var(--mi-well-bottom);
+    border-right-color: var(--mi-well-bottom);
+    border-radius: 0;
+    background: var(--mi-face);
+    color: var(--mi-fg);
+    font-family: var(--mi-font-mono);
+  }
+
+  /* ---------- Toast ---------- */
+  :where([data-theme="homepage"]) [data-slot="toast"][data-variant="default"] [data-slot="toast-icon"] { color: var(--mi-accent); }
+  :where([data-theme="homepage"]) [data-slot="toast"][data-variant="success"] [data-slot="toast-icon"] { color: var(--mi-success); }
+  :where([data-theme="homepage"]) [data-slot="toast"][data-variant="error"] [data-slot="toast-icon"] { color: var(--mi-danger); }
+  :where([data-theme="homepage"]) [data-slot="toast"][data-variant="warning"] [data-slot="toast-icon"] { color: var(--mi-warning); }
+  :where([data-theme="homepage"]) [data-slot="toast-close"] { color: var(--mi-fg); }
+
+  /* Hover arrived with :hover itself, and all the era did was underline. */
+  @media (hover: hover) {
+    :where([data-theme="homepage"]) .mi-button[data-variant="ghost"]:hover:not(:disabled) {
+      text-decoration-thickness: 2px;
+    }
+    :where([data-theme="homepage"]) [data-slot="tabs-trigger"]:not([data-state="active"]):hover:not(:disabled) {
+      text-decoration: underline;
+    }
+  }
+}
