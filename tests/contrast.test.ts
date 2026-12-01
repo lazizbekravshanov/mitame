@@ -43,6 +43,31 @@ describe("CSS reading", () => {
   });
 });
 
+// Pinned per theme on purpose: a drop means the checker stopped seeing
+// something it used to measure in that theme, and a rise is new coverage that
+// deserves a deliberate pin. Regenerate a theme's number with
+// `node scripts/contrast.ts --theme <id>` and read the "N/N pairs pass" line.
+// Never change a pin to make a red run green.
+const PINNED_PAIRS: Record<string, number> = {
+  aqua: 133,
+  liquid: 120,
+  platinum: 95,
+  brutalist: 69,
+  urban: 73,
+  paper: 84,
+  terminal: 71,
+  neon: 110,
+  sumi: 92,
+  bevel: 73,
+  linen: 116,
+  pixel: 64,
+  clay: 76,
+  blueprint: 82,
+  notebook: 90,
+  system: 28,
+  aero: 154,
+};
+
 describe("every theme", () => {
   const checks = checkAll();
 
@@ -53,13 +78,13 @@ describe("every theme", () => {
     expect(failures).toEqual([]);
   });
 
-  it("checks a real number of pairs, so a parser regression cannot pass by finding nothing", () => {
+  it("checks a pinned number of pairs per theme, so a parser regression cannot pass by finding nothing", () => {
     const enforced = checks.filter((c) => !c.advisory);
-    // Pinned on purpose: a drop means the checker stopped seeing something it
-    // used to measure. Raise it when coverage genuinely grows, never to make
-    // a red run green.
-    expect(enforced.length).toBe(1530);
-    expect(new Set(enforced.map((c) => c.theme)).size).toBe(Object.keys(THEMES).length);
+    const counts: Record<string, number> = {};
+    for (const c of enforced) counts[c.theme] = (counts[c.theme] ?? 0) + 1;
+    const unpinned = Object.keys(THEMES).filter((id) => !(id in PINNED_PAIRS));
+    expect(unpinned, "every theme in THEMES needs a PINNED_PAIRS entry").toEqual([]);
+    expect(counts).toEqual(PINNED_PAIRS);
   });
 
   it("measures the switch in every theme: track against its surface, thumb against the track", () => {
