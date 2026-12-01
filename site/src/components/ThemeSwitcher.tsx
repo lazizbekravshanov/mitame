@@ -1,6 +1,6 @@
 import { Select } from "@mitame/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@mitame/ui/tabs";
-import { ERAS, STYLES, setMode, setTheme, useTheme, type Mode, type Theme, type ThemeId } from "../lib/theme";
+import { ERAS, FOLKLORE, STYLES, setMode, setTheme, useTheme, type Mode, type Theme, type ThemeId } from "../lib/theme";
 
 const label = (t: Theme) => `${t.era} · ${t.id}`;
 
@@ -15,6 +15,7 @@ export default function ThemeSwitcher() {
         onValueChange={(v) => setTheme(v as ThemeId)}
         options={[
           ...ERAS.map((t) => ({ value: t.id, label: label(t) })),
+          ...FOLKLORE.map((t) => ({ value: t.id, label: label(t) })),
           ...STYLES.map((t) => ({ value: t.id, label: label(t) })),
         ]}
       />

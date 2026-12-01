@@ -10,8 +10,9 @@ import { serve } from "./mcp.ts";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = here.endsWith(join("dist", "cli")) ? join(here, "../../registry") : join(here, "../registry");
 
-// Built from THEMES so the list cannot drift from what ships.
-const themeHelp = ["vintage", "y2k", "now", "styles"]
+// Built from THEMES so the list cannot drift from what ships, with the
+// directories in first-seen order so the shelves read the way they landed.
+const themeHelp = [...new Set(Object.values(THEMES).map((path) => path.split("/")[0]!))]
   .map((group) => {
     const names = Object.entries(THEMES)
       .filter(([, path]) => path.startsWith(`${group}/`))

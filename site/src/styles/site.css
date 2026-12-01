@@ -23,6 +23,13 @@
 @import "../../../registry/themes/y2k/gloss.css";
 @import "../../../registry/themes/now/flatland.css";
 @import "../../../registry/themes/now/glow.css";
+@import "../../../registry/themes/folklore/cocoa.css";
+@import "../../../registry/themes/folklore/floe.css";
+@import "../../../registry/themes/folklore/moss.css";
+@import "../../../registry/themes/folklore/briar.css";
+@import "../../../registry/themes/folklore/fang.css";
+@import "../../../registry/themes/folklore/rainfall.css";
+@import "../../../registry/themes/folklore/groove.css";
 @import "../../../registry/themes/tailwind.css";
 @import "../../../registry/blocks/blocks.css";
 
@@ -393,6 +400,49 @@ body {
 [data-theme="glow"] .wallpaper {
   background-color: var(--mi-bg);
   background-image: radial-gradient(60% 45% at 50% 0%, color-mix(in oklab, var(--mi-accent) 14%, transparent), transparent 70%);
+}
+
+/* cocoa: warm ground lit softly from above, like a kitchen lamp. */
+[data-theme="cocoa"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image: radial-gradient(70% 45% at 50% 0%, color-mix(in oklab, var(--mi-glass-highlight) 40%, transparent), transparent 70%);
+}
+/* floe: flat matte ice, one cold band and nothing else. */
+[data-theme="floe"] .wallpaper {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--mi-accent) 10%, var(--mi-bg)), var(--mi-bg) 55%);
+}
+/* moss: light through a canopy, two soft green patches on the ground. */
+[data-theme="moss"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    radial-gradient(42% 34% at 16% 10%, color-mix(in oklab, var(--mi-success) 16%, transparent), transparent 70%),
+    radial-gradient(38% 30% at 84% 86%, color-mix(in oklab, var(--mi-accent) 12%, transparent), transparent 70%);
+}
+/* briar: a dim room, the light pulled toward the middle of the table. */
+[data-theme="briar"] .wallpaper {
+  background: radial-gradient(80% 60% at 50% 40%, color-mix(in oklab, var(--mi-accent) 10%, var(--mi-bg)), var(--mi-bg) 85%);
+}
+/* fang: flat cartoon night with faint diagonal stripes. */
+[data-theme="fang"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image: repeating-linear-gradient(135deg, color-mix(in oklab, var(--mi-accent) 7%, transparent) 0 2px, transparent 2px 26px);
+}
+/* rainfall: thin vertical streaks running down the ground. */
+[data-theme="rainfall"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image:
+    repeating-linear-gradient(180deg, color-mix(in oklab, var(--mi-accent) 6%, transparent) 0 1px, transparent 1px 18px),
+    radial-gradient(60% 40% at 50% 100%, color-mix(in oklab, var(--mi-accent) 9%, transparent), transparent 70%);
+}
+/* groove: wide flat print bands, inks laid straight onto the paper. */
+[data-theme="groove"] .wallpaper {
+  background-color: var(--mi-bg);
+  background-image: repeating-linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--mi-accent) 9%, transparent) 0 28px,
+    color-mix(in oklab, var(--mi-warning) 8%, transparent) 28px 56px,
+    transparent 56px 112px
+  );
 }
 
 /* The demo stage gets its own copy of the wallpaper instead of a window onto the page one. */

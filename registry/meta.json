@@ -790,6 +790,62 @@
       "era": "Now",
       "year": "2021",
       "css": "themes/now/glow.css"
+    },
+    {
+      "name": "cocoa",
+      "add": "cocoa",
+      "group": "Folklore",
+      "era": "Cocoa",
+      "year": "cozy",
+      "css": "themes/folklore/cocoa.css"
+    },
+    {
+      "name": "floe",
+      "add": "floe",
+      "group": "Folklore",
+      "era": "Floe",
+      "year": "arctic",
+      "css": "themes/folklore/floe.css"
+    },
+    {
+      "name": "moss",
+      "add": "moss",
+      "group": "Folklore",
+      "era": "Moss",
+      "year": "woodland",
+      "css": "themes/folklore/moss.css"
+    },
+    {
+      "name": "briar",
+      "add": "briar",
+      "group": "Folklore",
+      "era": "Briar",
+      "year": "dusky",
+      "css": "themes/folklore/briar.css"
+    },
+    {
+      "name": "fang",
+      "add": "fang",
+      "group": "Folklore",
+      "era": "Fang",
+      "year": "spooky",
+      "css": "themes/folklore/fang.css"
+    },
+    {
+      "name": "rainfall",
+      "add": "rainfall",
+      "group": "Folklore",
+      "era": "Rainfall",
+      "year": "wet",
+      "css": "themes/folklore/rainfall.css"
+    },
+    {
+      "name": "groove",
+      "add": "groove",
+      "group": "Folklore",
+      "era": "Groove",
+      "year": "pressed",
+      "css": "themes/folklore/groove.css"
     }
   ]
 }

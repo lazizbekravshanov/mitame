@@ -26,6 +26,13 @@ export const THEMES: Record<string, string> = {
   gloss: "y2k",
   flatland: "now",
   glow: "now",
+  cocoa: "folklore",
+  floe: "folklore",
+  moss: "folklore",
+  briar: "folklore",
+  fang: "folklore",
+  rainfall: "folklore",
+  groove: "folklore",
 };
 
 /** A theme's path under registry/themes/, without extension. */

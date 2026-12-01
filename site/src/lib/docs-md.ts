@@ -121,8 +121,13 @@ export interface LlmsOptions {
 // Everything here is generated from the same data the site renders, so it
 // cannot drift from what actually ships.
 export function llmsTxt({ base, componentDoc, contrast, packaged }: LlmsOptions): string {
-  const eras = THEMES.filter((t) => t.group === "Eras");
-  const styles = THEMES.filter((t) => t.group === "Styles");
+  // One line per group, derived from the groups actually present, so a new
+  // shelf lists itself here without this file knowing its name. Eras carry a
+  // numeric year worth printing; the other groups' year field is a mood word
+  // the site renders, noise in an index.
+  const groups = [...new Set(THEMES.map((t) => t.group))];
+  const themeLine = (t: (typeof THEMES)[number]) =>
+    /^\d+$/.test(t.year) ? `${t.id} (${t.era}, ${t.year})` : `${t.id} (${t.era})`;
   const twins = packaged
     ? `- The component links above are markdown files shipped next to this index. The site mirrors them at \`${base}/docs/components/<name>.md\`.`
     : `- Every component page has a markdown twin at \`/docs/components/<name>.md\`, which is what these links point at.`;
@@ -153,8 +158,7 @@ ${blocks.map((b) => `- [${b.name}](${base}/blocks#${b.slug}): ${b.description} U
 
 Each theme is one CSS file keyed by data-theme, with its tokens in a generated sibling. Every theme carries light and dark.
 
-- Eras: ${eras.map((t) => `${t.id} (${t.era}, ${t.year})`).join(", ")}
-- Styles: ${styles.map((t) => `${t.id} (${t.era})`).join(", ")}
+${groups.map((g) => `- ${g}: ${THEMES.filter((t) => t.group === g).map(themeLine).join(", ")}`).join("\n")}
 
 ## Rules that are easy to get wrong
 

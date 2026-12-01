@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildDocs } from "../scripts/build-docs";
+import { THEMES as THEME_DIRS } from "../cli/themes";
 import { components } from "../site/src/data/components";
 import { THEMES } from "../site/src/lib/theme";
 import { contrastSummary } from "../site/src/lib/docs-md";
@@ -42,6 +43,11 @@ describe("the packaged docs", () => {
     expect(total).toBeGreaterThan(0);
     expect(index).toContain(`${pass} of ${total} colour pairs`);
     expect(index).toContain(`${THEMES.length} themes`);
+  });
+
+  it("the index names every theme id, so a new shelf cannot ship unlisted", () => {
+    const index = readFileSync(join(out, "llms.txt"), "utf8");
+    for (const id of Object.keys(THEME_DIRS)) expect(index, id).toContain(`${id} (`);
   });
 
   it("never mentions the retired minimal theme", () => {

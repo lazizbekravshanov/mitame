@@ -72,6 +72,13 @@ const PINNED_PAIRS: Record<string, number> = {
   gloss: 134,
   flatland: 98,
   glow: 79,
+  cocoa: 84,
+  floe: 92,
+  moss: 88,
+  briar: 80,
+  fang: 80,
+  rainfall: 86,
+  groove: 80,
 };
 
 describe("every theme", () => {

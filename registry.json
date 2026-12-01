@@ -1886,6 +1886,244 @@
           "target": "@components/mitame/themes/tailwind.css"
         }
       ]
+    },
+    {
+      "name": "theme-cocoa",
+      "type": "registry:theme",
+      "title": "mitame cocoa",
+      "description": "The cocoa look: one CSS file of tokens and component styling, keyed by data-theme=\"cocoa\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/folklore/cocoa.css\";\nThen set the theme on the page: <html data-theme=\"cocoa\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/folklore/cocoa.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/cocoa.css"
+        },
+        {
+          "path": "registry/themes/folklore/cocoa.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/cocoa.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-floe",
+      "type": "registry:theme",
+      "title": "mitame floe",
+      "description": "The floe look: one CSS file of tokens and component styling, keyed by data-theme=\"floe\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/folklore/floe.css\";\nThen set the theme on the page: <html data-theme=\"floe\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/folklore/floe.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/floe.css"
+        },
+        {
+          "path": "registry/themes/folklore/floe.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/floe.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-moss",
+      "type": "registry:theme",
+      "title": "mitame moss",
+      "description": "The moss look: one CSS file of tokens and component styling, keyed by data-theme=\"moss\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/folklore/moss.css\";\nThen set the theme on the page: <html data-theme=\"moss\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/folklore/moss.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/moss.css"
+        },
+        {
+          "path": "registry/themes/folklore/moss.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/moss.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-briar",
+      "type": "registry:theme",
+      "title": "mitame briar",
+      "description": "The briar look: one CSS file of tokens and component styling, keyed by data-theme=\"briar\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/folklore/briar.css\";\nThen set the theme on the page: <html data-theme=\"briar\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/folklore/briar.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/briar.css"
+        },
+        {
+          "path": "registry/themes/folklore/briar.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/briar.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-fang",
+      "type": "registry:theme",
+      "title": "mitame fang",
+      "description": "The fang look: one CSS file of tokens and component styling, keyed by data-theme=\"fang\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/folklore/fang.css\";\nThen set the theme on the page: <html data-theme=\"fang\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/folklore/fang.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/fang.css"
+        },
+        {
+          "path": "registry/themes/folklore/fang.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/fang.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-rainfall",
+      "type": "registry:theme",
+      "title": "mitame rainfall",
+      "description": "The rainfall look: one CSS file of tokens and component styling, keyed by data-theme=\"rainfall\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/folklore/rainfall.css\";\nThen set the theme on the page: <html data-theme=\"rainfall\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/folklore/rainfall.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/rainfall.css"
+        },
+        {
+          "path": "registry/themes/folklore/rainfall.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/rainfall.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-groove",
+      "type": "registry:theme",
+      "title": "mitame groove",
+      "description": "The groove look: one CSS file of tokens and component styling, keyed by data-theme=\"groove\".",
+      "author": "Lazizbek Ravshanov <https://mitame.dev>",
+      "categories": [
+        "mitame",
+        "theme"
+      ],
+      "docs": "Import the CSS once in your global stylesheet, in this order:\n  @import \"./components/mitame/themes/base.css\";\n  @import \"./components/mitame/themes/folklore/groove.css\";\nThen set the theme on the page: <html data-theme=\"groove\">.\nTailwind users: add @import \"./components/mitame/themes/tailwind.css\" after tailwindcss.\nPaths are relative to the stylesheet you import them from, so adjust the depth if yours is nested.",
+      "files": [
+        {
+          "path": "registry/themes/base.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/base.css"
+        },
+        {
+          "path": "registry/themes/folklore/groove.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/groove.css"
+        },
+        {
+          "path": "registry/themes/folklore/groove.tokens.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/folklore/groove.tokens.css"
+        },
+        {
+          "path": "registry/themes/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/mitame/themes/tailwind.css"
+        }
+      ]
     }
   ]
 }

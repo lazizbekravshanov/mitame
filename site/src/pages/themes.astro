@@ -19,6 +19,16 @@ const eras = [
   { id: "liquid", year: 2026, title: "Liquid glass", text: "Frosted glass with a bright rim light, deep soft shadows and one Aqua style shine on the primary button." },
 ];
 
+const folklore = [
+  { id: "cocoa", title: "Cozy", text: "Milky pastel candy on warm dark cocoa, rounded and deliberately cozy. Nothing glows and nothing glares; depth is a cream hairline and one soft shadow, like a kitchen at night." },
+  { id: "floe", title: "Arctic", text: "Flat arctic blue greys with icy accents, matte and opaque everywhere. The one cold theme on the shelf, where every surface sits as still as pack ice." },
+  { id: "moss", title: "Woodland", text: "Low contrast forest greens on warm bark and oat beige. Woodland calm that is gentle on the eyes, with nothing brighter than light through a canopy." },
+  { id: "briar", title: "Dusky", text: "Dusty rose, pine green and old gold on faded plum charcoal. A wine bar after close, where every colour has had the brightness talked out of it." },
+  { id: "fang", title: "Spooky", text: "Near black purple with loud flat cartoon accents. Playful spooky and poppy, a Saturday morning haunted house rather than a horror film." },
+  { id: "rainfall", title: "Wet", text: "An indigo city after the rain. The blue accent reads like a sign reflected in wet asphalt, and nothing glows; the light has already happened somewhere else." },
+  { id: "groove", title: "Pressed", text: "Mustard, burnt orange and olive inks printed flat on paper bag brown. Warm in both modes, like a record sleeve that spent a decade in the sun." },
+];
+
 const styles = [
   { id: "brutalist", title: "Loud", text: "Thick black outlines, hard offset shadows, zero radius and flat color. Press a button and it slams into its own shadow." },
   { id: "urban", title: "Night", text: "Streetwear: near black with a scanline grain, acid green accent, heavy uppercase type and monospace sticker tags." },
@@ -39,7 +49,7 @@ const spacing = (i: number) => (i === 0 ? 0 : Math.round(Math.min(132, Math.max(
 <Base
   image="/social/og-platinum.png"
   title="Themes"
-  description="mitame themes: an era timeline from 1977 to 2026, plus ten styles. One set of React components, twenty three looks."
+  description="mitame themes: an era timeline from 1977 to 2026, a folklore shelf, plus ten styles. One set of React components, thirty looks."
 >
   <section class="mx-auto max-w-6xl px-4 py-12">
     <h1 class="m-0 text-4xl font-bold tracking-tight">Themes</h1>
@@ -73,6 +83,29 @@ const spacing = (i: number) => (i === 0 ? 0 : Math.round(Math.min(132, Math.max(
         ))
       }
     </ol>
+
+    <h2 class="mt-16 mb-1 text-2xl font-bold">Folklore</h2>
+    <p class="m-0 mb-6 text-mi-fg-muted">Looks that keep a mood rather than a moment. Every colour is drawn from scratch, so the feeling is familiar and the values are ours.</p>
+
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {
+        folklore.map((t) => (
+          <div data-theme={t.id} class="rounded-mi-lg overflow-hidden">
+            <div class="wallpaper p-4">
+              <div class="panel p-5">
+                <p class="m-0 text-sm font-semibold text-mi-fg-muted">{t.title}</p>
+                <h3 class="mt-1 mb-2 text-xl font-bold">{t.id}</h3>
+                <p class="m-0 text-sm text-mi-fg-muted">{t.text}</p>
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                  <span class="mi-button" data-slot="button" data-variant="primary" data-size="sm">Primary</span>
+                  <code class="inline-code">data-theme="{t.id}"</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
 
     <h2 class="mt-16 mb-1 text-2xl font-bold">Styles</h2>
     <p class="m-0 mb-6 text-mi-fg-muted">Looks that are just looks. No nostalgia required.</p>

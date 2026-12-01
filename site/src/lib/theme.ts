@@ -26,9 +26,17 @@ export const THEMES = [
   { id: "gloss", group: "Eras", era: "Y2K", year: "2006", ready: true, blurb: "Opaque candy buttons in juice orange, apple green and magenta, each standing on its own wet floor reflection." },
   { id: "flatland", group: "Eras", era: "Now", year: "2014", ready: true, blurb: "Flat 2014: white sheets with no borders, one indigo, and shadows that do all the separating." },
   { id: "glow", group: "Eras", era: "Now", year: "2021", ready: true, blurb: "The restrained dark tool look: hairline borders, one soft glow in the page ground, and none on the content." },
+  { id: "cocoa", group: "Folklore", era: "Cocoa", year: "cozy", ready: true, blurb: "Milky pastel candy on warm dark cocoa, rounded and cozy with nothing that glares." },
+  { id: "floe", group: "Folklore", era: "Floe", year: "arctic", ready: true, blurb: "Flat arctic blue greys with icy accents, matte and opaque everywhere, the one cold theme on the shelf." },
+  { id: "moss", group: "Folklore", era: "Moss", year: "woodland", ready: true, blurb: "Low contrast forest greens on warm bark and oat beige, woodland calm that is gentle on the eyes." },
+  { id: "briar", group: "Folklore", era: "Briar", year: "dusky", ready: true, blurb: "Dusty rose, pine green and old gold on faded plum charcoal, a wine bar after close." },
+  { id: "fang", group: "Folklore", era: "Fang", year: "spooky", ready: true, blurb: "Near black purple with loud flat cartoon accents, playful spooky and poppy." },
+  { id: "rainfall", group: "Folklore", era: "Rainfall", year: "wet", ready: true, blurb: "An indigo city after the rain, where the blue accent reads like a sign reflected in wet asphalt and nothing glows." },
+  { id: "groove", group: "Folklore", era: "Groove", year: "pressed", ready: true, blurb: "Mustard, burnt orange and olive inks printed flat on paper bag brown, warm in both modes." },
 ] as const;
 export const ERAS = THEMES.filter((t) => t.group === "Eras");
 export const STYLES = THEMES.filter((t) => t.group === "Styles");
+export const FOLKLORE = THEMES.filter((t) => t.group === "Folklore");
 export type Theme = (typeof THEMES)[number];
 export type ThemeId = Theme["id"];
 export type Mode = "system" | "light" | "dark";
