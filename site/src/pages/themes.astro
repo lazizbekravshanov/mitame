@@ -4,12 +4,18 @@ import Base from "../layouts/Base.astro";
 // Eras carry a year because the shelf is a timeline: the gap between two of
 // them on the page is drawn from the gap between them in years.
 const eras = [
+  { id: "module", year: 1977, title: "Cassette futurism", text: "The molded beige enclosure around the screen, not the screen itself. Keycaps travel when pressed, the switch is a rocker that snaps, labels are olive embossing tape, and at night the amber silkscreen lights up as lamps." },
   { id: "system", year: 1984, title: "The first one", text: "The original Macintosh: 1-bit black and white, no gray anywhere. Depth comes from dither patterns, selection inverts, nothing animates." },
+  { id: "cube", year: 1989, title: "The black cube", text: "NeXTSTEP on charcoal hardware: every raised face is machined by a vertical gradient and a chisel bevel, set in tight Helvetica. Dark mode is the dock at night, where the same faces come back lighter." },
   { id: "bevel", year: 1995, title: "The beveled desktop", text: "Gray chrome, raised and sunken 2px borders, a gradient title strip and a dotted focus rectangle. Every edge tells you whether it is up or down." },
   { id: "platinum", year: 1997, title: "Platinum", text: "Mac OS 8 and 9: flat gray, 1px black outlines, raised and sunken bevels, hard drop shadows, square corners and no animation. Dark mode is graphite." },
+  { id: "homepage", year: 1998, title: "The personal homepage", text: "Hand written HTML and proud of it: a tiled background texture, Times because nobody set a font, and every box a table cell with a two tone bevel. Links are browser blue and turn purple once you have been." },
   { id: "aqua", year: 2001, title: "Aqua", text: "Lickable gel buttons, pinstripes, the blue ⇅ popup button, yellow help tags and smoky notifications. Midnight dark mode included." },
+  { id: "gloss", year: 2006, title: "Web 2.0", text: "The startup page that copied Aqua loudly: opaque candy buttons in juice orange, apple green and magenta, each standing on its own wet floor reflection. Dark mode is the same candy on roasted espresso." },
   { id: "aero", year: 2009, title: "Frutiger Aero", text: "Glossy glass, saturated sky blues, wet highlights on every control. Vista and Windows 7 by way of a stock photo." },
   { id: "linen", year: 2012, title: "Skeuomorphic", text: "Woven linen behind the glass, stitched edges, glossy pill controls, letterpress labels and switches that look like they were sewn on." },
+  { id: "flatland", year: 2014, title: "Flat design", text: "The year the borders disappeared: white sheets on a cool grey ground, separated only by a ladder of elevation shadows. One saturated indigo does all the pointing, and nothing else gets a color." },
+  { id: "glow", year: 2021, title: "The dark tool", text: "The restrained dark tool look: hairline borders, one-step surface shifts and dense 13px type. One soft glow sits in the page ground and nowhere else, because content never glows." },
   { id: "liquid", year: 2026, title: "Liquid glass", text: "Frosted glass with a bright rim light, deep soft shadows and one Aqua style shine on the primary button." },
 ];
 
@@ -33,7 +39,7 @@ const spacing = (i: number) => (i === 0 ? 0 : Math.round(Math.min(132, Math.max(
 <Base
   image="/social/og-platinum.png"
   title="Themes"
-  description="mitame themes: an era timeline from 1984 to 2026, plus ten styles. One set of React components, seventeen looks."
+  description="mitame themes: an era timeline from 1977 to 2026, plus ten styles. One set of React components, twenty three looks."
 >
   <section class="mx-auto max-w-6xl px-4 py-12">
     <h1 class="m-0 text-4xl font-bold tracking-tight">Themes</h1>

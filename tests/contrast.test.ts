@@ -66,6 +66,12 @@ const PINNED_PAIRS: Record<string, number> = {
   notebook: 90,
   system: 28,
   aero: 154,
+  module: 82,
+  cube: 104,
+  homepage: 85,
+  gloss: 134,
+  flatland: 98,
+  glow: 79,
 };
 
 describe("every theme", () => {

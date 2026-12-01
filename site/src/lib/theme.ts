@@ -20,6 +20,12 @@ export const THEMES = [
   { id: "clay", group: "Styles", era: "Clay", year: "soft", ready: true, blurb: "Claymorphism: puffy rounded shapes, pastel ground and soft double shadows inside and out, so everything looks pressable." },
   { id: "blueprint", group: "Styles", era: "Blueprint", year: "drafted", ready: true, blurb: "Technical drawing: cyan lines on navy, a millimetre grid behind everything and dimension ticks on the focused control." },
   { id: "notebook", group: "Styles", era: "Notebook", year: "drawn", ready: true, blurb: "Hand drawn: uneven borders, a ruled page, marker highlights and controls that look sketched in pencil." },
+  { id: "module", group: "Eras", era: "Vintage", year: "1977", ready: true, blurb: "The 1977 beige enclosure around the screen: molded plastic keycaps that travel, a rocker switch that snaps, olive label tape, and amber lamps that only glow at night." },
+  { id: "cube", group: "Eras", era: "Vintage", year: "1989", ready: true, blurb: "NeXTSTEP 1989: gradient lit chisel bevels, charcoal hardware, tight Helvetica, and a dock black dark mode with lighter machined faces." },
+  { id: "homepage", group: "Eras", era: "Y2K", year: "1998", ready: true, blurb: "The 1998 personal homepage: a tiled ground, Times type, table cell bevels and links that turn purple once visited." },
+  { id: "gloss", group: "Eras", era: "Y2K", year: "2006", ready: true, blurb: "Opaque candy buttons in juice orange, apple green and magenta, each standing on its own wet floor reflection." },
+  { id: "flatland", group: "Eras", era: "Now", year: "2014", ready: true, blurb: "Flat 2014: white sheets with no borders, one indigo, and shadows that do all the separating." },
+  { id: "glow", group: "Eras", era: "Now", year: "2021", ready: true, blurb: "The restrained dark tool look: hairline borders, one soft glow in the page ground, and none on the content." },
 ] as const;
 export const ERAS = THEMES.filter((t) => t.group === "Eras");
 export const STYLES = THEMES.filter((t) => t.group === "Styles");

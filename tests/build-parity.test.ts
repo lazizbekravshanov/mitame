@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { transform } from "lightningcss";
 import { describe, expect, it } from "vitest";
+import { THEMES, themePath } from "../cli/themes";
 
 const root = join(import.meta.dirname, "..");
 
@@ -34,6 +35,17 @@ function twinPairs(css: string) {
   }
   return pairs;
 }
+
+describe("the parity scan reaches every theme", () => {
+  it("covers both files of every THEMES entry, so a new theme cannot escape the prefix order check", () => {
+    for (const id of Object.keys(THEMES)) {
+      for (const suffix of [".css", ".tokens.css"]) {
+        const file = join(root, "registry/themes", `${themePath(id)}${suffix}`);
+        expect(themeFiles, relative(root, file)).toContain(file);
+      }
+    }
+  });
+});
 
 describe("prefixed declarations survive the lightningcss minify that Vite runs", () => {
   for (const file of files) {

@@ -20,6 +20,12 @@ export const THEMES: Record<string, string> = {
   notebook: "styles",
   system: "vintage",
   aero: "y2k",
+  module: "vintage",
+  cube: "vintage",
+  homepage: "y2k",
+  gloss: "y2k",
+  flatland: "now",
+  glow: "now",
 };
 
 /** A theme's path under registry/themes/, without extension. */

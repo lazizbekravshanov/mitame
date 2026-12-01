@@ -742,6 +742,54 @@
       "era": "Notebook",
       "year": "drawn",
       "css": "themes/styles/notebook.css"
+    },
+    {
+      "name": "module",
+      "add": "module",
+      "group": "Eras",
+      "era": "Vintage",
+      "year": "1977",
+      "css": "themes/vintage/module.css"
+    },
+    {
+      "name": "cube",
+      "add": "cube",
+      "group": "Eras",
+      "era": "Vintage",
+      "year": "1989",
+      "css": "themes/vintage/cube.css"
+    },
+    {
+      "name": "homepage",
+      "add": "homepage",
+      "group": "Eras",
+      "era": "Y2K",
+      "year": "1998",
+      "css": "themes/y2k/homepage.css"
+    },
+    {
+      "name": "gloss",
+      "add": "gloss",
+      "group": "Eras",
+      "era": "Y2K",
+      "year": "2006",
+      "css": "themes/y2k/gloss.css"
+    },
+    {
+      "name": "flatland",
+      "add": "flatland",
+      "group": "Eras",
+      "era": "Now",
+      "year": "2014",
+      "css": "themes/now/flatland.css"
+    },
+    {
+      "name": "glow",
+      "add": "glow",
+      "group": "Eras",
+      "era": "Now",
+      "year": "2021",
+      "css": "themes/now/glow.css"
     }
   ]
 }
